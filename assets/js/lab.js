@@ -495,35 +495,176 @@
     show(aud.sel && ALL.some(function (x) { return x.id === aud.sel; }) ? aud.sel : 'multiphase_3d');
   }
 
-  function audListBuild(host) {
+  /* ---- Fluidi e multifase: una scheda per nucleo ------------------------------------------
+     Tutto ciò che compare qui viene dalle descrizioni e dai limiti già dichiarati sopra (lettura
+     del codice). Sigle e nomi dei metodi sono uguali in tutte le lingue; dim solo dove il modulo
+     la dichiara. g = gruppo fisico, gl = glifo. */
+  var FX_G = [
+    { id: 'iface', k: 'js.fx_g_iface', c: 'var(--g1)' },
+    { id: 'meso', k: 'js.fx_g_meso', c: 'var(--g2)' },
+    { id: 'free', k: 'js.fx_g_free', c: 'var(--g3)' },
+    { id: 'turb', k: 'js.fx_g_turb', c: 'var(--g4)' }
+  ];
+  var FX = {
+    multiphase: { g: 'iface', n: 'Volume of Fluid', dim: '2D', c: ['VOF', 'CSF', 'SOR'], gl: 'wave' },
+    multiphase_3d: { g: 'iface', n: 'Volume of Fluid', dim: '3D', c: ['MAC', 'PCG', 'CSF'], gl: 'wave3' },
+    level_set_2d: { g: 'iface', n: 'Level set', dim: '2D', c: ['MUSCL', 'Sussman-Smereka-Osher', 'coarea'], gl: 'ls' },
+    cavitation: { g: 'iface', nk: 'js.fn_cav', dim: '1D', c: ['Schnerr-Sauer', 'Rusanov'], gl: 'bub' },
+    lbm: { g: 'meso', n: 'Lattice Boltzmann', dim: '2D · 3D', c: ['D2Q9', 'D3Q19', 'BGK', 'MRT', 'Guo'], gl: 'd2q9', val: true },
+    lbm_d3q19: { g: 'meso', n: 'Lattice Boltzmann', dim: '3D', c: ['D3Q19', 'BGK', 'Zou-He'], gl: 'cube' },
+    sph: { g: 'free', n: 'Smoothed Particle Hydrodynamics', c: ['WCSPH', 'Wendland C2'], gl: 'sph' },
+    dns_3d: { g: 'turb', n: 'Direct Numerical Simulation', dim: '3D', c: ['RK4', 'Taylor-Green'], gl: 'tg' },
+    des_hybrid: { g: 'turb', n: 'Detached Eddy Simulation', c: ['Spalart-Allmaras', 'DDES', 'IDDES'], gl: 'eddy' },
+    turbomachinery: { g: 'turb', nk: 'js.fn_turbo', c: ['MRF', 'Coriolis'], gl: 'rotor' }
+  };
+  /* glifi 48×48 disegnati a mano: currentColor = colore del gruppo */
+  var GLYPH = {
+    wave: '<path d="M4 25c6-7 12-7 18 0s12 7 18 0l4-3V44H4z" fill="currentColor" opacity=".22"/><path d="M4 25c6-7 12-7 18 0s12 7 18 0l4-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor" opacity=".5"/><circle cx="30" cy="9" r="1.4" fill="currentColor" opacity=".4"/>',
+    wave3: '<path d="M6 30l10-8h28l-10 8z" fill="currentColor" opacity=".2"/><path d="M6 30c5-4 9-4 14 0s9 4 14 0M16 22c5-4 9-4 14 0s9 4 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 30v12h28V30M34 42l10-8V22" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>',
+    ls: '<ellipse cx="24" cy="24" rx="19" ry="15" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/><ellipse cx="24" cy="24" rx="13.5" ry="10.5" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".55"/><ellipse cx="24" cy="24" rx="8" ry="6" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.4"/>',
+    bub: '<circle cx="15" cy="30" r="8" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2"/><circle cx="31" cy="18" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="36" cy="33" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="22" cy="11" r="2" fill="currentColor" opacity=".6"/><path d="M4 42h40" stroke="currentColor" stroke-width="1.2" opacity=".45"/>',
+    d2q9: '<g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M24 24h14M24 24H10M24 24V10M24 24v14M24 24l10-10M24 24 14 14M24 24l10 10M24 24 14 34"/></g><g fill="currentColor"><circle cx="24" cy="24" r="3.2"/><circle cx="38" cy="24" r="2"/><circle cx="10" cy="24" r="2"/><circle cx="24" cy="10" r="2"/><circle cx="24" cy="38" r="2"/><circle cx="34" cy="14" r="1.7"/><circle cx="14" cy="14" r="1.7"/><circle cx="34" cy="34" r="1.7"/><circle cx="14" cy="34" r="1.7"/></g>',
+    cube: '<path d="M10 16l14-8 14 8v16l-14 8-14-8z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 16l14 8 14-8M24 24v16" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><circle cx="24" cy="24" r="2.6" fill="currentColor"/>',
+    sph: '<circle cx="24" cy="24" r="13" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3"/><g fill="currentColor"><circle cx="24" cy="24" r="3.4"/><circle cx="33" cy="20" r="2.4"/><circle cx="17" cy="29" r="2.4"/><circle cx="28" cy="32" r="2.2"/><circle cx="18" cy="17" r="2.2"/><circle cx="41" cy="33" r="1.8" opacity=".5"/><circle cx="7" cy="14" r="1.8" opacity=".5"/></g>',
+    tg: '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 8a6 6 0 1 1-6 6"/><path d="M34 20a6 6 0 1 1 6-6"/><path d="M14 40a6 6 0 1 1 6-6"/><path d="M34 28a6 6 0 1 1-6 6"/></g><path d="M24 4v40M4 24h40" stroke="currentColor" stroke-width="1" opacity=".3"/>',
+    eddy: '<path d="M24 24c0-3 4-3 4 0 0 5-8 5-8 0 0-7 12-7 12 0 0 9-16 9-16 0 0-11 20-11 20 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 40c8-3 14-3 22 0s12 2 18-1" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".45"/>',
+    rotor: '<g class="fx__spin"><g fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 24c2-7 8-12 16-12-2 7-8 11-16 12z"/><path d="M24 24c7 2 12 8 12 16-7-2-11-8-12-16z"/><path d="M24 24c-2 7-8 12-16 12 2-7 8-11 16-12z"/><path d="M24 24c-7-2-12-8-12-16 7 2 11 8 12 16z"/></g><circle cx="24" cy="24" r="4" fill="currentColor"/></g>'
+  };
+
+  function audFluidBuild(host) {
     host.textContent = '';
-    var bar = h('div', { class: 'field3d__bar' }, host);
-    var list = h('ul', { class: 'lab__mods' }, host);
-    var draw = function () {
-      list.textContent = '';
-      ALL.forEach(function (m) {
-        if (aud.f === 'real' && !m.r) return;
-        if (aud.f === 'part' && !m.l) return;
-        var li = h('li', { class: m.r ? 'is-real' : 'is-part' }, list);
-        h('code', {}, li, m.id + '.py');
-        var d = h('span', { class: 'lab__md' }, li, t(m.d));
+    var g0 = FAM[0], mods = g0.m;
+    var nLim = mods.filter(function (m) { return m.l; }).length;
+    var box = h('div', { class: 'fx' }, host);
+
+    /* testata: conteggio, copertura dimensionale, spettro dei gruppi */
+    var hero = h('div', { class: 'fx__hero' }, box);
+    var score = h('div', { class: 'fx__score' }, hero);
+    h('b', {}, score, mods.filter(function (m) { return m.r; }).length + '/' + mods.length);
+    h('span', {}, score, t('js.fx_real'));
+    var facts = h('div', { class: 'fx__facts' }, hero);
+    var dims = h('div', { class: 'fx__dims' }, facts);
+    ['1D', '2D', '3D'].forEach(function (d) {
+      var on = mods.some(function (m) { return (FX[m.id].dim || '').indexOf(d) >= 0; });
+      h('span', { class: on ? 'is-on' : '' }, dims, d);
+    });
+    var lim = h('p', { class: 'fx__limn' }, facts);
+    h('i', {}, lim);
+    lim.appendChild(document.createTextNode(nLim + ' ' + t('js.fx_lim')));
+    var spec = h('div', { class: 'fx__spec', role: 'list' }, hero);
+    FX_G.forEach(function (g) {
+      var n = mods.filter(function (m) { return FX[m.id].g === g.id; }).length;
+      var s = h('a', { class: 'fx__seg', role: 'listitem', href: '#fx-' + g.id, style: '--g:' + g.c + ';flex:' + n }, spec);
+      h('b', {}, s, String(n));
+      h('span', {}, s, t(g.k));
+    });
+
+    /* gruppi di schede */
+    FX_G.forEach(function (g) {
+      var sec = h('section', { class: 'fx__grp', id: 'fx-' + g.id, style: '--g:' + g.c }, box);
+      h('h4', { class: 'fx__gh' }, sec, t(g.k));
+      var grid = h('div', { class: 'fx__grid' }, sec);
+      mods.forEach(function (m) {
+        var x = FX[m.id];
+        if (x.g !== g.id) return;
+        var card = h('article', { class: 'fx__card' + (m.l ? ' has-lim' : '') }, grid);
+        var hd = h('div', { class: 'fx__head' }, card);
+        var gl = h('span', { class: 'fx__gl fx__gl--' + x.gl, 'aria-hidden': 'true' }, hd);
+        gl.innerHTML = '<svg viewBox="0 0 48 48">' + GLYPH[x.gl] + '</svg>';
+        var nm = h('div', { class: 'fx__nm' }, hd);
+        h('b', {}, nm, x.nk ? t(x.nk) : x.n);
+        h('code', {}, nm, m.id + '.py');
+        if (x.dim) h('span', { class: 'fx__dim' }, hd, x.dim);
+        h('p', { class: 'fx__desc' }, card, t(m.d));
+        var chips = h('ul', { class: 'fx__chips' }, card);
+        x.c.forEach(function (c) { h('li', {}, chips, c); });
+        if (x.val) {
+          /* numeri riportati nel limite del modulo: canale con il 20 % di bloccaggio e cavità di Ghia */
+          var vb = h('div', { class: 'fx__val' }, card);
+          h('span', { class: 'fx__vt' }, vb, t('js.fx_val'));
+          [['Cd', f(4.2, 1), 'Re 20'], ['St', f(0.237, 3), 'Re 100'], ['Δ Ghia', '≤ ' + f(0.016, 3), t('js.fx_cavity')]].forEach(function (r) {
+            var it = h('span', { class: 'fx__vs' }, vb);
+            h('em', {}, it, r[0]); h('b', {}, it, r[1]); h('small', {}, it, r[2]);
+          });
+        }
+        var ft = h('div', { class: 'fx__foot' }, card);
+        h('span', { class: 'fx__ok' }, ft, t('js.lab_aud_real1'));
         if (m.l) {
-          var lim = h('span', { class: 'lab__lim' }, d);
-          h('b', {}, lim, t('js.lab_aud_limit') + ': ');
-          lim.appendChild(document.createTextNode(t(m.l)));
+          var dt = h('details', { class: 'fx__lim' }, ft);
+          h('summary', {}, dt, t('js.fx_more'));
+          h('p', {}, dt, t(m.l));
+        } else {
+          h('span', { class: 'fx__nolim' }, ft, t('js.fx_nolim'));
         }
       });
+    });
+  }
+
+  /* ---- Cosa fa ogni modulo: filtro per famiglia, stato e testo ------------------------------ */
+  function audListBuild(host) {
+    host.textContent = '';
+    if (!aud.fam) aud.fam = 'all';
+    if (aud.f === 'real') aud.f = 'all';
+    if (aud.q === undefined) aud.q = '';
+    var ctl = h('div', { class: 'mods__ctl' }, host);
+    var q = h('input', { type: 'search', class: 'mods__q', placeholder: t('js.lab_aud_q'), 'aria-label': t('js.lab_aud_q'), autocomplete: 'off', spellcheck: 'false' }, ctl);
+    q.value = aud.q;
+    var bar = h('div', { class: 'mods__bar' }, ctl);
+    var famBar = h('div', { class: 'mods__fams' }, host);
+    var count = h('p', { class: 'mods__count', 'aria-live': 'polite' }, host);
+    var list = h('div', { class: 'mods' }, host);
+    var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+    var draw = function () {
+      list.textContent = '';
+      var needle = norm(aud.q.trim()), shown = 0;
+      FAM.forEach(function (g, gi) {
+        if (aud.fam !== 'all' && aud.fam !== String(gi)) return;
+        var rows = g.m.filter(function (m) {
+          if (aud.f === 'part' && !m.l) return false;
+          if (aud.f === 'clean' && m.l) return false;
+          if (!needle) return true;
+          var hay = norm(m.id + ' ' + t(m.d) + ' ' + (m.l ? t(m.l) : '') + ' ' + (FX[m.id] ? FX[m.id].c.join(' ') : ''));
+          return hay.indexOf(needle) >= 0;
+        });
+        if (!rows.length) return;
+        shown += rows.length;
+        var sec = h('section', { class: 'mods__fam' }, list);
+        var fh = h('div', { class: 'mods__fh' }, sec);
+        h('b', {}, fh, t(g.k));
+        var nl = g.m.filter(function (m) { return m.l; }).length;
+        h('span', {}, fh, g.m.length + ' · ' + nl + ' ' + t('js.lab_aud_part').toLowerCase());
+        var ul = h('ul', { class: 'mods__grid' }, sec);
+        rows.forEach(function (m) {
+          var li = h('li', { class: 'mod' + (m.l ? ' has-lim' : '') }, ul);
+          var top = h('div', { class: 'mod__top' }, li);
+          h('code', {}, top, m.id + '.py');
+          h('span', { class: 'mod__b mod__b--ok' }, top, t('js.lab_aud_real1'));
+          if (m.l) h('span', { class: 'mod__b mod__b--lim' }, top, t('js.lab_aud_limit'));
+          h('p', { class: 'mod__d' }, li, t(m.d));
+          if (m.l) {
+            var dt = h('details', { class: 'mod__lim' }, li);
+            h('summary', {}, dt, t('js.fx_more'));
+            h('p', {}, dt, t(m.l));
+          }
+        });
+      });
+      count.textContent = shown + ' / ' + ALL.length + ' ' + t('js.lab_aud_n');
+      if (!shown) h('p', { class: 'mods__none' }, list, t('js.lab_aud_none'));
     };
     seg(bar, [
       { id: 'all', label: t('js.lab_aud_all') + ' ' + ALL.length },
-      { id: 'real', label: t('js.lab_aud_real') + ' ' + N_REAL },
+      { id: 'clean', label: t('js.lab_aud_nolim') + ' ' + (ALL.length - N_LIM) },
       { id: 'part', label: t('js.lab_aud_part') + ' ' + N_LIM }
     ], aud.f, function (id) { aud.f = id; draw(); });
+    seg(famBar, [{ id: 'all', label: t('js.lab_aud_fams') }].concat(FAM.map(function (g, gi) {
+      return { id: String(gi), label: t(g.k) + ' ' + g.m.length };
+    })), aud.fam, function (id) { aud.fam = id; draw(); });
+    q.addEventListener('input', function () { aud.q = q.value; draw(); });
     draw();
   }
 
   /* ---- avvio ------------------------------------------------------------------------------- */
-  var MOUNTS = { 'lab-hc': hcBuild, 'lab-rrf': rrfBuild, 'lab-heat': heatBuild, 'lab-fin': finBuild, 'lab-aud-fam': audFamBuild, 'lab-aud-list': audListBuild };
+  var MOUNTS = { 'lab-hc': hcBuild, 'lab-rrf': rrfBuild, 'lab-heat': heatBuild, 'lab-fin': finBuild, 'lab-aud-fam': audFamBuild, 'lab-aud-fluid': audFluidBuild, 'lab-aud-list': audListBuild };
 
   function renderAll() {
     Object.keys(MOUNTS).forEach(function (id) {

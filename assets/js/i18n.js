@@ -63,6 +63,23 @@ var DICT = window.__DICT = {
   "js.lab_aud_real1": "Reale",
   "js.lab_aud_part1": "Parziale",
   "js.lab_aud_limit": "Limite",
+  "js.lab_aud_nolim": "Senza limite",
+  "js.lab_aud_fams": "Tutte le famiglie",
+  "js.lab_aud_q": "Cerca un modulo o un metodo",
+  "js.lab_aud_n": "moduli",
+  "js.lab_aud_none": "Nessun modulo corrisponde alla ricerca.",
+  "js.fx_g_iface": "Interfacce e cambio di fase",
+  "js.fx_g_meso": "Mesoscala: lattice Boltzmann",
+  "js.fx_g_free": "Senza griglia",
+  "js.fx_g_turb": "Turbolenza e macchine rotanti",
+  "js.fx_real": "nuclei reali",
+  "js.fx_lim": "con limite dichiarato",
+  "js.fx_val": "Verifica nel modulo",
+  "js.fx_more": "Leggi il limite",
+  "js.fx_nolim": "Nessun limite segnalato dall'audit",
+  "js.fx_cavity": "cavità",
+  "js.fn_cav": "Cavitazione",
+  "js.fn_turbo": "Turbomacchine (MRF)",
   "js.fam_fluid": "Fluidi e multifase",
   "js.fam_part": "Particelle e granulari",
   "js.fam_react": "Reazioni, trasporto, energia",
@@ -181,7 +198,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = 'assets/js/lang/' + lang + '.js?v=20261121c';
+    s.src = 'assets/js/lang/' + lang + '.js?v=20261122h';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

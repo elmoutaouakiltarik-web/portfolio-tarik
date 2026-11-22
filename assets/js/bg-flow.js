@@ -103,7 +103,7 @@
     '  else { al=solid?.38:.06+.56*pow(a,.8); gl_PointSize=max(1.,uP.z/gl_Position.w*(1.+.7*a)); }',
     // reading lane: the centred content column stays calm, the margins carry the effect
     '  float nx=abs(gl_Position.x/gl_Position.w);',
-    '  float lane=mix(.3,1.,smoothstep(.5,.95,nx));',
+    '  float lane=mix(.22,1.,smoothstep(.45,.95,nx));',
     '  al*=fog*edge*lane;',
     '  vCol=vec4(col*al,al);',
     '}'
@@ -319,10 +319,7 @@
     col.s2 = hex(cs.getPropertyValue('--s2'), [0.76, 0.34, 0.1]);
   }
   readColors();
-  if (window.matchMedia) {
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    if (mq.addEventListener) mq.addEventListener('change', function () { readColors(); if (!running) draw(); });
-  }
+  window.addEventListener('themechange', function () { readColors(); if (!running) draw(); });
 
   /* ---------- drawing ---------- */
   var dpr = 1, W = 0, H = 0;

@@ -9,9 +9,13 @@
    // in un altro file, spostarli in un modulo condiviso. */
 (function () {
   'use strict';
-  var BASE = 'assets/data/', V = '?v=20261122a';
+  var BASE = 'assets/data/', V = '?v=20261122h';
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var darkMQ = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+  /* page theme (head script in index.html): same shape as a MediaQueryList, follows the manual toggle too */
+  var darkMQ = {
+    get matches() { return window.isDark ? window.isDark() : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); },
+    addEventListener: function (_, f) { window.addEventListener('themechange', f); }
+  };
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
   var f = function (n, d) { return window.I18N ? window.I18N.fmt(n, d) : n.toFixed(d); };
 
@@ -120,14 +124,21 @@
         '#version 300 es',
         'precision highp float;',
         'in vec3 vN; in float vU; in vec3 vP; out vec4 o;',
-        'uniform vec3 uNeg, uMid, uPos, uLine, uBody; uniform float uAmb, uIso;',
+        'uniform vec3 uNeg, uMid, uPos, uLine, uBody, uE; uniform float uAmb, uIso, uSpec;',
         'void main(){',
         '  vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n;',
-        '  float l=uAmb+(1.0-uAmb)*max(dot(n,normalize(vec3(-0.35,1.0,0.55))),0.0);',
-        '  if(vU>1.5){ o=vec4(uBody*(0.55+0.45*l),1.0); return; }',
+        /* luce: ambiente emisferico (cielo/suolo), diffusa, speculare Blinn-Phong e un filo di rim */
+        '  vec3 L=normalize(vec3(-0.35,1.0,0.55)), V=normalize(uE-vP), Hh=normalize(L+V);',
+        '  float d=max(dot(n,L),0.0), hemi=0.82+0.18*n.y;',
+        '  float l=uAmb*hemi+(1.0-uAmb)*d;',
+        /* speculare anti-aliasing: dove la normale cambia più in fretta di un pixel il riflesso si spegne,
+           così il rumore fine del campo non diventa granulato luccicante */
+        '  float sp=uSpec*pow(max(dot(n,Hh),0.0),56.0)*step(0.0,d)*clamp(1.0-6.0*length(fwidth(n)),0.0,1.0);',
+        '  float rim=pow(1.0-max(dot(n,V),0.0),3.0)*0.10;',
+        '  if(vU>1.5){ o=vec4(uBody*(0.55+0.45*l)+sp+rim,1.0); return; }',
         '  float s=clamp(vU,-1.0,1.0);',
         '  vec3 c = s<0.0 ? mix(uMid,uNeg,-s) : mix(uMid,uPos,s);',
-        '  c*=l;',
+        '  c=c*l+sp+rim*c;',
         '  if(uIso>0.0){',
         '    float v=vU*uIso, w=fwidth(v);',
         '    float a=(1.0-clamp(abs(fract(v+0.5)-0.5)/max(w,1e-4)-0.5,0.0,1.0))*step(w,0.35)*step(0.06,abs(vU))*0.5;',
@@ -136,7 +147,7 @@
         '  o=vec4(c,1.0);',
         '}'].join('\n')));
       gl.linkProgram(prog);
-      ['uM', 'uNeg', 'uMid', 'uPos', 'uLine', 'uBody', 'uAmb', 'uIso'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+      ['uM', 'uNeg', 'uMid', 'uPos', 'uLine', 'uBody', 'uAmb', 'uIso', 'uE', 'uSpec'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     }
 
     /* griglia nx × ny: righe j crescenti = verso il fondo (z negativo), così il coperchio della cavità sta in fondo */
@@ -250,11 +261,36 @@
           title: key === 'psi' ? 'ψ / (U · L)' : 'ω · L / U', div: true };
       sc.iso = key === 'psi' ? 8 : 0;
     }
+    /* densità SIMP nx × ny → griglia F volte più fine: bilineare, 2F² passate binomiali (σ ≈ una cella)
+       e smoothstep attorno a ρ = 0.5, così il pezzo si legge come un solido estruso e non a gradini */
+    function upTopo(src, nx, ny, F) {
+      var ux = (nx - 1) * F + 1, uy = (ny - 1) * F + 1, a = new Float32Array(ux * uy), b = new Float32Array(ux * uy), i, j, k;
+      for (j = 0; j < uy; j++) {
+        var y = j / F, j0 = Math.min(ny - 2, Math.floor(y)), fy = y - j0;
+        for (i = 0; i < ux; i++) {
+          var x = i / F, i0 = Math.min(nx - 2, Math.floor(x)), fx = x - i0, o = j0 * nx + i0;
+          a[j * ux + i] = ((src[o] * (1 - fx) + src[o + 1] * fx) * (1 - fy) + (src[o + nx] * (1 - fx) + src[o + nx + 1] * fx) * fy) / 255;
+        }
+      }
+      for (var pass = 0; pass < 2 * F * F; pass++) {    /* σ = √(passate / 2) celle fini = F = una cella del solver */
+        for (j = 0; j < uy; j++) for (i = 0; i < ux; i++) {
+          k = j * ux + i;
+          b[k] = (a[k - (i > 0)] + 2 * a[k] + a[k + (i < ux - 1)]) / 4;
+        }
+        for (j = 0; j < uy; j++) for (i = 0; i < ux; i++) {
+          k = j * ux + i;
+          a[k] = (b[k - (j > 0) * ux] + 2 * b[k] + b[k + (j < uy - 1) * ux]) / 4;
+        }
+      }
+      for (k = 0; k < a.length; k++) { var s = clamp((a[k] - 0.3) / 0.4, 0, 1); a[k] = s * s * (3 - 2 * s); }
+      return { rho: a, ux: ux, uy: uy };
+    }
     function fieldsTopo(sc) {
-      var m = sc.meta, N = m.nx * m.ny, h = sc.h || (sc.h = new Float32Array(N)), c = sc.c || (sc.c = new Float32Array(N));
+      var N = sc.nx * sc.ny, h = sc.h || (sc.h = new Float32Array(N)), c = sc.c || (sc.c = new Float32Array(N));
       for (var k = 0; k < N; k++) {
-        var v = sc.data[k] / 255;
-        c[k] = v; h[k] = v * sc.H;
+        var v = sc.rho[k];
+        /* colore pieno già dal piede della parete: il pezzo si legge come un solido, non come una sfumatura */
+        c[k] = Math.min(1, v * 6); h[k] = v * sc.H;
       }
       sc.legend = { lo: '0', hi: '1', mid: '', title: 'ρ', div: false };
     }
@@ -279,6 +315,9 @@
     function text(ctx, p, txt, align, dx, dy) {
       var s = proj(p);
       ctx.textAlign = align || 'center';
+      /* alone del colore di fondo: l'etichetta resta leggibile anche sopra la superficie */
+      ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = col.sMid;
+      ctx.strokeText(txt, s[0] + (dx || 0), s[1] + (dy || 0));
       ctx.fillText(txt, s[0] + (dx || 0), s[1] + (dy || 0));
     }
 
@@ -311,6 +350,7 @@
       gl.uniform3fv(loc.uNeg, col.neg); gl.uniform3fv(loc.uPos, col.pos); gl.uniform3fv(loc.uMid, col.mid);
       gl.uniform3fv(loc.uLine, col.line); gl.uniform3fv(loc.uBody, col.body);
       gl.uniform1f(loc.uAmb, col.dark ? 0.55 : 0.6); gl.uniform1f(loc.uIso, sc.iso || 0);
+      gl.uniform3fv(loc.uE, e); gl.uniform1f(loc.uSpec, col.dark ? 0.22 : 0.14);
       gl.drawElements(gl.TRIANGLES, sc.nIdx, sc.idxType, 0);
 
       /* primo piano: etichette e scala dei colori */
@@ -421,7 +461,9 @@
         } else {
           sc.data = new Uint8Array(buf);
           if (sc.data.length !== m.nx * m.ny) throw new Error('size');
-          build(sc, m.nx, m.ny, null);
+          var up = upTopo(sc.data, m.nx, m.ny, Math.max(1, Math.min(4, Math.round(384 / m.nx))));
+          sc.rho = up.rho;
+          build(sc, up.ux, up.uy, null);
         }
         sc.view = { yaw: sc.home.yaw, pitch: sc.home.pitch, dist: sc.home.dist };
         sc.dirty = true; sc.ready = true;
@@ -480,6 +522,7 @@
       meta = m;
       root.classList.add('is-3d');
       colors(); setupProgram(); size();
+      setPlaying(false);    /* etichetta e aria-pressed coerenti con lo stato reale (con movimento ridotto resta «Riproduci») */
       if (darkMQ) darkMQ.addEventListener('change', function () { colors(); if (cur) { cur.dirty = true; draw(); } });
       if ('ResizeObserver' in window) new ResizeObserver(function () { size(); render(); }).observe(stage);
       var started = false;

@@ -75,8 +75,17 @@ def topology(t):
     m = META["topo"]
     nx, ny = m["nx"], m["ny"]
     rho = np.fromfile(DATA / "engine-topo.bin", dtype=np.uint8).astype(np.float32).reshape(ny, nx) / 255
-    # smooth bicubic upsampling of the density (no ringing), then shown pixel for pixel
+    # bicubic upsampling, a Gaussian blur of about one solver cell and a smoothstep around
+    # rho = 0.5: the grey checkerboard of the raw density becomes a crisp, anti-aliased solid
     rho = np.asarray(Image.fromarray(rho).resize((1200, 600), Image.BICUBIC)).clip(0, 1)
+    sig = 0.95 * 1200 / nx
+    r = int(3 * sig) + 1
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / sig) ** 2); k /= k.sum()
+    pad = np.pad(rho, r, mode="edge")
+    pad = np.apply_along_axis(lambda v: np.convolve(v, k, mode="same"), 1, pad)
+    rho = np.apply_along_axis(lambda v: np.convolve(v, k, mode="same"), 0, pad)[r:-r, r:-r]
+    x = ((rho - 0.42) / 0.16).clip(0, 1)
+    rho = x * x * (3 - 2 * x)
     cmap = LinearSegmentedColormap.from_list("d", [t["surface"], t["ink"]])
     fig, ax = canvas(1200, 600, t["surface"])
     ax.imshow(rho, cmap=cmap, vmin=0, vmax=1, interpolation="nearest", origin="lower",

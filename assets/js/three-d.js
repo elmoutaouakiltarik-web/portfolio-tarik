@@ -7,7 +7,11 @@
   'use strict';
   var NT = 241, NX = 201;
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var darkMQ = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+  /* page theme (head script in index.html): same shape as a MediaQueryList, follows the manual toggle too */
+  var darkMQ = {
+    get matches() { return window.isDark ? window.isDark() : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); },
+    addEventListener: function (_, f) { window.addEventListener('themechange', f); }
+  };
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
   var f = function (n, d) { return window.I18N ? window.I18N.fmt(n, d) : n.toFixed(d); };
 
@@ -134,13 +138,16 @@
         '#version 300 es',
         'precision highp float;',
         'in vec3 vN; in float vU; in vec3 vP; out vec4 o;',
-        'uniform vec3 uNeg, uMid, uPos, uLine, uCut; uniform float uX, uAmb;',
+        'uniform vec3 uNeg, uMid, uPos, uLine, uCut, uE; uniform float uX, uAmb, uSpec;',
         'void main(){',
         '  float s=clamp(vU,-1.0,1.0);',
         '  vec3 c = s<0.0 ? mix(uMid,uNeg,-s) : mix(uMid,uPos,s);',
         '  vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n;',
-        '  float l=uAmb+(1.0-uAmb)*max(dot(n,normalize(vec3(-0.35,1.0,0.55))),0.0);',
-        '  c*=l;',
+        /* stessa luce della scena del motore: emisferica + diffusa + Blinn-Phong + rim leggero */
+        '  vec3 L=normalize(vec3(-0.35,1.0,0.55)), V=normalize(uE-vP), Hh=normalize(L+V);',
+        '  float d=max(dot(n,L),0.0), l=uAmb*(0.82+0.18*n.y)+(1.0-uAmb)*d;',
+        '  float sp=uSpec*pow(max(dot(n,Hh),0.0),56.0)*step(0.0,d)*clamp(1.0-6.0*length(fwidth(n)),0.0,1.0);',
+        '  c=c*l+sp+pow(1.0-max(dot(n,V),0.0),3.0)*0.10*c;',
         /* isolinee ogni 0,25 di u, tolte dove il gradiente esplode (fronte d'urto) */
         '  float v=vU*4.0, w=fwidth(v);',
         '  float a=(1.0-clamp(abs(fract(v+0.5)-0.5)/max(w,1e-4)-0.5,0.0,1.0))*step(w,0.35)*step(0.12,abs(vU))*0.55;',
@@ -150,7 +157,7 @@
         '  o=vec4(c,1.0);',
         '}'].join('\n')));
       gl.linkProgram(prog);
-      ['uM', 'uNeg', 'uMid', 'uPos', 'uLine', 'uCut', 'uX', 'uAmb'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+      ['uM', 'uNeg', 'uMid', 'uPos', 'uLine', 'uCut', 'uX', 'uAmb', 'uE', 'uSpec'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
 
       var P = new Float32Array(NT * NX * 3), N = new Float32Array(NT * NX * 3), A = new Float32Array(NT * NX);
       var u = function (i, j) { return U[Math.min(NT - 1, Math.max(0, i)) * NX + Math.min(NX - 1, Math.max(0, j))]; };
@@ -237,6 +244,7 @@
       gl.uniform3fv(loc.uNeg, col.neg); gl.uniform3fv(loc.uPos, col.pos); gl.uniform3fv(loc.uMid, col.mid);
       gl.uniform3fv(loc.uLine, col.line); gl.uniform3fv(loc.uCut, rgb(col.ink));
       gl.uniform1f(loc.uX, X(tv)); gl.uniform1f(loc.uAmb, col.dark ? 0.55 : 0.6);
+      gl.uniform3fv(loc.uE, e); gl.uniform1f(loc.uSpec, col.dark ? 0.22 : 0.14);
       gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0);
 
       /* primo piano: profilo della sezione proiettato sulla parete di fondo, etichette */
