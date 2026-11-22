@@ -23,13 +23,14 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=20261121a">
+<link rel="stylesheet" href="assets/css/main.css?v=20261121c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Industrial AI & Agentic Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-480.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20261121a" defer></script>
-<script src="assets/js/charts.js?v=20261121a" defer></script>
-<script src="assets/js/three-d.js?v=20261121a" defer></script>
+<script src="assets/js/i18n.js?v=20261121c" defer></script>
+<script src="assets/js/charts.js?v=20261121c" defer></script>
+<script src="assets/js/three-d.js?v=20261121c" defer></script>
+<script src="assets/js/lab.js?v=20261121c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -39,6 +40,7 @@
     <a class="brand" href="#main">Tarik El Moutaouakil</a>
     <nav class="nav" aria-label="Sezioni" data-i18n-attr="aria-label:a11y.nav">
       <a href="#work" data-i18n="nav.work">Lavori</a>
+      <a href="#lab" data-i18n="nav.lab">Laboratorio</a>
       <a href="#experience" data-i18n="nav.experience">Esperienza</a>
       <a href="#education" data-i18n="nav.education">Formazione</a>
       <a href="#contact" data-i18n="nav.contact">Contatti</a>
@@ -210,6 +212,113 @@
     </div>
     <div class="case__body">
       <p data-i18n="aegis.p1">Piano di controllo per la sicurezza difensiva: un’API in Go con dashboard che coordina strumenti open source già diffusi (Wazuh, Suricata, CrowdSec, MISP, regole Sigma) invece di sostituirli. Correlazione degli eventi, playbook di risposta e visibilità passiva, in sola lettura, sulle reti OT/ICS.</p>
+    </div>
+  </article>
+</section>
+
+<section id="lab" class="section wrap">
+  <header class="section__head">
+    <h2 data-i18n="lab.title">Laboratorio</h2>
+    <p class="section__lead" data-i18n="lab.intro">Quattro cose che puoi toccare. Ogni demo ricalcola in diretta la matematica di un mio progetto: lo stesso algoritmo, in miniatura, dentro il tuo browser.</p>
+  </header>
+
+  <article class="case">
+    <div class="case__meta">
+      <h3 data-i18n="lab.hc_h">Catena di hash: prova a manometterla</h3>
+      <p class="tags" data-i18n="lab.hc_tags">SHA-256 reale · WebCrypto · C++17</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="lab.hc_p1">Il journal di charger_monitor lega ogni sessione di ricarica alla precedente: l’hash di una riga è lo SHA-256 dell’hash precedente, una tabulazione e il contenuto della riga. Cambia i kWh di una sessione qui sotto: il browser ricalcola davvero gli hash e la verifica indica la prima riga alterata.</p>
+      <p data-i18n="lab.hc_p2">Poi fai l’attaccante. Riscrivi l’hash della riga modificata e si rompe il legame con la successiva; riscrivi tutta la catena da lì e torna coerente. Resta l’ancora esterna, nel progetto una marca temporale RFC 3161: la testa della catena non coincide più con quella certificata. Una catena valida prova la coerenza interna, da sola non l’autore. La demo è semplificata: niente HMAC e nessuna marca reale.</p>
+    </div>
+    <div class="case__figs">
+      <figure class="chart">
+        <figcaption><b data-i18n="lab.hc_c_t">Sei sessioni, una catena</b><span data-i18n="lab.hc_c_s">Valori di esempio. Gli hash sono SHA-256 veri, ricalcolati a ogni modifica.</span></figcaption>
+        <div class="lab" id="lab-hc"></div>
+      </figure>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case__meta">
+      <h3 data-i18n="lab.rrf_h">Fusione RRF: perché la ricerca ibrida funziona</h3>
+      <p class="tags" data-i18n="lab.rrf_tags">Python · BM25 + vettori · k = 60</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="lab.rrf_p1">hybrid-rag-mcp fonde due classifiche, una per similarità vettoriale e una per BM25, con la Reciprocal Rank Fusion: il punteggio di un documento è la somma di 1/(k + posizione) su tutte le classifiche (Cormack et al., SIGIR 2009). Non c’è nessun peso da calibrare, perché i punteggi grezzi dei due motori non sono confrontabili: contano solo le posizioni.</p>
+      <p data-i18n="lab.rrf_p2">Sposta k. Con k piccolo conta soprattutto chi è primo in una lista, anche se compare in una sola; con k grande conta chi compare in entrambe. Il valore 60 è quello dell’articolo originale.</p>
+    </div>
+    <div class="case__figs">
+      <figure class="chart">
+        <figcaption><b data-i18n="lab.rrf_c_t">Due classifiche, un risultato</b><span data-i18n="lab.rrf_c_s">Blu: contributo della lista vettoriale. Arancio: BM25. Accanto al nome le posizioni v e b, un trattino se il documento manca.</span></figcaption>
+        <div class="lab" id="lab-rrf"></div>
+      </figure>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case__meta">
+      <h3 data-i18n="lab.heat_h">Equazione del calore nello spazio di Fourier</h3>
+      <p class="tags" data-i18n="lab.heat_tags">NumPy · PyTorch · FNO · soluzione esatta</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="lab.heat_p1">physics-surrogate-benchmarks confronta un operatore neurale di Fourier con la soluzione esatta dell’equazione del calore, che nello spazio di Fourier è una moltiplicazione: ogni modo k decade come exp(−ν(2πk)²T). Qui c’è la stessa formula, con tre modi, a un istante qualsiasi.</p>
+      <p data-i18n="lab.heat_p2">La curva è una funzione continua e i punti sono solo campioni. Lo stesso riferimento esatto vale a 64, 128 o 256 punti, ed è per questo che un surrogato addestrato a 64 punti si può misurare anche a risoluzioni più fini.</p>
+    </div>
+    <div class="case__figs">
+      <figure class="chart">
+        <figcaption><b data-i18n="lab.heat_c_t">u(x, t) per tre modi di Fourier</b><span data-i18n="lab.heat_c_s">Tratteggio: condizione iniziale. Linea: soluzione esatta. Punti: campioni sulla griglia scelta.</span></figcaption>
+        <div class="lab" id="lab-heat"></div>
+      </figure>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case__meta">
+      <h3 data-i18n="lab.fin_h">Calcolatore di costo del routing</h3>
+      <p class="tags" data-i18n="lab.fin_tags">Python · seed 42 · provider simulati</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="lab.fin_p1">I numeri del benchmark di agent-finops-router, scalati linearmente al tuo volume. Sono costi per richiesta misurati su provider simulati: dicono quanto vale la logica di routing, non quanto costerà il tuo traffico reale né se le risposte restano buone.</p>
+    </div>
+    <div class="case__figs">
+      <figure class="chart">
+        <figcaption><b data-i18n="lab.fin_c_t">Spesa mensile per strategia</b><span data-i18n="lab.fin_c_s">Tasso di successo al 100 % in tutte e tre le strategie.</span></figcaption>
+        <div class="lab" id="lab-fin"></div>
+      </figure>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case__meta">
+      <h3 data-i18n="lab.aud_h">CFDML · audit del codice</h3>
+      <p class="tags" data-i18n="lab.aud_tags">31 moduli solver · lettura del codice · codice privato</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="lab.aud_p1">Ho fatto leggere e classificare uno per uno i 31 moduli solver fisici del pacchetto cfd/ di CFDML: 24 contengono un nucleo numerico reale e verificabile, 7 sono parziali, nessuno è uno stub. Sotto c’è la capacità di ogni modulo in una riga e, dove c’è, il limite.</p>
+      <p data-i18n="lab.aud_p2">«Reale» vuol dire che il file implementa davvero lo schema numerico che dichiara, non che l’accuratezza sia validata: i 72 test dei solver passano in circa quattro minuti, ma sono test di fumo, e su due casi di riferimento (cavità e cilindro) l’accuratezza misurata è ancora lontana dal livello industriale. La classificazione nasce da una lettura assistita da agenti, ricontrollata a campione sui punti critici; il codice è privato, quindi da fuori non è replicabile. Leggila come un inventario onesto, non come una certificazione.</p>
+      <p class="callout" data-i18n="lab.aud_p3">I tre limiti più rilevanti: il flusso di Rusanov in cavitation.py usa la pressione dei bordi globali al posto di quella locale; population_balance.py ripiega su pesi uguali quando la procedura Product-Difference non converge; i cicli Python puri di multiphase_3d.py non scalano oltre risoluzioni basse. Sono nel mio elenco di lavoro.</p>
+    </div>
+    <div class="case__figs case__figs--one">
+      <figure class="chart">
+        <figcaption><b data-i18n="lab.aud_c_t">Maturità dei 31 moduli per famiglia</b><span data-i18n="lab.aud_c_s">Tessera piena: nucleo numerico reale. Tratteggiata: parziale, con limite dichiarato. Clicca un modulo per leggerne la capacità.</span></figcaption>
+        <div class="lab" id="lab-aud-fam"></div>
+      </figure>
+      <figure class="chart">
+        <figcaption><b data-i18n="lab.aud_e_t">Cosa fa ogni modulo</b><span data-i18n="lab.aud_e_s">Filtra per stato. I moduli parziali mostrano anche il limite.</span></figcaption>
+        <div class="lab" id="lab-aud-list"></div>
+      </figure>
+    </div>
+  </article>
+
+  <article class="case case--last">
+    <div class="case__meta">
+      <h3 data-i18n="lab.how_h">Metodo</h3>
+      <p class="tags" data-i18n="lab.how_tags">verification-first</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="lab.how_p1">Ogni numero in questa pagina viene da un test eseguito, da un file che puoi aprire o da una formula che puoi cambiare qui sopra. Quando un risultato è debole lo scrivo: un difetto dichiarato vale più di un «tutto funziona» che nessuno può controllare.</p>
+      <p data-i18n="lab.how_p2">Prima di affermare qualcosa lo riproduco, e quando un controllo automatico contraddice il codice vince il codice: nell’audit qui sopra un difetto segnalato da un assistente è risultato inesistente alla lettura e l’ho scartato.</p>
     </div>
   </article>
 </section>
