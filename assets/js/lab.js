@@ -382,10 +382,10 @@
   var FAM = [
     { k: 'js.fam_fluid', m: [
       { id: 'multiphase', r: 1, d: 'js.m_multiphase' },
-      { id: 'multiphase_3d', r: 0, d: 'js.m_multiphase_3d', l: 'js.l_multiphase_3d' },
-      { id: 'level_set_2d', r: 0, d: 'js.m_level_set_2d', l: 'js.l_level_set_2d' },
-      { id: 'cavitation', r: 0, d: 'js.m_cavitation', l: 'js.l_cavitation' },
-      { id: 'lbm', r: 0, d: 'js.m_lbm', l: 'js.l_lbm' },
+      { id: 'multiphase_3d', r: 1, d: 'js.m_multiphase_3d', l: 'js.l_multiphase_3d' },
+      { id: 'level_set_2d', r: 1, d: 'js.m_level_set_2d', l: 'js.l_level_set_2d' },
+      { id: 'cavitation', r: 1, d: 'js.m_cavitation', l: 'js.l_cavitation' },
+      { id: 'lbm', r: 1, d: 'js.m_lbm', l: 'js.l_lbm' },
       { id: 'lbm_d3q19', r: 1, d: 'js.m_lbm_d3q19' },
       { id: 'sph', r: 1, d: 'js.m_sph' },
       { id: 'dns_3d', r: 1, d: 'js.m_dns_3d' },
@@ -395,16 +395,16 @@
       { id: 'lagrangian_particles', r: 1, d: 'js.m_lagrangian_particles' },
       { id: 'dem_granular', r: 1, d: 'js.m_dem_granular' },
       { id: 'nbody_barnes_hut', r: 1, d: 'js.m_nbody_barnes_hut' },
-      { id: 'population_balance', r: 0, d: 'js.m_population_balance', l: 'js.l_population_balance' }] },
+      { id: 'population_balance', r: 1, d: 'js.m_population_balance', l: 'js.l_population_balance' }] },
     { k: 'js.fam_react', m: [
       { id: 'combustion', r: 1, d: 'js.m_combustion' },
       { id: 'reactive_transport', r: 1, d: 'js.m_reactive_transport' },
       { id: 'phase_field_solidification', r: 1, d: 'js.m_phase_field_solidification' },
       { id: 'poisson_nernst_planck', r: 1, d: 'js.m_poisson_nernst_planck' },
-      { id: 'battery_p2d', r: 0, d: 'js.m_battery_p2d', l: 'js.l_battery_p2d' },
+      { id: 'battery_p2d', r: 1, d: 'js.m_battery_p2d', l: 'js.l_battery_p2d' },
       { id: 'radiation_dom', r: 1, d: 'js.m_radiation_dom' }] },
     { k: 'js.fam_coup', m: [
-      { id: 'fsi', r: 0, d: 'js.m_fsi', l: 'js.l_fsi' },
+      { id: 'fsi', r: 1, d: 'js.m_fsi', l: 'js.l_fsi' },
       { id: 'mhd_2d', r: 1, d: 'js.m_mhd_2d' },
       { id: 'acoustics', r: 1, d: 'js.m_acoustics' },
       { id: 'acoustic_helmholtz', r: 1, d: 'js.m_acoustic_helmholtz' }] },
@@ -421,6 +421,7 @@
   var aud = { f: 'all', sel: '' };
   var ALL = FAM.reduce(function (a, g) { return a.concat(g.m); }, []);
   var N_REAL = ALL.filter(function (m) { return m.r; }).length;
+  var N_LIM = ALL.filter(function (m) { return m.l; }).length;
 
   function audDonut(parent) {
     var NS = 'http://www.w3.org/2000/svg', R = 44, C = 2 * Math.PI * R;
@@ -438,8 +439,8 @@
       svg.appendChild(c);
     };
     var real = C * N_REAL / ALL.length;
-    arc('aud__arc aud__arc--real', real - 2, 0);
-    arc('aud__arc aud__arc--part', C - real - 2, real);
+    arc('aud__arc aud__arc--real', N_REAL === ALL.length ? C : real - 2, 0);
+    if (N_REAL < ALL.length) arc('aud__arc aud__arc--part', C - real - 2, real);
     parent.appendChild(svg);
   }
 
@@ -454,7 +455,7 @@
     h('span', {}, num, '/ ' + ALL.length);
     var leg = h('ul', { class: 'aud__leg' }, top);
     var l1 = h('li', {}, leg); h('i', { class: 'aud__dot aud__dot--real' }, l1); h('span', {}, l1, t('js.lab_aud_real') + ' · ' + N_REAL);
-    var l2 = h('li', {}, leg); h('i', { class: 'aud__dot aud__dot--part' }, l2); h('span', {}, l2, t('js.lab_aud_part') + ' · ' + (ALL.length - N_REAL));
+    var l2 = h('li', {}, leg); h('i', { class: 'aud__dot aud__dot--part' }, l2); h('span', {}, l2, t('js.lab_aud_part') + ' · ' + N_LIM);
     var det = h('div', { class: 'aud__det' }, board);
     det.setAttribute('aria-live', 'polite');
     var tiles = [];
@@ -486,7 +487,7 @@
       h('i', { style: 'width:' + Math.round(100 * real / g.m.length) + '%' }, bar);
       var ul = h('div', { class: 'aud__tiles' }, card);
       g.m.forEach(function (m) {
-        var b = h('button', { type: 'button', class: 'aud__t ' + (m.r ? 'is-real' : 'is-part'), 'data-id': m.id }, ul, m.id);
+        var b = h('button', { type: 'button', class: 'aud__t ' + (m.r ? 'is-real' : 'is-part') + (m.l ? ' has-lim' : ''), 'data-id': m.id }, ul, m.id);
         b.addEventListener('click', function () { show(m.id); });
         tiles.push(b);
       });
@@ -502,7 +503,7 @@
       list.textContent = '';
       ALL.forEach(function (m) {
         if (aud.f === 'real' && !m.r) return;
-        if (aud.f === 'part' && m.r) return;
+        if (aud.f === 'part' && !m.l) return;
         var li = h('li', { class: m.r ? 'is-real' : 'is-part' }, list);
         h('code', {}, li, m.id + '.py');
         var d = h('span', { class: 'lab__md' }, li, t(m.d));
@@ -516,7 +517,7 @@
     seg(bar, [
       { id: 'all', label: t('js.lab_aud_all') + ' ' + ALL.length },
       { id: 'real', label: t('js.lab_aud_real') + ' ' + N_REAL },
-      { id: 'part', label: t('js.lab_aud_part') + ' ' + (ALL.length - N_REAL) }
+      { id: 'part', label: t('js.lab_aud_part') + ' ' + N_LIM }
     ], aud.f, function (id) { aud.f = id; draw(); });
     draw();
   }

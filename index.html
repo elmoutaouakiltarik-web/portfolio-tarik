@@ -23,14 +23,15 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=20261121c">
+<link rel="stylesheet" href="assets/css/main.css?v=20261122c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Industrial AI & Agentic Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-480.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20261121c" defer></script>
-<script src="assets/js/charts.js?v=20261121c" defer></script>
-<script src="assets/js/three-d.js?v=20261121c" defer></script>
-<script src="assets/js/lab.js?v=20261121c" defer></script>
+<script src="assets/js/i18n.js?v=20261122c" defer></script>
+<script src="assets/js/charts.js?v=20261122c" defer></script>
+<script src="assets/js/three-d.js?v=20261122c" defer></script>
+<script src="assets/js/engine3d.js?v=20261122c" defer></script>
+<script src="assets/js/lab.js?v=20261122c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -40,6 +41,7 @@
     <a class="brand" href="#main">Tarik El Moutaouakil</a>
     <nav class="nav" aria-label="Sezioni" data-i18n-attr="aria-label:a11y.nav">
       <a href="#work" data-i18n="nav.work">Lavori</a>
+      <a href="#engine" data-i18n="nav.engine">Motore</a>
       <a href="#lab" data-i18n="nav.lab">Laboratorio</a>
       <a href="#experience" data-i18n="nav.experience">Esperienza</a>
       <a href="#education" data-i18n="nav.education">Formazione</a>
@@ -216,6 +218,44 @@
   </article>
 </section>
 
+<section id="engine" class="section wrap engine">
+  <header class="section__head">
+    <h2 data-i18n="eng.title">Il motore, in 3D</h2>
+    <p class="section__lead" data-i18n="eng.intro">Non sono render né illustrazioni: sono i campi calcolati dal mio solver CFDML, ricostruiti come superfici WebGL2 dentro il tuo browser. Altezza e colore rappresentano la stessa grandezza fisica.</p>
+  </header>
+
+  <div class="engine__tools">
+    <div class="seg" role="group" aria-label="Scena" data-i18n-attr="aria-label:eng.scenes">
+      <button type="button" data-scene="wake" aria-pressed="true" data-i18n="eng.s_wake">Scia di von Kármán</button>
+      <button type="button" data-scene="cav" aria-pressed="false" data-i18n="eng.s_cav">Cavità</button>
+      <button type="button" data-scene="topo" aria-pressed="false" data-i18n="eng.s_topo">Topologia</button>
+    </div>
+    <div class="seg engine__modes" role="group" aria-label="Grandezza" data-i18n-attr="aria-label:eng.modes" hidden></div>
+    <label class="field3d__ctl" hidden><span data-i18n="eng.phase">Fase</span>
+      <input class="field3d__range" type="range" min="0" max="24" step="0.05" value="0" aria-label="Fase del ciclo di distacco dei vortici" data-i18n-attr="aria-label:eng.phase_aria">
+      <output class="field3d__out"></output></label>
+    <button type="button" class="btn engine__play" aria-pressed="true" hidden>Pausa</button>
+  </div>
+
+  <div class="field3d__stage" tabindex="0" role="img" aria-label="Scena 3D di un campo calcolato dal solver; cambia con la scena scelta. Trascina per ruotare." data-i18n-attr="aria-label:eng.aria">
+    <canvas class="field3d__back" aria-hidden="true"></canvas>
+    <canvas class="field3d__gl" aria-hidden="true"></canvas>
+    <canvas class="field3d__front" aria-hidden="true"></canvas>
+    <p class="field3d__hint" data-i18n="field.hint">Trascina per ruotare · frecce da tastiera · doppio clic per tornare alla vista iniziale</p>
+  </div>
+
+  <div class="engine__caps">
+    <p data-cap="wake" data-i18n="eng.c_wake">Scia di von Kármán dietro un cilindro, Re 100, lattice Boltzmann su 300 × 96 celle. L’altezza è la vorticità: i vortici si staccano alternati e sfilano a valle. È un solo periodo di distacco riprodotto in ciclo; l’ultimo fotogramma è raccordato al primo con una rampa lineare (scarto prima del raccordo 2,8%). Il bloccaggio del 18,6% sposta lo Strouhal rispetto al dominio libero.</p>
+    <p data-cap="cav-psi" data-i18n="eng.c_cav-psi" hidden>Cavità con parete mobile, Re 100, 129 × 129 celle. Altezza e colore: funzione di corrente ψ; il minimo è il centro del vortice primario.</p>
+    <p data-cap="cav-speed" data-i18n="eng.c_cav-speed" hidden>Cavità con parete mobile, Re 100. Altezza e colore: modulo della velocità diviso per quella della parete; il flusso è trascinato dallo strato in alto e decade verso il fondo.</p>
+    <p data-cap="cav-vort" data-i18n="eng.c_cav-vort" hidden>Cavità con parete mobile, Re 100. Altezza e colore: vorticità adimensionale ωL/U, saturata al 99° percentile perché gli spigoli del coperchio, dove è singolare, non dominino la scala.</p>
+    <p data-cap="topo" data-i18n="eng.c_topo" hidden>Ottimizzazione topologica SIMP di una mensola 96 × 48 con il 40% di materiale; l’altezza è la densità. Incastro a sinistra, carico verticale a metà altezza all’estremo libero. La cedevolezza scende da 103,4 a 87,5 in 150 iterazioni (−15%) senza raggiungere la soglia di convergenza; il 98% delle celle è quasi pieno o quasi vuoto. Ho usato una copia di lavoro del modulo in cui ho corretto due difetti trovati leggendo il codice (quattro termini sbagliati nella matrice di rigidezza dell’elemento e un aggiornamento del moltiplicatore che si accumulava a ogni passo di bisezione); il sorgente non è ancora stato toccato.</p>
+  </div>
+  <p class="engine__facts"><span data-i18n="eng.f_wake">Scia · St <b>0,230</b> · Cd <b>≈ 2,0</b> · bloccaggio <b>18,6%</b></span> <span data-i18n="eng.f_cav">Cavità · u al centro <b>−0,2061</b> contro <b>−0,2058</b> (Ghia et al., 1982)</span> <span data-i18n="eng.f_topo">Topologia · cedevolezza <b>103,4 → 87,5</b> · volume <b>0,40</b></span></p>
+  <p class="engine__fallback" data-i18n="eng.fallback">Il tuo browser non offre WebGL2, quindi la scena 3D non parte. Contenuto: scia di von Kármán a Re 100 (St 0,230), cavità con parete mobile a Re 100 (u al centro −0,2061 contro −0,2058 di Ghia) e una mensola ottimizzata in topologia (cedevolezza −15%).</p>
+  <p class="engine__note" data-i18n="eng.note">I dati sono uscite reali del solver, quantizzate a 16 bit (scia e cavità) e a 8 bit (topologia) per stare in circa 1,5 MB. Il codice del solver è privato. Gli 0,230 di Strouhal valgono con il 18,6% di bloccaggio: non sono un valore di dominio libero.</p>
+</section>
+
 <section id="lab" class="section wrap">
   <header class="section__head">
     <h2 data-i18n="lab.title">Laboratorio</h2>
@@ -292,20 +332,20 @@
   <article class="case">
     <div class="case__meta">
       <h3 data-i18n="lab.aud_h">CFDML · audit del codice</h3>
-      <p class="tags" data-i18n="lab.aud_tags">31 moduli solver · lettura del codice · codice privato</p>
+      <p class="tags" data-i18n="lab.aud_tags">31 moduli solver · 31/31 con nucleo reale · codice privato</p>
     </div>
     <div class="case__body">
-      <p data-i18n="lab.aud_p1">Ho fatto leggere e classificare uno per uno i 31 moduli solver fisici del pacchetto cfd/ di CFDML: 24 contengono un nucleo numerico reale e verificabile, 7 sono parziali, nessuno è uno stub. Sotto c’è la capacità di ogni modulo in una riga e, dove c’è, il limite.</p>
-      <p data-i18n="lab.aud_p2">«Reale» vuol dire che il file implementa davvero lo schema numerico che dichiara, non che l’accuratezza sia validata: i 72 test dei solver passano in circa quattro minuti, ma sono test di fumo, e su due casi di riferimento (cavità e cilindro) l’accuratezza misurata è ancora lontana dal livello industriale. La classificazione nasce da una lettura assistita da agenti, ricontrollata a campione sui punti critici; il codice è privato, quindi da fuori non è replicabile. Leggila come un inventario onesto, non come una certificazione.</p>
-      <p class="callout" data-i18n="lab.aud_p3">I tre limiti più rilevanti: il flusso di Rusanov in cavitation.py usa la pressione dei bordi globali al posto di quella locale; population_balance.py ripiega su pesi uguali quando la procedura Product-Difference non converge; i cicli Python puri di multiphase_3d.py non scalano oltre risoluzioni basse. Sono nel mio elenco di lavoro.</p>
+      <p data-i18n="lab.aud_p1">Ho fatto leggere e classificare uno per uno i 31 moduli solver fisici del pacchetto cfd/ di CFDML. Alla prima lettura 24 avevano un nucleo numerico reale e 7 erano parziali; li ho riscritti o corretti uno alla volta (level set, batteria, cavitazione, bilancio di popolazione, VOF 3D, lattice Boltzmann, FSI) e rieseguiti: ora tutti e 31 hanno un nucleo reale e verificabile, nessuno è uno stub. Sotto c’è la capacità di ogni modulo in una riga e, dove c’è, il limite residuo.</p>
+      <p data-i18n="lab.aud_p2">«Reale» vuol dire che il file implementa davvero lo schema numerico che dichiara, non che l’accuratezza sia validata: i 72 test dei solver passano, ma sono test di fumo. Le verifiche mirate sui sette moduli rifatti sono più strette (cavità contro i dati di Ghia, Poiseuille, trave a sbalzo contro la soluzione esatta), ma sul cilindro l’accuratezza resta lontana dal livello industriale: a Re 100 con il 20% di bloccaggio il numero di Strouhal esce 0,237 contro circa 0,165 in dominio libero. La classificazione nasce da una lettura assistita da agenti, ricontrollata a campione; il codice è privato, quindi da fuori non è replicabile. Leggila come un inventario onesto, non come una certificazione.</p>
+      <p class="callout" data-i18n="lab.aud_p3">I limiti residui più rilevanti: il lattice Boltzmann con il 20% di bloccaggio sovrastima resistenza e frequenza di distacco; l’FSI è una trave lineare su una piastra immersa (valida fino a circa il 20% della lunghezza, e il preset oscillating_plate la supera); il VOF 3D è del primo ordine con interfaccia diffusa su 2-3 celle. Sono dichiarati nel modulo e nella lista qui sotto.</p>
     </div>
     <div class="case__figs case__figs--one">
       <figure class="chart">
-        <figcaption><b data-i18n="lab.aud_c_t">Maturità dei 31 moduli per famiglia</b><span data-i18n="lab.aud_c_s">Tessera piena: nucleo numerico reale. Tratteggiata: parziale, con limite dichiarato. Clicca un modulo per leggerne la capacità.</span></figcaption>
+        <figcaption><b data-i18n="lab.aud_c_t">Maturità dei 31 moduli per famiglia</b><span data-i18n="lab.aud_c_s">Tessera piena: nucleo numerico reale. Tratteggiata: con limite residuo dichiarato. Clicca un modulo per leggerne la capacità.</span></figcaption>
         <div class="lab" id="lab-aud-fam"></div>
       </figure>
       <figure class="chart">
-        <figcaption><b data-i18n="lab.aud_e_t">Cosa fa ogni modulo</b><span data-i18n="lab.aud_e_s">Filtra per stato. I moduli parziali mostrano anche il limite.</span></figcaption>
+        <figcaption><b data-i18n="lab.aud_e_t">Cosa fa ogni modulo</b><span data-i18n="lab.aud_e_s">Filtra per stato. I moduli con un limite residuo lo mostrano.</span></figcaption>
         <div class="lab" id="lab-aud-list"></div>
       </figure>
     </div>

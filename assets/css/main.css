@@ -247,6 +247,26 @@ ul { margin: 0; padding: 0; }
 .mini:hover { border-color: var(--ink); color: var(--ink); }
 .clarke:not(.is-ready) .clarke__bar, .clarke:not(.is-ready) .clarke__stage { display: none; }
 
+/* motore: campi reali del solver in 3D (engine3d.js); senza WebGL2 restano le figure statiche */
+.engine__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-bottom: 10px; }
+.engine__modes[hidden], .engine__play[hidden], .engine .field3d__ctl[hidden], .engine [data-cap][hidden] { display: none; }
+.engine__play { margin-left: auto; }
+.engine .field3d__ctl { flex: 1 1 240px; }
+.engine .field3d__stage { height: clamp(340px, 46vw, 560px); }
+.engine__caps { max-width: 78ch; margin-top: 14px; color: var(--ink-2); font-size: 15px; }
+.engine__caps p { margin: 0 0 10px; }
+.engine__facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--rule); font: 500 12.5px/1.5 var(--mono); color: var(--muted); }
+.engine__facts b { color: var(--ink); font-weight: 600; }
+.engine__note { margin: 14px 0 0; max-width: 72ch; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.engine__fallback { display: none; }
+.engine:not(.is-3d) .engine__tools, .engine:not(.is-3d) .field3d__stage, .engine:not(.is-3d) .engine__caps,
+.engine.no-3d .engine__tools, .engine.no-3d .field3d__stage, .engine.no-3d .engine__caps { display: none; }
+.engine:not(.is-3d) .engine__fallback, .engine.no-3d .engine__fallback { display: block; color: var(--ink-2); max-width: 70ch; }
+@media (max-width: 640px) {
+  .engine .field3d__stage { height: 360px; }
+  .engine__play { margin-left: 0; }
+}
+
 /* ---------- charts ---------- */
 .chart { margin: 0; padding: 18px 18px 12px; background: var(--surface); border-radius: 4px; position: relative; }
 .chart figcaption b { display: block; font-size: 15px; font-weight: 650; }
@@ -361,10 +381,10 @@ ul { margin: 0; padding: 0; }
   font: 500 11.5px/1 var(--mono); padding: 6px 7px; border-radius: 3px; cursor: pointer; color: var(--ink);
   background: transparent; border: 1px solid var(--s3); transition: background .15s, color .15s;
 }
-.aud__t.is-part { border-color: var(--s2); border-style: dashed; }
+.aud__t.is-part, .aud__t.has-lim { border-color: var(--s2); border-style: dashed; }
 .aud__t:hover { background: var(--grid); }
 .aud__t.is-on { background: var(--s3); color: var(--bg); border-style: solid; }
-.aud__t.is-part.is-on { background: var(--s2); }
+.aud__t.is-part.is-on, .aud__t.has-lim.is-on { background: var(--s2); }
 .aud__t:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .aud__det { padding: 14px 16px; border-left: 4px solid var(--s3); background: var(--bg); border-radius: 0 6px 6px 0; min-height: 96px; }
 .aud__det.is-part { border-left-color: var(--s2); }
