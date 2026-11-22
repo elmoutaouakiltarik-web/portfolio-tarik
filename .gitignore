@@ -1,5 +1,6 @@
 node_modules/
 *.py
+!tools/render-figs.py
 *.txt
 !robots.txt
 !assets/fonts/LICENSE-*.txt

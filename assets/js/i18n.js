@@ -114,7 +114,9 @@ var DICT = window.__DICT = {
   "js.e_load": "carico",
   "js.e_m_psi": "Corrente ψ",
   "js.e_m_speed": "Velocità",
-  "js.e_m_vort": "Vorticità ω"
+  "js.e_m_vort": "Vorticità ω",
+  "js.bg_pause": "Ferma",
+  "js.bg_play": "Riprendi"
  }
 };
 

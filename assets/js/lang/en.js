@@ -285,5 +285,19 @@ window.__DICT.en = {
  "js.e_load": "load",
  "js.e_m_psi": "Streamfunction ψ",
  "js.e_m_speed": "Speed",
- "js.e_m_vort": "Vorticity ω"
+ "js.e_m_vort": "Vorticity ω",
+ "bg.label": "Background: D2Q9 lattice Boltzmann flow computed live on your GPU, Re ≈ 100",
+ "bg.hint": " · move the mouse to stir it",
+ "js.bg_pause": "Pause",
+ "js.bg_play": "Resume",
+ "cfdml.f1_t": "Kármán vortex street, Re = 100",
+ "cfdml.f1_s": "Vorticity from my lattice Boltzmann solver, 300 × 96 grid, last stored frame. Strouhal 0.230 with 18.6% channel blockage.",
+ "cfdml.f1_alt": "Vorticity behind a black cylinder: alternating blue and orange vortices shed from both sides and travel downstream in a wavy wake.",
+ "cfdml.f2_t": "Lid-driven cavity, Re = 100",
+ "cfdml.f2_s": "Streamlines over the speed magnitude, 129 × 129 grid. The vortex centre falls on node (0.6172, 0.7344), the same as Ghia et al. (1982).",
+ "cfdml.f2_alt": "Square cavity with a moving top edge: closed streamlines around a single vortex shifted up and to the right, stronger colour where the speed is higher.",
+ "cfdml.f3_t": "SIMP topology optimisation",
+ "cfdml.f3_s": "Material density of a 96 × 48 cantilever at 40% volume. Compliance from 103.4 to 87.5 in 150 iterations, not fully converged.",
+ "cfdml.f3_alt": "Optimised cantilever: the material forms a truss of diagonal members running from the clamped left side to the load at the right end.",
+ "cfdml.f_note": "Images generated from the same files as the Engine section with <code>tools/render-figs.py</code>: no retouching."
 };

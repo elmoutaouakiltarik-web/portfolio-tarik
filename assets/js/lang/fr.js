@@ -285,5 +285,19 @@ window.__DICT.fr = {
  "js.e_load": "charge",
  "js.e_m_psi": "Courant ψ",
  "js.e_m_speed": "Vitesse",
- "js.e_m_vort": "Vorticité ω"
+ "js.e_m_vort": "Vorticité ω",
+ "bg.label": "Arrière-plan : écoulement Boltzmann sur réseau D2Q9 calculé en direct sur votre GPU, Re ≈ 100",
+ "bg.hint": " · bougez la souris pour le remuer",
+ "js.bg_pause": "Pause",
+ "js.bg_play": "Reprendre",
+ "cfdml.f1_t": "Allée de von Kármán, Re = 100",
+ "cfdml.f1_s": "Vorticité issue de mon solveur Boltzmann sur réseau, grille 300 × 96, dernière image enregistrée. Strouhal 0,230 avec 18,6 % d’obstruction du canal.",
+ "cfdml.f1_alt": "Vorticité derrière un cylindre noir : des tourbillons bleus et orange alternés se détachent des deux côtés et descendent dans un sillage ondulé.",
+ "cfdml.f2_t": "Cavité entraînée, Re = 100",
+ "cfdml.f2_s": "Lignes de courant sur le module de la vitesse, grille 129 × 129. Le centre du tourbillon tombe sur le nœud (0,6172 ; 0,7344), le même que Ghia et al. (1982).",
+ "cfdml.f2_alt": "Cavité carrée au bord supérieur mobile : lignes de courant fermées autour d’un tourbillon unique décalé en haut à droite, couleur plus intense là où la vitesse est plus forte.",
+ "cfdml.f3_t": "Optimisation topologique SIMP",
+ "cfdml.f3_s": "Densité de matière d’une console 96 × 48 à 40 % de volume. Compliance de 103,4 à 87,5 en 150 itérations, sans convergence complète.",
+ "cfdml.f3_alt": "Console optimisée : la matière forme un treillis de barres diagonales qui vont de l’encastrement à gauche vers la charge à l’extrémité droite.",
+ "cfdml.f_note": "Images générées à partir des mêmes fichiers que la section Moteur avec <code>tools/render-figs.py</code> : aucune retouche."
 };
