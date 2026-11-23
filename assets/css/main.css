@@ -48,20 +48,20 @@
 /* Dark tokens. The head script sets data-theme from the saved choice (or the OS when there is
    none); the media block only covers visitors with JavaScript off. Keep the two lists identical. */
 :root[data-theme="dark"] {
-  --bg: #121417;
-  --surface: #1a1d21;
+  --bg: #0f1216;
+  --surface: #171b20;
   --ink: #efede8;
   --ink-2: #cbc9c3;
   --muted: #9a9ea5;
-  --rule: #2a2d33;
-  --rule-strong: #3d4148;
+  --rule: #262b32;
+  --rule-strong: #383e47;
   --accent: #82adeb;
-  --s1: #5f95dc;  /* validated against #14161a */
+  --s1: #5f95dc;  /* 6.1:1 on --bg, 5.6:1 on --surface */
   --s2: #d27036;
   --s3: #3fa88f;
-  --grid: #25282d;
+  --grid: #20252b;
   --tip-bg: #efede8;
-  --tip-ink: #121417;
+  --tip-ink: #0f1216;
   --g1: #5f95dc;
   --g2: #3fa88f;
   --g3: #a892e6;
@@ -70,20 +70,20 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #121417;
-    --surface: #1a1d21;
+    --bg: #0f1216;
+    --surface: #171b20;
     --ink: #efede8;
     --ink-2: #cbc9c3;
     --muted: #9a9ea5;
-    --rule: #2a2d33;
-    --rule-strong: #3d4148;
+    --rule: #262b32;
+    --rule-strong: #383e47;
     --accent: #82adeb;
     --s1: #5f95dc;
     --s2: #d27036;
     --s3: #3fa88f;
-    --grid: #25282d;
+    --grid: #20252b;
     --tip-bg: #efede8;
-    --tip-ink: #121417;
+    --tip-ink: #0f1216;
     --g1: #5f95dc;
     --g2: #3fa88f;
     --g3: #a892e6;
@@ -643,6 +643,14 @@ body::before {
 }
 @media (max-width: 760px) { body::before { --veil: color-mix(in srgb, var(--bg) 58%, transparent); } }
 html.no-bgflow body::before { display: none; }
+/* Dark theme: a slightly firmer veil (light smoke on a dark page reads stronger than ink on paper)
+   and a soft vignette that settles the corners into the page colour. */
+:root[data-theme="dark"] body::before { --veil: color-mix(in srgb, var(--bg) 72%, transparent); }
+:root[data-theme="dark"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, color-mix(in srgb, var(--bg) 70%, transparent) 100%);
+}
+@media (max-width: 760px) { :root[data-theme="dark"] body::before { --veil: color-mix(in srgb, var(--bg) 62%, transparent); } }
 html.no-bgflow {
   background-image:
     linear-gradient(color-mix(in srgb, var(--rule) 55%, transparent) 1px, transparent 1px),

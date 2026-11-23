@@ -1,6 +1,8 @@
 /* Live page background: a D2Q9 lattice Boltzmann solver (BGK, halfway bounce-back) stepped on the GPU
-   in WebGL2, drawn as a tilted point-cloud terrain whose height and colour are the vorticity.
-   Nothing is pre-recorded: every frame is the solver's current state. */
+   in WebGL2 and shown like a smoke wind tunnel. Tracer particles are released on evenly spaced lanes at
+   the inlet, advected through the solver's velocity field (RK2, bilinear) and painted into a fading trail
+   texture; the trails lie on a 3D surface whose height and tint are the vorticity, so the vortex street
+   behind each cylinder appears as rolled-up streaklines. Nothing is pre-recorded. */
 (function () {
   'use strict';
   var canvas = document.querySelector('.bgflow');
@@ -19,6 +21,7 @@
 
   var gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power' });
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) { fail(); return; }
+  var aniso = gl.getExtension('EXT_texture_filter_anisotropic');
 
   /* ---------- shaders ---------- */
   var VS_FULL = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
@@ -67,53 +70,117 @@
     '}'
   ].join('\n');
 
-  var VS_DRAW = [
+  // Tracers: texture column = release lane, row = release slot. Each slot is (re)born once per period T
+  // at the inlet, so every lane emits particles at an even rate and they draw continuous streaklines.
+  var FS_PART = [
+    '#version 300 es',
+    'precision highp float; precision highp int; precision highp sampler2D;',
+    'uniform sampler2D uP, uC;',
+    'uniform ivec2 uN;',
+    'uniform vec4 uK;',            // clock (steps, mod T), period T, steps this frame, inlet speed U
+    'uniform int uLanes, uInit;',
+    'out vec4 o;',
+    'vec2 vel(vec2 p){ vec2 q=p-.5; ivec2 i=ivec2(floor(q)); vec2 f=q-vec2(i); ivec2 n=uN-1;',
+    '  ivec2 a=clamp(i,ivec2(0),n), b=clamp(i+1,ivec2(0),n);',
+    '  return mix(mix(texelFetch(uC,a,0).yz,texelFetch(uC,ivec2(b.x,a.y),0).yz,f.x),',
+    '             mix(texelFetch(uC,ivec2(a.x,b.y),0).yz,texelFetch(uC,b,0).yz,f.x),f.y); }',
+    'bool solid(vec2 p){ return texelFetch(uC,clamp(ivec2(floor(p)),ivec2(0),uN-1),0).w>.5; }',
+    'void main(){',
+    '  ivec2 id=ivec2(gl_FragCoord.xy);',
+    '  float laneY=(float(id.x)+.5)*float(uN.y)/float(uLanes);',
+    '  float tb=(float(id.y)+.5)/float(textureSize(uP,0).y)*uK.y;',
+    '  float age=mod(uK.x-tb,uK.y);',                                       // steps since this slot was last released
+    '  if(uInit==1 || age<uK.z){ float x=.5+uK.w*age; o=vec4(x,laneY,x<float(uN.x)-1.5?1.:0.,0.); return; }',
+    '  vec4 s=texelFetch(uP,id,0);',
+    '  if(s.z<.5){ o=s; return; }',
+    '  vec2 p=s.xy, v1=vel(p);',
+    '  p+=uK.z*vel(p+.5*uK.z*v1);',                                         // midpoint rule over the frame
+    '  p.y=mod(p.y,float(uN.y));',
+    '  bool dead=p.x<0. || p.x>=float(uN.x)-1.5 || solid(p);',
+    '  o=vec4(p,dead?0.:1.,0.);',
+    '}'
+  ].join('\n');
+
+  var VS_SPLAT = [
+    '#version 300 es',
+    'precision highp float; precision highp int; precision highp sampler2D;',
+    'uniform sampler2D uP; uniform ivec2 uN; uniform float uSize;',
+    'void main(){ int w=textureSize(uP,0).x; vec4 s=texelFetch(uP,ivec2(gl_VertexID%w,gl_VertexID/w),0);',
+    '  gl_Position=s.z>.5?vec4(s.xy/vec2(uN)*2.-1.,0.,1.):vec4(2.,2.,0.,1.); gl_PointSize=uSize; }'
+  ].join('\n');
+  var FS_SPLAT = '#version 300 es\nprecision mediump float; out vec4 o;\nvoid main(){ vec2 d=gl_PointCoord*2.-1.; float r=1.-dot(d,d); if(r<=0.) discard; o=vec4(.5*r); }';
+  var FS_ZERO = '#version 300 es\nprecision mediump float; out vec4 o; void main(){ o=vec4(0.); }';
+
+  var VS_SURF = [
     '#version 300 es',
     'precision highp float; precision highp int; precision highp sampler2D;',
     'in vec2 aCell;',
     'uniform sampler2D uC;',
     'uniform ivec2 uN;',
     'uniform mat4 uMVP;',
-    'uniform vec3 uEye;',
     'uniform vec3 uOrg;',          // world x0, z0, cell size
-    'uniform vec4 uP;',            // vorticity scale, height amplitude, point size, line mode
-    'uniform vec2 uFog;',
-    'uniform vec3 uInk, uS1, uS2;',
-    'out vec4 vCol;',
-    'float vort(ivec2 p){',
-    '  ivec2 n=uN;',
-    '  float dvy=texelFetch(uC,ivec2(min(p.x+1,n.x-1),p.y),0).z-texelFetch(uC,ivec2(max(p.x-1,0),p.y),0).z;',
-    '  float dux=texelFetch(uC,ivec2(p.x,(p.y+1)%n.y),0).y-texelFetch(uC,ivec2(p.x,(p.y-1+n.y)%n.y),0).y;',
-    '  return .5*(dvy-dux); }',
+    'uniform vec2 uH;',            // vorticity scale, height amplitude
+    'uniform vec3 uCyl[4];',
+    'out vec2 vCell; out float vW; out vec3 vPos;',
+    'vec2 vel(ivec2 p){ return texelFetch(uC,ivec2(clamp(p.x,0,uN.x-1),(p.y+2*uN.y)%uN.y),0).yz; }',
+    'float vort(ivec2 p){ return .5*((vel(p+ivec2(1,0)).y-vel(p-ivec2(1,0)).y)-(vel(p+ivec2(0,1)).x-vel(p-ivec2(0,1)).x)); }',
     'void main(){',
     '  ivec2 p=ivec2(aCell);',
-    '  vec4 c=texelFetch(uC,p,0);',
-    '  bool solid=c.w>.5;',
-    '  float w=solid?0.:clamp(vort(p)*uP.x,-1.,1.);',
-    '  float a=abs(w);',
-    '  float h=solid?uP.y*.55:w*uP.y;',
-    '  vec3 pos=vec3(uOrg.x+(aCell.x+.5)*uOrg.z, h, uOrg.y+(aCell.y+.5)*uOrg.z);',
+    '  float w=.25*(vort(p)+vort(p-ivec2(1,0))+vort(p-ivec2(0,1))+vort(p-ivec2(1,1)));',
+    '  if(texelFetch(uC,min(p,uN-1),0).w>.5) w=0.;',
+    '  w=clamp(w*uH.x,-1.,1.);',
+    // keep the surface flat around the obstacles: the wall shear would otherwise lift spikes there
+    '  float calm=1.; for(int k=0;k<4;k++){ if(uCyl[k].z>0.) calm=min(calm,smoothstep(uCyl[k].z*1.05,uCyl[k].z*2.2,distance(aCell,uCyl[k].xy))); }',
+    '  vec3 pos=vec3(uOrg.x+aCell.x*uOrg.z, w*calm*uH.y, uOrg.y+aCell.y*uOrg.z);',
+    '  vCell=aCell; vW=w; vPos=pos;',
     '  gl_Position=uMVP*vec4(pos,1.);',
-    '  float d=distance(pos,uEye);',
-    '  float fog=1.-smoothstep(uFog.x,uFog.y,d);',
-    '  float edge=smoothstep(0.,10.,aCell.x)*smoothstep(0.,10.,float(uN.x-1)-aCell.x);',
-    '  vec3 col=mix(uInk, w>0.?uS2:uS1, smoothstep(.02,.55,a));',
-    '  float al;',
-    '  if(uP.w>.5) al=.045+.32*a;',
-    '  else { al=solid?.38:.06+.56*pow(a,.8); gl_PointSize=max(1.,uP.z/gl_Position.w*(1.+.7*a)); }',
-    // reading lane: the centred content column stays calm, the margins carry the effect
-    '  float nx=abs(gl_Position.x/gl_Position.w);',
-    '  float lane=mix(.22,1.,smoothstep(.45,.95,nx));',
-    '  al*=fog*edge*lane;',
-    '  vCol=vec4(col*al,al);',
     '}'
   ].join('\n');
 
-  var FS_DRAW = [
+  var FS_SURF = [
     '#version 300 es',
-    'precision mediump float;',
-    'in vec4 vCol; uniform float uRound; out vec4 o;',
-    'void main(){ if(uRound>.5){ vec2 d=gl_PointCoord*2.-1.; float r2=dot(d,d); if(r2>1.) discard; o=vCol*(1.-r2*r2); } else o=vCol; }'
+    'precision highp float; precision highp int; precision highp sampler2D;',
+    'in vec2 vCell; in float vW; in vec3 vPos;',
+    'uniform sampler2D uT;',
+    'uniform ivec2 uN;',
+    'uniform vec3 uEye;',
+    'uniform vec2 uFog, uRes;',
+    'uniform vec3 uInk, uS1, uS2;',
+    'uniform vec3 uCyl[4];',
+    'uniform vec4 uLook;',         // smoke alpha, tint alpha, grid alpha, overall gain
+    'out vec4 o;',
+    'void lay(inout vec4 acc, vec3 c, float a){ acc+=vec4(c,1.)*a*(1.-acc.a); }',   // front-to-back "over"
+    'void main(){',
+    '  vec2 c=vCell;',
+    '  float a=abs(vW);',
+    '  vec3 hue=vW>0.?uS2:uS1;',
+    '  float tr=texture(uT,c/vec2(uN)).r;',
+    '  float smoke=1.-exp(-1.4*tr);',
+    '  vec3 n=normalize(cross(dFdx(vPos),dFdy(vPos)));',
+    '  float lit=.84+.28*abs(dot(n,normalize(vec3(-.45,1.,.35))));',
+    '  vec3 sc=mix(uInk,hue,smoothstep(.12,.65,a))*lit;',
+    // reference grid every 8 cells, faded out where it would alias
+    '  vec2 fw=fwidth(c); float fm=max(fw.x,fw.y);',
+    '  vec2 g=abs(fract(c/8.+.5)-.5)*8./max(fw,vec2(1e-4));',
+    '  float grid=(1.-clamp(min(g.x,g.y)-.25,0.,1.))*(1.-smoothstep(.7,2.2,fm));',
+    // obstacles: crisp outline plus a faint fill; the pointer stirrer gets the accent colour
+    '  float ring=0., disc=0.;',
+    '  for(int k=0;k<3;k++){ float d=distance(c,uCyl[k].xy)-uCyl[k].z; ring=max(ring,1.-smoothstep(.35*fm,1.6*fm+.15,abs(d))); disc=max(disc,1.-smoothstep(-fm,0.,d)); }',
+    '  float pr=0.; if(uCyl[3].z>0.){ float d=distance(c,uCyl[3].xy)-uCyl[3].z; pr=1.-smoothstep(.35*fm,1.6*fm+.15,abs(d)); }',
+    '  vec4 acc=vec4(0.);',
+    '  lay(acc,uInk,ring*.55);',
+    '  lay(acc,uS2,pr*.5);',
+    '  lay(acc,sc,smoke*uLook.x*(.55+.45*smoothstep(.05,.5,a)));',
+    '  lay(acc,uInk,grid*uLook.z);',
+    '  lay(acc,uInk,disc*.08);',
+    '  lay(acc,hue,uLook.y*smoothstep(.1,.85,a));',
+    '  float fog=1.-smoothstep(uFog.x,uFog.y,distance(vPos,uEye));',
+    '  float edge=smoothstep(0.,12.,c.x)*smoothstep(0.,6.,float(uN.x)-c.x);',
+    // reading lane: the centred content column stays calm, the margins carry the effect
+    '  float nx=abs(gl_FragCoord.x/uRes.x*2.-1.);',
+    '  float lane=mix(.3,1.,smoothstep(.42,.95,nx));',
+    '  o=acc*fog*edge*lane*uLook.w;',
+    '}'
   ].join('\n');
 
   function compile(type, src) {
@@ -137,10 +204,13 @@
     return { p: p, u: u };
   }
 
-  var P_STEP, P_DRAW;
+  var P_STEP, P_PART, P_SPLAT, P_FADE, P_SURF;
   try {
     P_STEP = program(VS_FULL, FS_STEP);
-    P_DRAW = program(VS_DRAW, FS_DRAW);
+    P_PART = program(VS_FULL, FS_PART);
+    P_SPLAT = program(VS_SPLAT, FS_SPLAT);
+    P_FADE = program(VS_FULL, FS_ZERO);
+    P_SURF = program(VS_SURF, FS_SURF);
   } catch (e) { fail(); return; }
 
   /* ---------- small vector / matrix helpers ---------- */
@@ -177,8 +247,8 @@
   }
 
   /* ---------- simulation state ---------- */
-  var S = null; // { NX, NY, x0, z0, cs, tex[2][3], fb[2], cur, cyl, r, omega, U, pts, lines, nPts, nLines, asp }
-  var U_LB = 0.1, RE = 100;
+  var S = null;
+  var U_LB = 0.1, RE = 100, TRAIL = 3, FADE = 0.9;
 
   function makeTex(w, h) {
     var tx = gl.createTexture();
@@ -190,13 +260,36 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return tx;
   }
+  // trail: half-float, mipmapped so the far rows of the surface stay smooth instead of shimmering
+  function makeTrail(w, h) {
+    var tx = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(w, h))) + 1, gl.RGBA16F, w, h);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); // the lattice is periodic in y
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    return tx;
+  }
+  function fbo(texs) {
+    var f = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    texs.forEach(function (tx, j) { gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + j, gl.TEXTURE_2D, tx, 0); });
+    gl.drawBuffers(texs.map(function (_, j) { return gl.COLOR_ATTACHMENT0 + j; }));
+    var ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    if (!ok) { gl.deleteFramebuffer(f); return null; }
+    return f;
+  }
 
   function destroy() {
     if (!S) return;
     S.tex.forEach(function (set) { set.forEach(function (tx) { gl.deleteTexture(tx); }); });
-    S.fb.forEach(function (f) { gl.deleteFramebuffer(f); });
-    gl.deleteBuffer(S.bPts); gl.deleteBuffer(S.bLines);
-    gl.deleteVertexArray(S.vPts); gl.deleteVertexArray(S.vLines);
+    S.ptex.forEach(function (tx) { gl.deleteTexture(tx); });
+    if (S.trail) gl.deleteTexture(S.trail);
+    S.fb.concat(S.pfb, [S.tfb]).forEach(function (f) { if (f) gl.deleteFramebuffer(f); });
+    if (S.vMesh) { gl.deleteVertexArray(S.vMesh); gl.deleteBuffer(S.bMesh); gl.deleteBuffer(S.bIdx); }
     S = null;
   }
 
@@ -216,12 +309,16 @@
     var cs = Math.sqrt((xmax - xmin) * (zmax - zmin) / cells);
     var NX = Math.max(64, Math.round((xmax - xmin) / cs)), NY = Math.max(48, Math.round((zmax - zmin) / cs));
 
-    var r = Math.max(5, Math.round(Math.min(NX, NY) * 0.055));
+    var r = Math.max(5, Math.round(Math.min(NX, NY) * 0.045));
     var nu = U_LB * 2 * r / RE;
     var s = {
       NX: NX, NY: NY, x0: xmin, z0: zmin, cs: cs, r: r, asp: asp,
-      omega: 1 / (3 * nu + 0.5), cur: 0, tex: [], fb: [], cyl: new Float32Array(12)
+      omega: 1 / (3 * nu + 0.5), cur: 0, tex: [], fb: [], ptex: [], pfb: [], cyl: new Float32Array(12),
+      // one release lane every ~8 cells; release slots ~0.3 cells apart along each lane, so each lane reads as a line
+      L: Math.min(28, Math.max(8, Math.round(NY / 8))), NP: Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), 4096, Math.ceil(5 * NX)),
+      T: 1.5 * NX / U_LB, clock: 0, pcur: 0, TW: NX * TRAIL, TH: NY * TRAIL
     };
+    S = s;
     // obstacles placed in screen space so they are always in view, then converted to lattice cells
     [[-0.62, -0.05], [-0.38, -0.55], [-0.2, 0.32]].forEach(function (q, k) {
       var g = ground(EYE0, TGT0, asp, q[0], q[1]);
@@ -233,37 +330,38 @@
 
     for (var i = 0; i < 2; i++) {
       s.tex.push([makeTex(NX, NY), makeTex(NX, NY), makeTex(NX, NY)]);
-      var f = gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, f);
-      for (var j = 0; j < 3; j++) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + j, gl.TEXTURE_2D, s.tex[i][j], 0);
-      gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1, gl.COLOR_ATTACHMENT2]);
-      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); S = s; fail(); return false; }
-      s.fb.push(f);
+      s.fb.push(fbo(s.tex[i]));
+      s.ptex.push(makeTex(s.L, s.NP));
+      s.pfb.push(fbo([s.ptex[i]]));
     }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    s.trail = makeTrail(s.TW, s.TH);
+    s.tfb = fbo([s.trail]);
+    if (!s.fb[0] || !s.fb[1] || !s.pfb[0] || !s.pfb[1] || !s.tfb) { fail(); return false; }
 
-    // geometry: one point per cell, plus a wireframe every L cells
-    var pts = new Float32Array(NX * NY * 2), k2 = 0;
-    for (var y = 0; y < NY; y++) for (var x = 0; x < NX; x++) { pts[k2++] = x; pts[k2++] = y; }
-    var L = 8, ln = [];
-    for (y = 0; y < NY; y += L) for (x = 0; x < NX - 1; x++) ln.push(x, y, x + 1, y);
-    for (x = 0; x < NX; x += L) for (y = 0; y < NY - 1; y++) ln.push(x, y, x, y + 1);
-    var lines = new Float32Array(ln);
-    var loc = gl.getAttribLocation(P_DRAW.p, 'aCell');
-    function vao(data) {
-      var v = gl.createVertexArray(), b = gl.createBuffer();
-      gl.bindVertexArray(v);
-      gl.bindBuffer(gl.ARRAY_BUFFER, b);
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      gl.bindVertexArray(null);
-      return [v, b];
+    // surface mesh: a vertex every G cells, triangles ordered far to near (no depth buffer needed)
+    var G = 2, cx, cy;
+    while ((cx = Math.ceil(NX / G) + 1) * (cy = Math.ceil(NY / G) + 1) > 65000) G++;
+    var v = new Float32Array(cx * cy * 2), k2 = 0;
+    for (var y = 0; y < cy; y++) for (var x = 0; x < cx; x++) { v[k2++] = Math.min(x * G, NX); v[k2++] = Math.min(y * G, NY); }
+    var idx = new Uint16Array((cx - 1) * (cy - 1) * 6); k2 = 0;
+    for (y = 0; y < cy - 1; y++) for (x = 0; x < cx - 1; x++) {
+      var a = y * cx + x, c = a + cx;
+      idx[k2++] = a; idx[k2++] = c; idx[k2++] = a + 1;
+      idx[k2++] = a + 1; idx[k2++] = c; idx[k2++] = c + 1;
     }
-    var a = vao(pts), b = vao(lines);
-    s.vPts = a[0]; s.bPts = a[1]; s.nPts = NX * NY;
-    s.vLines = b[0]; s.bLines = b[1]; s.nLines = lines.length / 2;
-    S = s;
+    s.vMesh = gl.createVertexArray();
+    gl.bindVertexArray(s.vMesh);
+    s.bMesh = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, s.bMesh);
+    gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(P_SURF.p, 'aCell');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    s.bIdx = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, s.bIdx);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    s.nIdx = idx.length;
     init();
     return true;
   }
@@ -293,7 +391,61 @@
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
-  function init() { S.cyl[11] = 0; stepPass(1, true); }
+
+  // advect the tracers by n lattice steps through the current velocity field
+  function particlePass(n, initFlag) {
+    var u = P_PART.u;
+    S.clock = (S.clock + n) % S.T;
+    gl.disable(gl.BLEND);
+    gl.useProgram(P_PART.p);
+    gl.bindVertexArray(emptyVao);
+    gl.viewport(0, 0, S.L, S.NP);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S.ptex[S.pcur]);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, S.tex[S.cur][2]);
+    gl.uniform1i(u.uP, 0); gl.uniform1i(u.uC, 1);
+    gl.uniform2i(u.uN, S.NX, S.NY);
+    gl.uniform4f(u.uK, S.clock, S.T, n, U_LB);
+    gl.uniform1i(u.uLanes, S.L);
+    gl.uniform1i(u.uInit, initFlag ? 1 : 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, S.pfb[1 - S.pcur]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    S.pcur = 1 - S.pcur;
+  }
+
+  // fade the trail, then splat every live tracer into it
+  function trailPass() {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, S.tfb);
+    gl.viewport(0, 0, S.TW, S.TH);
+    gl.bindVertexArray(emptyVao);
+    gl.enable(gl.BLEND);
+    gl.useProgram(P_FADE.p);
+    gl.blendColor(0, 0, 0, FADE);
+    gl.blendFunc(gl.ZERO, gl.CONSTANT_ALPHA);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.useProgram(P_SPLAT.p);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S.ptex[S.pcur]);
+    gl.uniform1i(P_SPLAT.u.uP, 0);
+    gl.uniform2i(P_SPLAT.u.uN, S.NX, S.NY);
+    gl.uniform1f(P_SPLAT.u.uSize, 2.2);
+    gl.drawArrays(gl.POINTS, 0, S.L * S.NP);
+    gl.disable(gl.BLEND);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    S.trailDirty = true;
+  }
+
+  function init() {
+    S.cyl[11] = 0;
+    stepPass(1, true);
+    S.clock = 0;
+    particlePass(0, true);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, S.tfb);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    S.trailDirty = true;
+  }
 
   function healthy() {
     var px = new Float32Array(4);
@@ -317,9 +469,11 @@
     col.ink = hex(cs.getPropertyValue('--ink'), [0.09, 0.1, 0.11]);
     col.s1 = hex(cs.getPropertyValue('--s1'), [0.18, 0.39, 0.68]);
     col.s2 = hex(cs.getPropertyValue('--s2'), [0.76, 0.34, 0.1]);
+    // light ink smoke on a dark page reads stronger than dark ink on paper: balance the two themes
+    col.look = root.getAttribute('data-theme') === 'dark' ? [0.5, 0.09, 0.05, 1] : [0.58, 0.07, 0.06, 1];
   }
   readColors();
-  window.addEventListener('themechange', function () { readColors(); if (!running) draw(); });
+  window.addEventListener('themechange', function () { readColors(); if (!running && S) draw(0); });
 
   /* ---------- drawing ---------- */
   var dpr = 1, W = 0, H = 0;
@@ -343,37 +497,33 @@
     var sway = reduced ? 0 : Math.sin(tm * 0.07) * 0.1;
     cam.e = [EYE0[0] + sway + ptr.sx * 0.18, EYE0[1] + 0.3 * scrollP - ptr.sy * 0.08, EYE0[2] - 0.25 * scrollP];
     cam.c = [TGT0[0] + ptr.sx * 0.06, TGT0[1], TGT0[2] - 0.25 * scrollP];
-    var asp = W / H;
-    var mvp = mul(perspective(FOV, asp, 0.05, 40), lookAt(cam.e, cam.c));
+    var mvp = mul(perspective(FOV, W / H, 0.05, 40), lookAt(cam.e, cam.c));
     var farD = Math.hypot(EYE0[1], EYE0[2] - S.z0);
 
+    if (S.trailDirty) { gl.bindTexture(gl.TEXTURE_2D, S.trail); gl.generateMipmap(gl.TEXTURE_2D); S.trailDirty = false; }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, W, H);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.useProgram(P_DRAW.p);
-    var u = P_DRAW.u;
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, S.tex[S.cur][2]);
-    gl.uniform1i(u.uC, 0);
+    gl.useProgram(P_SURF.p);
+    var u = P_SURF.u;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S.tex[S.cur][2]);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, S.trail);
+    gl.uniform1i(u.uC, 0); gl.uniform1i(u.uT, 1);
     gl.uniform2i(u.uN, S.NX, S.NY);
     gl.uniformMatrix4fv(u.uMVP, false, new Float32Array(mvp));
     gl.uniform3f(u.uEye, cam.e[0], cam.e[1], cam.e[2]);
     gl.uniform3f(u.uOrg, S.x0, S.z0, S.cs);
+    gl.uniform2f(u.uH, 1 / (0.9 * U_LB / S.r), S.cs * 3.5); // vorticity normalised by the cylinder shear scale
     gl.uniform2f(u.uFog, farD * 0.55, farD * 0.98);
+    gl.uniform2f(u.uRes, W, H);
     gl.uniform3fv(u.uInk, col.ink); gl.uniform3fv(u.uS1, col.s1); gl.uniform3fv(u.uS2, col.s2);
-    var vs = 1 / (0.9 * U_LB / S.r);                 // vorticity normalised by the cylinder shear scale
-    var ptSize = 0.34 * S.cs * H / (2 * Math.tan(FOV / 2));
-    gl.uniform4f(u.uP, vs, S.cs * 7, ptSize, 1);
-    gl.uniform1f(u.uRound, 0);
-    gl.bindVertexArray(S.vLines);
-    gl.drawArrays(gl.LINES, 0, S.nLines);
-    gl.uniform4f(u.uP, vs, S.cs * 7, ptSize, 0);
-    gl.uniform1f(u.uRound, 1);
-    gl.bindVertexArray(S.vPts);
-    gl.drawArrays(gl.POINTS, 0, S.nPts);
+    gl.uniform3fv(u.uCyl, S.cyl);
+    gl.uniform4fv(u.uLook, col.look);
+    gl.bindVertexArray(S.vMesh);
+    gl.drawElements(gl.TRIANGLES, S.nIdx, gl.UNSIGNED_SHORT, 0);
     gl.bindVertexArray(null);
     gl.disable(gl.BLEND);
   }
@@ -407,6 +557,12 @@
   /* ---------- loop ---------- */
   var running = false, raf = 0, frame = 0, steps = 4, ema = 16, last = 0, warm = reduced ? 0 : 60;
 
+  function advance(n) {
+    stepPass(n, false);
+    particlePass(n, false);
+    trailPass();
+  }
+
   function tick(time) {
     raf = 0;
     if (!running || !S) return;
@@ -422,7 +578,7 @@
     var n = warm > 0 ? 16 : steps;
     if (warm > 0) warm--;
     updateStirrer(n);
-    stepPass(n, false);
+    advance(n);
     if (frame % 300 === 0 && !healthy()) init();
     draw(time);
     raf = requestAnimationFrame(tick);
@@ -476,11 +632,12 @@
   syncBtn();
 
   if (reduced) {
-    // still frame: a developed flow, computed once, then no motion
-    var chunks = 6;
+    // still frame: a developed flow and fully drawn streaklines, computed once, then no motion
+    var chunks = 6, passes = 8;
     (function warmup() {
-      stepPass(250, false);
-      if (--chunks > 0) requestAnimationFrame(warmup); else draw(0);
+      if (chunks > 0) { stepPass(250, false); chunks--; }
+      else { for (var i = 0; i < 120; i++) advance(4); passes--; }
+      if (chunks > 0 || passes > 0) requestAnimationFrame(warmup); else draw(0);
     })();
   } else {
     window.addEventListener('pointermove', onPointer, { passive: true });
