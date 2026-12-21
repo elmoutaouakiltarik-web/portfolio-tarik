@@ -56,19 +56,20 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/css/main.css?v=20261221b">
+<link rel="stylesheet" href="assets/css/main.css?v=20261221c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Industrial AI & Agentic Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-480.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20261221b" defer></script>
-<script src="assets/js/charts.js?v=20261221b" defer></script>
-<script src="assets/js/three-d.js?v=20261221b" defer></script>
-<script src="assets/js/engine3d.js?v=20261221b" defer></script>
-<script src="assets/js/lab.js?v=20261221b" defer></script>
-<script src="assets/js/motor3d.js?v=20261221b" defer></script>
-<script src="assets/js/systems.js?v=20261221b" defer></script>
-<script src="assets/js/scenes3d.js?v=20261221b" defer></script>
-<script src="assets/js/bg-flow.js?v=20261221b" defer></script>
+<script src="assets/js/i18n.js?v=20261221c" defer></script>
+<script src="assets/js/charts.js?v=20261221c" defer></script>
+<script src="assets/js/three-d.js?v=20261221c" defer></script>
+<script src="assets/js/engine3d.js?v=20261221c" defer></script>
+<script src="assets/js/lab.js?v=20261221c" defer></script>
+<script src="assets/js/motor3d.js?v=20261221c" defer></script>
+<script src="assets/js/systems.js?v=20261221c" defer></script>
+<script src="assets/js/scenes3d.js?v=20261221c" defer></script>
+<script src="assets/js/pinn.js?v=20261221c" defer></script>
+<script src="assets/js/bg-flow.js?v=20261221c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -77,7 +78,9 @@
 <header class="top">
   <div class="wrap top__in">
     <a class="brand" href="#main">Tarik El Moutaouakil</a>
-    <nav class="nav" aria-label="Sezioni" data-i18n-attr="aria-label:a11y.nav">
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+    <nav class="nav" id="menu" aria-label="Sezioni" data-i18n-attr="aria-label:a11y.nav">
+      <a href="#map" data-i18n="nav.map">Capacità</a>
       <a href="#work" data-i18n="nav.work">Lavori</a>
       <a href="#systems" data-i18n="nav.systems">Sistemi</a>
       <a href="#engine" data-i18n="nav.engine">Solver</a>
@@ -201,10 +204,9 @@
 <section id="map" class="section wrap">
   <header class="section__head">
     <h2 data-i18n="cap.title">Cosa so fare, e dove</h2>
-    <p data-i18n="cap.intro">Scegli una capacità: si accendono i progetti in cui l’ho usata. Ogni progetto porta alla sua scheda.</p>
+    <p data-i18n="cap.intro">Scegli una capacità: si sollevano i progetti in cui l’ho usata. Tocca un oggetto per aprire la sua scheda.</p>
   </header>
   <div class="capmap">
-    <svg class="capmap__lines" aria-hidden="true" focusable="false"></svg>
     <ul class="capmap__caps">
       <li><button type="button" data-cap="ctrl" data-to="raw motorlab mecai nexus" aria-pressed="false" data-i18n="cap.ctrl">Controllo motori ed elettronica di potenza</button></li>
       <li><button type="button" data-cap="num" data-to="cfdml nexus psb motorlab" aria-pressed="false" data-i18n="cap.num">Simulazione e metodi numerici</button></li>
@@ -215,6 +217,10 @@
       <li><button type="button" data-cap="sec" data-to="charger aegis macelleria" aria-pressed="false" data-i18n="cap.sec">Sicurezza e tracciabilità</button></li>
       <li><button type="button" data-cap="full" data-to="macelleria fashion devforge cfdml" aria-pressed="false" data-i18n="cap.full">Prodotti completi, dal database alla UI</button></li>
     </ul>
+    <div class="s3d" data-s3d="island">
+      <canvas tabindex="0" role="img" aria-label="Isola 3D con quattordici oggetti, uno per progetto; quelli legati alla capacità scelta si sollevano e diventano arancio." data-i18n-attr="aria-label:s3.a_island"></canvas>
+      <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+    </div>
     <ul class="capmap__projs">
       <li><a href="#raw" data-proj="raw" data-i18n="cap.p_raw">Trazione 30 kW, STM32 e RT Box</a></li>
       <li><a href="#motorlab" data-proj="motorlab" data-i18n="cap.p_motorlab">Suite motori e gemello digitale</a></li>
@@ -251,6 +257,15 @@
       <p data-i18n="psb.p1">Una rete PINN risolve l’equazione di Burgers 1D (ν = 0,01/π) senza dati di simulazione: impara solo dal residuo dell’equazione e dalle condizioni iniziali e al contorno. Confrontata con la soluzione esatta di Cole-Hopf ottiene R² 0,9994 ed errore L2 relativo del 2,5 %. L’errore massimo, 0,17, cade sul fronte d’urto in x = 0, dove il gradiente è più ripido. Rete 2-64×4-1 tanh, 10.000 epoche Adam e 3.000 L-BFGS, 26 minuti su CPU.</p>
       <p data-i18n="psb.p2">Il Fourier Neural Operator è scritto da zero e impara l’operatore dell’equazione del calore periodica, che ha soluzione esatta nello spazio di Fourier: l’errore misurato è solo quello del modello. Addestrato su una griglia da 64 punti, mantiene lo stesso errore su 128 e 256 punti senza riaddestramento.</p>
       </details>
+    </div>
+    <div class="pinn" id="pinn-live">
+      <div class="pinn__head">
+        <div><h4 data-i18n="pn.t">Guardala imparare, adesso</h4>
+        <p data-i18n="pn.s">Non è un video: è una rete vera che si addestra nel tuo browser. Vede solo l’equazione di una molla smorzata e il punto di partenza. La linea tratteggiata è la soluzione esatta, che la rete non conosce.</p></div>
+        <div class="pinn__btns"><button type="button" class="btn btn--solid" data-act="go">Avvia</button><button type="button" class="btn" data-act="new" data-i18n="pn.new">Ricomincia da zero</button></div>
+      </div>
+      <canvas role="img" aria-label="A sinistra i collegamenti della rete che cambiano colore e spessore, a destra la curva appresa che si avvicina alla soluzione esatta; le barrette sono l’errore residuo dell’equazione." data-i18n-attr="aria-label:pn.aria"></canvas>
+      <p class="pinn__out" aria-live="off"></p>
     </div>
     <div class="case__figs">
       <figure class="chart">
@@ -668,6 +683,7 @@
         <figcaption><b data-i18n="lab.aud_c_t">Maturità dei 31 moduli per famiglia</b><span data-i18n="lab.aud_c_s">Tessera piena: nucleo numerico reale. Tratteggiata: con limite residuo dichiarato. Clicca un modulo per leggerne la capacità.</span></figcaption>
         <div class="lab" id="lab-aud-fam"></div>
       </figure>
+      <details class="more" data-draw="__lab"><summary data-i18n="lab.open">Apri l’inventario completo dei moduli</summary>
       <figure class="chart">
         <figcaption><b data-i18n="lab.fx_t">Fluidi e multifase: i dieci nuclei</b><span data-i18n="lab.fx_s">Dieci moduli su dieci hanno un nucleo numerico reale; quattro dichiarano un limite residuo, che resta visibile nella scheda. 10/10 vuol dire nuclei veri, non assenza di limiti.</span></figcaption>
         <div class="lab" id="lab-aud-fluid"></div>
@@ -676,6 +692,7 @@
         <figcaption><b data-i18n="lab.aud_e_t">Cosa fa ogni modulo</b><span data-i18n="lab.aud_e_s">Cerca per nome o metodo, filtra per famiglia e per stato. Il limite residuo si apre nella scheda del modulo.</span></figcaption>
         <div class="lab" id="lab-aud-list"></div>
       </figure>
+      </details>
     </div>
   </article>
 
@@ -703,6 +720,12 @@
     <div class="job__body">
       <h3 data-i18n="exp.rp_role">Tecnico R&amp;D, elettronica di potenza e sistemi di controllo</h3>
       <p class="job__org" data-i18n="exp.rp_org">Raw Power Srl, Reggio Emilia · tirocinio e R&amp;D</p>
+      <div class="s3d s3d--wide" data-s3d="hil">
+      <canvas tabindex="0" role="img" aria-label="Scheda di controllo collegata a una RT Box: gli impulsi PWM vanno in un verso, le misure tornano nell’altro e lo schermo mostra tre correnti sfasate." data-i18n-attr="aria-label:s3.a_hil"></canvas>
+      <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+    </div>
+      <p class="lead" data-i18n="raw.lead">La scheda è vera, il motore no: la RT Box lo simula in tempo reale e risponde come se fosse collegato. Così si prova il controllo senza rischiare la macchina.</p>
+      <details class="more" data-draw="__charts"><summary data-i18n="s3.more">Come funziona</summary>
       <ul>
         <li data-i18n="exp.rp_1">Modello PLECS e banco hardware-in-the-loop su RT Box 3 per la trazione di un trattore elettrico da 30 kW continui e 50 kW di picco: motore IPMSM, bus a 96 V, PWM a 100 kHz. Taratura analitica degli anelli PI di corrente e velocità.</li>
         <li data-i18n="exp.rp_2">Firmware in C per STM32G474, circa 1.600 righe: controllo vettoriale (FOC) su HRTIM, CORDIC, SVPWM, MTPA, deflussaggio e protezioni. Otto casi di test HIL e una toolchain Python che porta dalla simulazione al codice al deploy.</li>
@@ -711,6 +734,7 @@
         <figcaption><b data-i18n="exp.hil_t">Banco HIL: il firmware reale pilota un azionamento simulato in tempo reale</b></figcaption>
         <div class="plot" id="chart-hil" role="img" aria-label="Schema: la toolchain Python genera e carica il firmware sull’STM32G474; il microcontrollore invia la PWM a 100 kHz all’RT Box 3, che simula inverter e motore IPMSM da 30 kW e restituisce le misure." data-i18n-attr="aria-label:exp.hil_aria"></div>
       </figure>
+      </details>
       <figure class="chart clarke">
         <figcaption><b data-i18n="exp.clarke_t">Clarke e Park: le tre correnti di fase viste come un unico vettore</b><span data-i18n="exp.clarke_c">Con ia + ib + ic = 0 il vettore delle correnti resta sul piano grigio e ruota a velocità elettrica. Clarke lo proietta sugli assi fissi α, β; Park lo legge negli assi d, q che ruotano con il rotore, dove diventa costante ed è regolabile con due PI. Valori illustrativi in per unità.</span></figcaption>
         <div class="clarke__stage" tabindex="0" role="img" aria-label="Scena 3D: assi delle tre fasi a, b, c, il piano a + b + c = 0, il vettore corrente che ruota sul piano, gli assi fissi alfa e beta e gli assi rotanti d e q." data-i18n-attr="aria-label:exp.clarke_aria"><canvas aria-hidden="true"></canvas></div>

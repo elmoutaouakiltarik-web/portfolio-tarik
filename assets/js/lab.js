@@ -673,6 +673,7 @@
     });
   }
 
+  window.__lab = renderAll;
   function start() {
     renderAll();
     document.addEventListener('langchange', renderAll);

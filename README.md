@@ -18,6 +18,7 @@ assets/js/i18n.js            motore delle traduzioni + stringhe italiane usate d
 assets/js/lang/en.js, fr.js  dizionari EN/FR
 assets/js/charts.js          grafici e schema del banco HIL
 assets/js/motor3d.js         motore IPM in WebGL2, punto di lavoro FOC e mappa di efficienza
+assets/js/pinn.js           PINN addestrata dal vivo nel browser
 assets/js/scenes3d.js        scene 3D delle schede: un solo contesto WebGL2 per tutte
 assets/data/cad-*.bin        CAD dei motori generati dalla suite, compattati
 assets/js/systems.js         ponte MNA, grafici della sezione Sistemi, mappa delle capacità
@@ -25,6 +26,7 @@ assets/cv/                   CV in PDF (inglese, francese)
 assets/fonts/                Hanken Grotesk, IBM Plex Mono (SIL OFL, licenze incluse)
 assets/img/                  ritratto, icone, immagine Open Graph
 tools/check-i18n.js          chiavi mancanti, punteggiatura francese, apostrofi
+tools/check-pinn.js          gradiente e convergenza della PINN
 tools/check-motor.js         confronta il solutore del motore con la mappa prodotta dal codice Python
 tools/check-html.js          id duplicati, ancore e file mancanti, alt, rel=noopener
 ```
@@ -36,6 +38,7 @@ python -m http.server 8080        # poi http://localhost:8080
 node tools/check-i18n.js
 node tools/check-html.js
 node tools/check-motor.js
+node tools/check-pinn.js
 ```
 
 ## Modificare i contenuti

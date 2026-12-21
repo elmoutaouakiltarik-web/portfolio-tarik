@@ -300,6 +300,7 @@
     });
   }
 
+  window.__charts = renderAll;
   function start() {
     renderAll();
     document.addEventListener('langchange', renderAll);

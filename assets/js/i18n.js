@@ -161,7 +161,12 @@ var DICT = window.__DICT = {
   "js.s_v3": "corpo estraneo",
   "js.s_fefo": "scade prima, esce prima",
   "js.s_days": "gg",
-  "js.s_trend": "in crescita"
+  "js.s_trend": "in crescita",
+  "js.s_meas": "misure",
+  "js.pn_step": "Passi",
+  "js.pn_err": "Errore rispetto alla soluzione esatta",
+  "js.pn_go": "Avvia l’addestramento",
+  "js.pn_again": "Addestra di nuovo"
  }
 };
 
@@ -226,7 +231,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = 'assets/js/lang/' + lang + '.js?v=20261221b';
+    s.src = 'assets/js/lang/' + lang + '.js?v=20261221c';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

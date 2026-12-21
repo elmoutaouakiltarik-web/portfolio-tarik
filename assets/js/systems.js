@@ -131,22 +131,14 @@
   /* ---- mappa delle capacità ------------------------------------------------------------------- */
   function capmap() {
     var box = document.querySelector('.capmap'); if (!box) return null;
-    var svg = box.querySelector('svg'), caps = [].slice.call(box.querySelectorAll('[data-cap]')), projs = [].slice.call(box.querySelectorAll('[data-proj]')), pin = null, links = [];
-    function lines() {
-      var b = box.getBoundingClientRect(); svg.textContent = ''; links = []; svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height);
-      caps.forEach(function (c) {
-        c.getAttribute('data-to').split(' ').forEach(function (id) {
-          var p = projs.filter(function (q) { return q.getAttribute('data-proj') === id; })[0], A = c.getBoundingClientRect(), B = p.getBoundingClientRect();
-          var x1 = A.right - b.left, y1 = A.top + A.height / 2 - b.top, x2 = B.left - b.left, y2 = B.top + B.height / 2 - b.top, m = (x1 + x2) / 2;
-          links.push({ c: c, p: p, n: el('path', { d: 'M' + x1 + ' ' + y1 + 'C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2 }, svg) });
-        });
-      });
-      light(pin);
-    }
+    var caps = [].slice.call(box.querySelectorAll('[data-cap]')), projs = [].slice.call(box.querySelectorAll('[data-proj]')), pin = null;
     function light(node) {
       box.classList.toggle('has-on', !!node);
       caps.concat(projs).forEach(function (n) { n.classList.toggle('on', n === node); });
-      links.forEach(function (l) { var on = node && (l.c === node || l.p === node); l.n.classList.toggle('on', !!on); if (on) { l.c.classList.add('on'); l.p.classList.add('on'); } });
+      var ids = !node ? [] : node.hasAttribute('data-cap') ? node.getAttribute('data-to').split(' ') : [node.getAttribute('data-proj')];
+      projs.forEach(function (q) { if (ids.indexOf(q.getAttribute('data-proj')) >= 0) q.classList.add('on'); });
+      if (node && node.hasAttribute('data-proj')) caps.forEach(function (q) { if (q.getAttribute('data-to').split(' ').indexOf(ids[0]) >= 0) q.classList.add('on'); });
+      document.dispatchEvent(new CustomEvent('caps', { detail: ids }));
       caps.forEach(function (c) { c.setAttribute('aria-pressed', String(c === pin)); });
     }
     caps.concat(projs).forEach(function (n) {
@@ -156,10 +148,22 @@
       n.addEventListener('blur', function () { light(pin); });
     });
     caps.forEach(function (c) { c.addEventListener('click', function () { pin = pin === c ? null : c; light(pin || c); if (!pin) light(null); }); });
-    pin = caps[0]; return lines;
+    pin = caps[0]; return function () { light(pin); };
+  }
+
+  function chrome() {
+    document.querySelectorAll('details[data-draw]').forEach(function (d) { d.addEventListener('toggle', function () { var f = window[d.getAttribute('data-draw')]; if (d.open && f) f(); }); });
+    var b = document.querySelector('.burger'), n = document.getElementById('menu'); if (!b || !n) return;
+    var set = function (o) { b.setAttribute('aria-expanded', String(o)); n.classList.toggle('is-open', o); };
+    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); }); n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('is-open')) { set(false); b.focus(); } });
+    /* voce del menu della sezione che si sta leggendo */
+    var L = {}; n.querySelectorAll('a').forEach(function (a) { L[a.getAttribute('href').slice(1)] = a; });
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) Object.keys(L).forEach(function (k) { if (k === e.target.id) L[k].setAttribute('aria-current', 'true'); else L[k].removeAttribute('aria-current'); }); }); }, { rootMargin: '-45% 0px -50% 0px' }); Object.keys(L).forEach(function (k) { var x = document.getElementById(k); if (x) io.observe(x); }); }
   }
 
   function start() {
+    chrome();
     var lines = capmap();
     var MOUNT = { 'nx-bridge': buildBridge, 'nx-bench': drawBench, 'vi-acc': drawAcc };
     var all = function () { Object.keys(MOUNT).forEach(function (id) { var n = document.getElementById(id); if (n) MOUNT[id](n); }); if (lines) lines(); };

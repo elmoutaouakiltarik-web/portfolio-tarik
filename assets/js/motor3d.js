@@ -255,7 +255,7 @@
 
     var HOME = { yaw: 0.66, pitch: 0.3 }, view = { yaw: HOME.yaw, pitch: HOME.pitch };
     var st = { n: 4200, frac: 0.72, ex: reduced ? 0 : 1, th: 0.4, op: null, manual: false, playing: !reduced, on: true, t: 0, intro: reduced ? 1 : 0 };
-    var C = {}, w = 0, h = 0, dpr = 1, last = 0, raf = 0, NMAX = 9800, mapImg = null;
+    var QL = 1, slow = 0, C = {}, w = 0, h = 0, dpr = 1, last = 0, raf = 0, NMAX = 9800, mapImg = null;
 
     function theme() {
       var dark = root.isDark && root.isDark();
@@ -263,7 +263,7 @@
       mapImg = null;
     }
     function size() {
-      dpr = Math.min(root.devicePixelRatio || 1, 2); w = stage.clientWidth; h = stage.clientHeight;
+      dpr = Math.min(root.devicePixelRatio || 1, 2) * QL; w = stage.clientWidth; h = stage.clientHeight;
       [cv, fr].forEach(function (c) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); });
       mapImg = null;
     }
@@ -371,7 +371,8 @@
     }
     function tick(now) {
       raf = 0; if (!st.on || doc.hidden) { last = 0; return; }
-      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+      var ms = last ? now - last : 0, dt = Math.min(0.05, ms / 1000); last = now;
+      if (ms > 30 && ms < 400) { if (++slow > 24 && QL > 0.5) { QL = Math.max(0.5, QL - 0.17); slow = 0; size(); } } else if (slow) slow--;
       if (st.intro < 1) { st.intro = Math.min(1, st.intro + dt / 2.6); if (!st.touchX) { st.ex = 1 - ez(clamp((st.intro - 0.15) / 0.85, 0, 1)); sX.value = Math.round(st.ex * 100); } }
       if (st.playing) {
         if (!st.manual) { st.t += dt; cycle(st.t); sN.value = Math.round(st.n); sT.value = Math.round(st.frac * 100); }
@@ -396,6 +397,10 @@
     }
     pad.addEventListener('pointerdown', function (e) { pad.setPointerCapture(e.pointerId); pick(e); });
     pad.addEventListener('pointermove', function (e) { if (e.buttons) pick(e); });
+    /* scorrendo il motore si apre; se il visitatore usa il cursore, comanda lui */
+    var sq = 0; if (!reduced) root.addEventListener('scroll', function () {
+      if (sq || st.touchX || st.intro < 1) return; sq = requestAnimationFrame(function () { sq = 0; var x = ez(clamp((root.scrollY - 40) / Math.max(360, stage.clientHeight * 0.85), 0, 1)); if (Math.abs(x - st.ex) < 0.002) return; st.ex = x; sX.value = Math.round(x * 100); if (!st.playing) draw(); });
+    }, { passive: true });
     var dr = null;
     stage.addEventListener('pointerdown', function (e) { dr = [e.clientX, e.clientY, view.yaw, view.pitch]; stage.setPointerCapture(e.pointerId); stage.classList.add('is-drag'); });
     stage.addEventListener('pointermove', function (e) { if (!dr) return; view.yaw = dr[2] - (e.clientX - dr[0]) * 0.008; view.pitch = clamp(dr[3] + (e.clientY - dr[1]) * 0.006, -0.9, 1.3); draw(); });
