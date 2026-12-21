@@ -147,7 +147,21 @@ var DICT = window.__DICT = {
   "js.nx_mat": "Sistema MNA: G · x = b (conduttanze in mS)",
   "js.nx_nodes": "nodi",
   "js.nx_times": "volte più veloce",
-  "js.vi_epoch": "epoca"
+  "js.vi_epoch": "epoca",
+  "js.s_fused": "risultato fuso",
+  "js.s_query": "domanda",
+  "js.s_open": "guasto, circuito aperto",
+  "js.s_tamper": "manomesso",
+  "js.s_lead": "capo squadra",
+  "js.s_gate": "controllo qualità",
+  "js.s_ai": "AI sul chip",
+  "js.s_v0": "integro",
+  "js.s_v1": "forma sbagliata",
+  "js.s_v2": "colore sbagliato",
+  "js.s_v3": "corpo estraneo",
+  "js.s_fefo": "scade prima, esce prima",
+  "js.s_days": "gg",
+  "js.s_trend": "in crescita"
  }
 };
 
@@ -212,7 +226,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = 'assets/js/lang/' + lang + '.js?v=20261221a';
+    s.src = 'assets/js/lang/' + lang + '.js?v=20261221b';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);
