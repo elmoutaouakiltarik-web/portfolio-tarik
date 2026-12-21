@@ -23,6 +23,10 @@
   /* agent-finops-router/results: 1.000 richieste, seed 42 */
   var FIN = [['priority', 21.47, 5], ['latency_optimized', 2.51, 126], ['cost_optimized', 0.71, 149]];
 
+  /* physics-surrogate-benchmarks/benchmarks/speed_burgers_results.json, griglia 256:
+     [passo, ms per query (lotto di 200 / 200), errore L2 relativo] */
+  var SPEED = { solver: [[0.002, 7.4306, 1.4517e-7], [0.004, 3.6358, 2.4899e-6], [0.005, 2.9017, 6.1217e-6]], fno: [0.5247, 6.8758e-3] };
+
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
   var f = function (n, d) { return window.I18N ? window.I18N.fmt(n, d) : n.toFixed(d); };
   var usd = function (n) {
@@ -113,6 +117,36 @@
     hit.addEventListener('touchmove', move, { passive: true });
     hit.addEventListener('mouseleave', leave);
     hit.addEventListener('touchend', leave);
+  }
+
+  /* ---- Burgers non lineare: errore contro tempo, scale log --------------------------------- */
+  function drawSpeed(host) {
+    var c = frame(host, 260), g = c.svg, m = { l: 58, r: 16, t: 14, b: 40 };
+    var iw = c.w - m.l - m.r, ih = c.h - m.t - m.b, lx = Math.log10;
+    var x0 = lx(0.3), x1 = lx(12), y0 = -7.4, y1 = -1.6;
+    var sx = function (v) { return m.l + (lx(v) - x0) / (x1 - x0) * iw; };
+    var sy = function (v) { return m.t + (y1 - lx(v)) / (y1 - y0) * ih; };
+    [[1e-2, 0], [1e-3, 1], [1e-4, 2], [1e-5, 3], [1e-6, 4], [1e-7, 5]].forEach(function (d) {
+      el('line', { x1: m.l, x2: c.w - m.r, y1: sy(d[0]), y2: sy(d[0]), class: 'grid' }, g);
+      el('text', { x: m.l - 6, y: sy(d[0]) + 4, 'text-anchor': 'end' }, g, f(d[0] * 100, d[1]) + ' %');
+    });
+    el('line', { x1: m.l, x2: c.w - m.r, y1: c.h - m.b, y2: c.h - m.b, class: 'axis' }, g);
+    [0.5, 1, 2, 5, 10].forEach(function (v) {
+      el('text', { x: sx(v), y: c.h - m.b + 16, 'text-anchor': 'middle' }, g, f(v, v < 1 ? 1 : 0));
+    });
+    el('text', { x: c.w - m.r, y: c.h - 6, 'text-anchor': 'end' }, g, t('js.sp_x'));
+    el('path', { d: SPEED.solver.map(function (p, i) { return (i ? 'L' : 'M') + sx(p[1]) + ' ' + sy(p[2]); }).join(''), class: 's1 line' }, g);
+    var pts = SPEED.solver.map(function (p) { return { x: p[1], y: p[2], cls: 's1', n: t('js.sp_step') + ' ' + f(p[0], 3) }; });
+    pts.push({ x: SPEED.fno[0], y: SPEED.fno[1], cls: 's2', n: 'FNO' });
+    pts.forEach(function (p) {
+      var X = sx(p.x), Y = sy(p.y);
+      el('circle', { cx: X, cy: Y, r: 6, class: p.cls + ' ring mark' }, g);
+      el('text', { x: X + (p.cls === 's2' ? 12 : -12), y: Y + 4, 'text-anchor': p.cls === 's2' ? 'start' : 'end', class: 'lbl' }, g, p.n);
+      var hit = el('circle', { cx: X, cy: Y, r: 20, class: 'hit' }, g);
+      var on = function () { showTip(c, X, Y - 6, dot(p.cls) + p.n + '<br>' + f(p.x, 2) + ' ' + t('js.sp_x') + '<br>L2 ' + f(p.y * 100, p.y > 1e-3 ? 2 : 5) + ' %'); };
+      hit.addEventListener('mouseenter', on); hit.addEventListener('mouseleave', function () { hideTip(c); });
+      hit.addEventListener('touchstart', on, { passive: true }); hit.addEventListener('touchend', function () { hideTip(c); });
+    });
   }
 
   /* ---- FNO: colonne dall’origine, una per risoluzione ------------------------------------- */
@@ -291,7 +325,7 @@
     el('polygon', { points: x2 + ',' + y2 + ' ' + p(0.45) + ' ' + p(-0.45), class: 'arrow' }, g);
   }
 
-  var CHARTS = { 'chart-pinn': drawPinn, 'chart-fno': drawFno, 'chart-rag': drawRag, 'chart-fin': drawFin, 'chart-hil': drawHil };
+  var CHARTS = { 'chart-pinn': drawPinn, 'chart-fno': drawFno, 'chart-speed': drawSpeed, 'chart-rag': drawRag, 'chart-fin': drawFin, 'chart-hil': drawHil };
 
   function renderAll() {
     Object.keys(CHARTS).forEach(function (id) {

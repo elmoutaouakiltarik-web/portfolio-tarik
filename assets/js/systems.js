@@ -153,13 +153,11 @@
 
   function chrome() {
     document.querySelectorAll('details[data-draw]').forEach(function (d) { d.addEventListener('toggle', function () { var f = window[d.getAttribute('data-draw')]; if (d.open && f) f(); }); });
-    var b = document.querySelector('.burger'), n = document.getElementById('menu'); if (!b || !n) return;
-    var set = function (o) { b.setAttribute('aria-expanded', String(o)); n.classList.toggle('is-open', o); };
-    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); }); n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('is-open')) { set(false); b.focus(); } });
+    var n = document.getElementById('menu'); if (!n) return;
     /* voce del menu della sezione che si sta leggendo */
     var L = {}; n.querySelectorAll('a').forEach(function (a) { L[a.getAttribute('href').slice(1)] = a; });
-    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) Object.keys(L).forEach(function (k) { if (k === e.target.id) L[k].setAttribute('aria-current', 'true'); else L[k].removeAttribute('aria-current'); }); }); }, { rootMargin: '-45% 0px -50% 0px' }); Object.keys(L).forEach(function (k) { var x = document.getElementById(k); if (x) io.observe(x); }); }
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) Object.keys(L).forEach(function (k) { if (k === e.target.id) L[k].setAttribute('aria-current', 'true'); else L[k].removeAttribute('aria-current'); });
+        var a = L[e.target.id]; if (e.isIntersecting && a && n.scrollWidth > n.clientWidth) n.scrollTo({ left: a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); }, { rootMargin: '-45% 0px -50% 0px' }); Object.keys(L).forEach(function (k) { var x = document.getElementById(k); if (x) io.observe(x); }); }
   }
 
   function start() {

@@ -18,6 +18,8 @@ assets/js/i18n.js            motore delle traduzioni + stringhe italiane usate d
 assets/js/lang/en.js, fr.js  dizionari EN/FR
 assets/js/charts.js          grafici e schema del banco HIL
 assets/js/motor3d.js         motore IPM in WebGL2, punto di lavoro FOC e mappa di efficienza
+assets/js/field.js          sfondo «campo»: una nuvola di punti che cambia forma con la sezione; gestisce anche la scelta dello sfondo
+assets/js/purdue.js         scena OT sui livelli Purdue con decoder Modbus/TCP (stesse regole di Cybersecurity-AEGIS)
 assets/js/pinn.js           PINN addestrata dal vivo nel browser
 assets/js/scenes3d.js        scene 3D delle schede: un solo contesto WebGL2 per tutte
 assets/data/cad-*.bin        CAD dei motori generati dalla suite, compattati
@@ -26,6 +28,7 @@ assets/cv/                   CV in PDF (inglese, francese)
 assets/fonts/                Hanken Grotesk, IBM Plex Mono (SIL OFL, licenze incluse)
 assets/img/                  ritratto, icone, immagine Open Graph
 tools/check-i18n.js          chiavi mancanti, punteggiatura francese, apostrofi
+tools/check-theme.js         contrasto WCAG dei cinque temi
 tools/check-pinn.js          gradiente e convergenza della PINN
 tools/check-motor.js         confronta il solutore del motore con la mappa prodotta dal codice Python
 tools/check-html.js          id duplicati, ancore e file mancanti, alt, rel=noopener
@@ -39,6 +42,7 @@ node tools/check-i18n.js
 node tools/check-html.js
 node tools/check-motor.js
 node tools/check-pinn.js
+node tools/check-theme.js
 ```
 
 ## Modificare i contenuti
@@ -47,6 +51,12 @@ node tools/check-pinn.js
 2. Stessa chiave in `assets/js/lang/en.js` e `fr.js` (JSON valido; in francese spazio indivisibile prima di `: ; ? !`).
 3. Dati dei grafici: costanti in cima a `assets/js/charts.js`, con il file di origine indicato nel commento.
 
+## Temi e laboratorio
+
+- Un tema è un blocco `:root[data-skin="…"]` in `main.css`, una voce in `SKIN` (script in testa a `index.html`) e un pulsante `[data-look]`. Poi: `node tools/check-theme.js`.
+- Le demo del laboratorio pubblicano il loro stato con `pub()` (`lab.js`); la scena 3D gemella lo legge da `window.__labS`.
+- I 31 modellini di CFDML sono in `MOD` (`scenes3d.js`): uno per ogni `id` dell’inventario in `lab.js`.
+
 ## Licenze
 
-Font: SIL Open Font License 1.1 (testi in `assets/fonts/`). Grafici, icone e immagini: generati per questo sito.
+Font: SIL Open Font License 1.1 (testi in `assets/fonts/`). Grafici, icone e immagini: generati per questo sito; le schermate di `charger_monitor` e `Cybersecurity-AEGIS` usano dati sintetici.

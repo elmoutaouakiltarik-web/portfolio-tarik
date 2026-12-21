@@ -3,13 +3,13 @@
    the inlet, advected through the solver's velocity field (RK2, bilinear) and painted into a fading trail
    texture; the trails lie on a 3D surface whose height and tint are the vorticity, so the vortex street
    behind each cylinder appears as rolled-up streaklines. Nothing is pre-recorded. */
-(function () {
+var FLOW = null;
+function bootFlow() {
   'use strict';
   var canvas = document.querySelector('.bgflow');
-  if (!canvas) return;
+  if (!canvas) return null;
   var root = document.documentElement;
-  var badge = document.querySelector('.bgflow-badge');
-  var btn = badge && badge.querySelector('.bgflow-badge__btn');
+  var badge = null, btn = null;   /* etichetta e pulsante sono gestiti da field.js */
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -20,7 +20,7 @@
   }
 
   var gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power' });
-  if (!gl || !gl.getExtension('EXT_color_buffer_float')) { fail(); return; }
+  if (!gl || !gl.getExtension('EXT_color_buffer_float')) { fail(); return null; }
   var aniso = gl.getExtension('EXT_texture_filter_anisotropic');
 
   /* ---------- shaders ---------- */
@@ -625,7 +625,7 @@
   });
 
   resize();
-  if (!build()) return;
+  if (!build()) return null;
   window.addEventListener('resize', function () { resize(); if (!running && S) draw(0); });
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -644,7 +644,17 @@
     start();
   }
   root.classList.add('has-bgflow');
-})();
+  return {
+    on: function () { canvas.hidden = false; userPaused = false; if (reduced) draw(0); else start(); },
+    off: function () { userPaused = true; stop(); canvas.hidden = true; },
+    pause: function (p) { userPaused = p; if (p) stop(); else start(); }
+  };
+}
+window.__flow = {
+  on: function () { var c = document.querySelector('.bgflow'); if (c) c.hidden = false; if (!FLOW) FLOW = bootFlow(); else FLOW.on(); },
+  off: function () { if (FLOW) FLOW.off(); },
+  pause: function (p) { if (FLOW) FLOW.pause(p); }
+};
 
 /* Pointer tilt for the hero photo and the solver figures: a few degrees of 3D
    rotation plus a soft light spot that follows the cursor. Fine pointers only,

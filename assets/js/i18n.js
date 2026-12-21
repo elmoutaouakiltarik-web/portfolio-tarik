@@ -166,7 +166,45 @@ var DICT = window.__DICT = {
   "js.pn_step": "Passi",
   "js.pn_err": "Errore rispetto alla soluzione esatta",
   "js.pn_go": "Avvia l’addestramento",
-  "js.pn_again": "Addestra di nuovo"
+  "js.pn_again": "Addestra di nuovo",
+  "js.dr_n": "letture",
+  "js.dr_exact": "interi",
+  "js.dr_double": "double",
+  "js.dr_diff": "scarto",
+  "js.dr_none": "nessuno scarto",
+  "js.dr_hidden": "sotto l’unità",
+  "js.sp_step": "passo",
+  "js.sp_x": "ms per query",
+  "js.pu_read": "Lettura FC3",
+  "js.pu_reg": "Scrittura registro FC6",
+  "js.pu_coil": "Scrittura bobina FC5",
+  "js.pu_multi": "Scrittura multipla FC16",
+  "js.pu_bytes": "Byte del frame",
+  "js.pu_send": "Invia",
+  "js.pu_bad": "Non è un frame Modbus/TCP valido: servono almeno 8 byte, identificatore di protocollo 0 e lunghezza coerente.",
+  "js.pu_fn": "Funzione",
+  "js.pu_unit": "Unità",
+  "js.pu_addr": "Indirizzo",
+  "js.pu_val": "Valore",
+  "js.pu_qty": "Quantità",
+  "js.pu_okv": "Nessun allarme: non è tra le operazioni che modificano il processo.",
+  "js.pu_crit": "Critico: operazione di scrittura o a rischio osservata verso il PLC.",
+  "js.pu_mitre": "MITRE ATT&CK for ICS",
+  "js.pu_resp": "Playbook PB-OT-002: avviso e ticket. Nessun comando inviato all’impianto: decide una persona.",
+  "js.pu_l5": "L5 · Impresa",
+  "js.pu_l4": "L4 · Sito",
+  "js.pu_l3": "L3 · Supervisione",
+  "js.pu_l2": "L2 · Controllo d’area",
+  "js.pu_l1": "L1 · Controllo di base",
+  "js.pu_l0": "L0 · Processo",
+  "js.pu_tap": "sonda passiva",
+  "js.pu_motor": "motore",
+  "js.s_anchor": "ancora esterna",
+  "js.aud_prev": "Precedente",
+  "js.aud_next": "Successivo",
+  "js.aud_all": "Vedi tutti",
+  "js.bg_field": "Sfondo: migliaia di punti che ridisegnano, sezione per sezione, campo magnetico, circuiti, reti neurali e vortici",
+  "js.bg_flow": "Sfondo: fluido Lattice Boltzmann D2Q9 calcolato dal vivo sulla tua GPU, Re ≈ 100. Muovi il mouse per mescolarlo"
  }
 };
 
@@ -231,7 +269,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = 'assets/js/lang/' + lang + '.js?v=20261221c';
+    s.src = 'assets/js/lang/' + lang + '.js?v=20261222a';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

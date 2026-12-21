@@ -1,6 +1,7 @@
-/* Laboratorio: cinque demo interattive, senza librerie.
+/* Laboratorio: sei demo interattive, senza librerie.
    A: catena di hash (SHA-256 vero via WebCrypto). B: fusione RRF. C: equazione del calore in Fourier.
    D: calcolatore di costo del routing. E: inventario dei 31 moduli di CFDML.
+   F: deriva di un accumulatore in virgola mobile (come charger_bench).
    Tutto si ricostruisce al cambio di lingua e alla larghezza reale del contenitore. */
 (function () {
   'use strict';
@@ -51,6 +52,8 @@
     node.addEventListener('touchstart', on, { passive: true });
     node.addEventListener('touchend', function () { hideTip(c); });
   }
+  /* passa lo stato della demo alla scena 3D gemella (scenes3d.js) */
+  function pub(k, v) { (window.__labS = window.__labS || {})[k] = v; document.dispatchEvent(new CustomEvent('lab3d', { detail: k })); }
   /* cursore a scorrimento con etichetta e valore (riusa gli stili .field3d__ctl) */
   function slider(parent, label, min, max, step, value, fmtOut, onInput) {
     var box = h('label', { class: 'field3d__ctl' }, parent);
@@ -153,6 +156,7 @@
       var head = hc.rows[hc.rows.length - 1].hash, same = head === hc.anchor;
       ui.anc.textContent = t('js.lab_hc_anchor') + ' ' + short(hc.anchor) + '. ' + t(same ? 'js.lab_hc_anc_ok' : 'js.lab_hc_anc_bad');
       ui.anc.className = 'lab__line ' + (same ? 'is-ok' : 'is-bad');
+      pub('chain', { st: v.st, kwh: hc.rows.map(function (r) { return r.kwh; }), same: same });
     });
   }
 
@@ -222,7 +226,7 @@
   }
 
   function rrfDraw(host) {
-    var rows = rrfFuse(rrf.k).slice(0, 6), rowH = 38;
+    pub('rrf', rrfFuse(rrf.k)); var rows = rrfFuse(rrf.k).slice(0, 6), rowH = 38;
     var c = frame(host, rows.length * rowH + 6);
     var narrow = c.w < 440, m = { l: narrow ? 86 : 104, r: narrow ? 56 : 64 };
     var iw = c.w - m.l - m.r, max = rows[0].total, g = c.svg;
@@ -326,7 +330,7 @@
     var curve = h('div', { class: 'plot', role: 'img' }, host);
     h('p', { class: 'lab__sub' }, host, t('js.lab_heat_modes'));
     var modes = h('div', { class: 'plot', role: 'img' }, host);
-    var redraw = function () { heatDraw(curve, modes); };
+    var redraw = function () { heatDraw(curve, modes); pub('heat', { t: heat.t, nu: heat.nu, a: HEAT.a }); };
     slider(ctl, t('js.lab_heat_t'), 0, 1, 0.01, heat.t, function (v) { return f(v, 2); }, function (v) { heat.t = v; redraw(); });
     slider(ctl, t('js.lab_heat_nu'), 0.002, 0.03, 0.001, heat.nu, function (v) { return f(v, 3); }, function (v) { heat.nu = v; redraw(); });
     var sg = h('div', { class: 'lab__seg' }, ctl);
@@ -362,7 +366,7 @@
       rows.push({ d: d, val: val, fill: fill, meta: meta });
     });
     var upd = function () {
-      var n = finN(), base = FIN[0].cost;
+      var n = finN(), base = FIN[0].cost; pub('cost', FIN.map(function (d) { return { c: d.cost, s: usd(n / 1000 * d.cost) }; }));
       rows.forEach(function (r) {
         var spend = n / 1000 * r.d.cost;
         r.val.textContent = usd(spend);
@@ -418,49 +422,31 @@
       { id: 'fea', r: 1, d: 'js.m_fea' },
       { id: 'postprocess', r: 1, d: 'js.m_postprocess' }] }
   ];
-  var aud = { f: 'all', sel: '' };
+  window.__FAM = FAM;
+  var aud = { f: 'all', sel: '', zoom: false };
   var ALL = FAM.reduce(function (a, g) { return a.concat(g.m); }, []);
   var N_REAL = ALL.filter(function (m) { return m.r; }).length;
   var N_LIM = ALL.filter(function (m) { return m.l; }).length;
 
-  function audDonut(parent) {
-    var NS = 'http://www.w3.org/2000/svg', R = 44, C = 2 * Math.PI * R;
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 120 120');
-    svg.setAttribute('class', 'aud__donut');
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', N_REAL + '/' + ALL.length + ' ' + t('js.lab_aud_real'));
-    var arc = function (cls, len, off) {
-      var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', 60); c.setAttribute('cy', 60); c.setAttribute('r', R);
-      c.setAttribute('class', cls);
-      c.setAttribute('stroke-dasharray', len + ' ' + (C - len));
-      c.setAttribute('stroke-dashoffset', -off);
-      svg.appendChild(c);
-    };
-    var real = C * N_REAL / ALL.length;
-    arc('aud__arc aud__arc--real', N_REAL === ALL.length ? C : real - 2, 0);
-    if (N_REAL < ALL.length) arc('aud__arc aud__arc--part', C - real - 2, real);
-    parent.appendChild(svg);
-  }
-
+  var audPick = null;
+  document.addEventListener('auditpick', function (e) { if (audPick) audPick(e.detail); });
   function audFamBuild(host) {
     host.textContent = '';
     var board = h('div', { class: 'aud' }, host);
     var top = h('div', { class: 'aud__top' }, board);
-    var ring = h('div', { class: 'aud__ring' }, top);
-    audDonut(ring);
-    var num = h('div', { class: 'aud__num' }, ring);
-    h('b', {}, num, String(N_REAL));
-    h('span', {}, num, '/ ' + ALL.length);
     var leg = h('ul', { class: 'aud__leg' }, top);
     var l1 = h('li', {}, leg); h('i', { class: 'aud__dot aud__dot--real' }, l1); h('span', {}, l1, t('js.lab_aud_real') + ' · ' + N_REAL);
     var l2 = h('li', {}, leg); h('i', { class: 'aud__dot aud__dot--part' }, l2); h('span', {}, l2, t('js.lab_aud_part') + ' · ' + N_LIM);
     var det = h('div', { class: 'aud__det' }, board);
     det.setAttribute('aria-live', 'polite');
-    var tiles = [];
-    var show = function (id) {
-      aud.sel = id;
+    var nav = h('div', { class: 'aud__nav' }, top), tiles = [];
+    var step = function (d) { var i = ALL.map(function (m) { return m.id; }).indexOf(aud.sel); show(ALL[(i + d + ALL.length) % ALL.length].id, true); };
+    [['js.aud_prev', -1], ['js.aud_next', 1]].forEach(function (q) { h('button', { type: 'button', class: 'mini' }, nav, t(q[0])).addEventListener('click', function () { step(q[1]); }); });
+    var all = h('button', { type: 'button', class: 'mini' }, nav, t('js.aud_all'));
+    all.addEventListener('click', function () { show(aud.sel, false); });
+    audPick = function (id) { show(id, !(aud.zoom && aud.sel === id)); };
+    var show = function (id, zoom) {
+      aud.sel = id; aud.zoom = !!zoom; all.disabled = !zoom; pub('audit', { sel: id, zoom: aud.zoom });
       tiles.forEach(function (b) { var on = b.getAttribute('data-id') === id; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       var m = ALL.filter(function (x) { return x.id === id; })[0];
       det.textContent = '';
@@ -476,7 +462,7 @@
       }
     };
     var grid = h('div', { class: 'aud__grid' }, board);
-    board.insertBefore(grid, det);
+
     FAM.forEach(function (g) {
       var real = g.m.filter(function (m) { return m.r; }).length;
       var card = h('section', { class: 'aud__fam' }, grid);
@@ -488,11 +474,11 @@
       var ul = h('div', { class: 'aud__tiles' }, card);
       g.m.forEach(function (m) {
         var b = h('button', { type: 'button', class: 'aud__t ' + (m.r ? 'is-real' : 'is-part') + (m.l ? ' has-lim' : ''), 'data-id': m.id }, ul, m.id);
-        b.addEventListener('click', function () { show(m.id); });
+        b.addEventListener('click', function () { show(m.id, true); });
         tiles.push(b);
       });
     });
-    show(aud.sel && ALL.some(function (x) { return x.id === aud.sel; }) ? aud.sel : 'multiphase_3d');
+    show(aud.sel && ALL.some(function (x) { return x.id === aud.sel; }) ? aud.sel : 'turbomachinery', aud.zoom);
   }
 
   /* ---- Fluidi e multifase: una scheda per nucleo ------------------------------------------
@@ -663,8 +649,48 @@
     draw();
   }
 
+  /* ---- deriva del double: le stesse somme di charger_bench ---------------------------------- */
+  var dr = { v: 'wh1', n: 1000000 };
+  var DR = { wh1: { add: 0.1, micro: 100000, lab: function () { return f(0.1, 1) + ' Wh'; } },
+    eur: { add: 0.008333, micro: 8333, lab: function () { return f(0.008333, 6) + ' €'; } },
+    wh25: { add: 0.25, micro: 250000, lab: function () { return f(0.25, 2) + ' Wh'; } } };
+  function driftBuild(host) {
+    host.textContent = '';
+    var ctl = h('div', { class: 'lab__ctls' }, host);
+    var plot, out;
+    seg(ctl, Object.keys(DR).map(function (k) { return { id: k, label: DR[k].lab() }; }), dr.v, function (id) { dr.v = id; draw(); });
+    slider(ctl, t('js.dr_n'), 4, 6.7, 0.05, Math.log10(dr.n), function (x) { return f(count(x), 0); }, function (x) { dr.n = count(x); draw(); });
+    plot = h('div', { class: 'plot' }, host);
+    out = h('p', { class: 'lab__line', 'aria-live': 'polite' }, host);
+    function count(x) { return Math.round(Math.pow(10, x) / 1000) * 1000; }
+    function draw() {
+      var d = DR[dr.v], S = 200, step = dr.n / S, acc = 0, i = 0, pts = [[0, 0]], max = 1.2;
+      for (var s = 1; s <= S; s++) {
+        for (var end = Math.round(step * s); i < end; i++) acc += d.add;
+        var e = acc * 1e6 - i * d.micro;
+        pts.push([i, e]); max = Math.max(max, Math.abs(e) * 1.1);
+      }
+      var c = frame(plot, 200), g = c.svg, m = { l: 52, r: 14, t: 10, b: 24 };
+      var sx = function (n) { return m.l + n / dr.n * (c.w - m.l - m.r); };
+      var sy = function (v) { return m.t + (max - v) / (2 * max) * (c.h - m.t - m.b); };
+      var dg = max < 10 ? 1 : 0;
+      [-max / 1.1, 0, max / 1.1].forEach(function (v) {
+        el('line', { x1: m.l, x2: c.w - m.r, y1: sy(v), y2: sy(v), class: v ? 'grid' : 'axis' }, g);
+        el('text', { x: m.l - 6, y: sy(v) + 4, 'text-anchor': 'end' }, g, (v > 0 ? '+' : v < 0 ? '−' : '') + f(Math.abs(v), dg));
+      });
+      el('text', { x: c.w - m.r, y: c.h - 6, 'text-anchor': 'end' }, g, f(dr.n, 0) + ' ' + t('js.dr_n'));
+      el('line', { x1: m.l, x2: c.w - m.r, y1: sy(0), y2: sy(0), class: 's3 line' }, g);
+      el('path', { d: pts.map(function (p, j) { return (j ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1); }).join(''), class: 's2 line' }, g);
+      var ex = dr.n * d.micro, db = Math.trunc(acc * 1e6), df = db - ex;
+      out.className = 'lab__line ' + (df ? 'is-bad' : 'is-ok');
+      out.textContent = t('js.dr_exact') + ' ' + f(ex, 0) + ' · ' + t('js.dr_double') + ' ' + f(db, 0) + ' · ' +
+        (df ? t('js.dr_diff') + ' ' + (df > 0 ? '+' : '−') + f(Math.abs(df), 0) : acc * 1e6 === ex ? t('js.dr_none') : t('js.dr_diff') + ' ' + t('js.dr_hidden'));
+    }
+    draw();
+  }
+
   /* ---- avvio ------------------------------------------------------------------------------- */
-  var MOUNTS = { 'lab-hc': hcBuild, 'lab-rrf': rrfBuild, 'lab-heat': heatBuild, 'lab-fin': finBuild, 'lab-aud-fam': audFamBuild, 'lab-aud-fluid': audFluidBuild, 'lab-aud-list': audListBuild };
+  var MOUNTS = { 'lab-hc': hcBuild, 'lab-dr': driftBuild, 'lab-rrf': rrfBuild, 'lab-heat': heatBuild, 'lab-fin': finBuild, 'lab-aud-fam': audFamBuild, 'lab-aud-fluid': audFluidBuild, 'lab-aud-list': audListBuild };
 
   function renderAll() {
     Object.keys(MOUNTS).forEach(function (id) {
