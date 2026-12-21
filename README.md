@@ -17,6 +17,7 @@ assets/css/main.css          stile: token colore, tema scuro, responsive, stampa
 assets/js/i18n.js            motore delle traduzioni + stringhe italiane usate dai grafici
 assets/js/lang/en.js, fr.js  dizionari EN/FR
 assets/js/charts.js          grafici e schema del banco HIL
+assets/js/stack3d.js         mappa 3D delle capacità (legge piani e testi da #map) e scena Purdue con decoder Modbus/TCP
 assets/cv/                   CV in PDF (inglese, francese)
 assets/fonts/                Hanken Grotesk, IBM Plex Mono (SIL OFL, licenze incluse)
 assets/img/                  ritratto, icone, immagine Open Graph
@@ -38,6 +39,8 @@ node tools/check-html.js
 2. Stessa chiave in `assets/js/lang/en.js` e `fr.js` (JSON valido; in francese spazio indivisibile prima di `: ; ? !`).
 3. Dati dei grafici: costanti in cima a `assets/js/charts.js`, con il file di origine indicato nel commento.
 
+4. Mappa delle capacità: una capacità è un `<button data-cap="…" data-p="progetto …">` in `#map`; la scena 3D si aggiorna da sola.
+
 ## Licenze
 
-Font: SIL Open Font License 1.1 (testi in `assets/fonts/`). Grafici, icone e immagini: generati per questo sito.
+Font: SIL Open Font License 1.1 (testi in `assets/fonts/`). Grafici, icone e immagini: generati per questo sito; le schermate vengono da `charger_monitor` e `Cybersecurity-AEGIS`, con dati sintetici.

@@ -56,16 +56,17 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/css/main.css?v=20261123a">
+<link rel="stylesheet" href="assets/css/main.css?v=20261221a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Industrial AI & Agentic Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-480.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20261123a" defer></script>
-<script src="assets/js/charts.js?v=20261123a" defer></script>
-<script src="assets/js/three-d.js?v=20261123a" defer></script>
-<script src="assets/js/engine3d.js?v=20261123a" defer></script>
-<script src="assets/js/lab.js?v=20261123a" defer></script>
-<script src="assets/js/bg-flow.js?v=20261123a" defer></script>
+<script src="assets/js/i18n.js?v=20261221a" defer></script>
+<script src="assets/js/charts.js?v=20261221a" defer></script>
+<script src="assets/js/three-d.js?v=20261221a" defer></script>
+<script src="assets/js/engine3d.js?v=20261221a" defer></script>
+<script src="assets/js/stack3d.js?v=20261221a" defer></script>
+<script src="assets/js/lab.js?v=20261221a" defer></script>
+<script src="assets/js/bg-flow.js?v=20261221a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -75,6 +76,7 @@
   <div class="wrap top__in">
     <a class="brand" href="#main">Tarik El Moutaouakil</a>
     <nav class="nav" aria-label="Sezioni" data-i18n-attr="aria-label:a11y.nav">
+      <a href="#map" data-i18n="nav.map">Capacità</a>
       <a href="#work" data-i18n="nav.work">Lavori</a>
       <a href="#engine" data-i18n="nav.engine">Motore</a>
       <a href="#lab" data-i18n="nav.lab">Laboratorio</a>
@@ -158,20 +160,98 @@
   </dl>
 </section>
 
+<section id="map" class="section wrap atlas">
+  <header class="section__head">
+    <h2 data-i18n="atlas.title">Capacità</h2>
+    <p data-i18n="atlas.intro">Cinque livelli, dal motore all’agente. Ogni progetto li attraversa in un punto diverso: sceglilo e segui il suo percorso, oppure tocca una capacità per vedere quale progetto la dimostra.</p>
+  </header>
+  <div class="atlas__projs" role="group" aria-label="Progetti" data-i18n-attr="aria-label:atlas.projs">
+    <button type="button" data-proj="charger" aria-pressed="false">charger_monitor</button>
+    <button type="button" data-proj="aegis" aria-pressed="false">Cybersecurity-AEGIS</button>
+    <button type="button" data-proj="drive" aria-pressed="false"><span data-i18n="atlas.n_drive">Trazione 30 kW HIL</span></button>
+    <button type="button" data-proj="cfdml" aria-pressed="false">CFDML Enterprise</button>
+    <button type="button" data-proj="psb" aria-pressed="false">physics-surrogate-benchmarks</button>
+    <button type="button" data-proj="rag" aria-pressed="false">hybrid-rag-mcp</button>
+    <button type="button" data-proj="finops" aria-pressed="false">agent-finops-router</button>
+    <button type="button" data-proj="devforge" aria-pressed="false">DevForge / Nexus Omega</button>
+    <button type="button" data-proj="spazio" aria-pressed="false">SPAZIO</button>
+    <button type="button" data-proj="cna" aria-pressed="false"><span data-i18n="atlas.n_cna">Formazione CNA</span></button>
+  </div>
+  <div class="atlas__main">
+    <div class="atlas__stage" tabindex="0" role="img" aria-label="Scena 3D: cinque piani sovrapposti, dal campo agli agenti, con le capacità come punti e il progetto scelto come linea che li attraversa. Lo stesso contenuto è nell’elenco qui sotto." data-i18n-attr="aria-label:atlas.aria"><canvas aria-hidden="true"></canvas><button type="button" class="mini atlas__play" aria-pressed="false">Pausa</button></div>
+    <div class="atlas__panel">
+      <article class="atlas__card" data-card="charger"><h3>charger_monitor</h3><p data-i18n="atlas.d_charger">Testimone indipendente per colonnine DC: ascolta il bus CAN, conta l’energia in interi e firma ogni sessione in una catena di hash.</p><p class="atlas__ev" data-i18n="atlas.e_charger">11 suite di test su 11</p><a href="#case-charger" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card" data-card="aegis"><h3>Cybersecurity-AEGIS</h3><p data-i18n="atlas.d_aegis">Piano di controllo difensivo per reti IT e OT: vede i comandi verso i PLC senza mai inviarne uno.</p><p class="atlas__ev" data-i18n="atlas.e_aegis">92 test tra Go e Python</p><a href="#case-aegis" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card" data-card="drive"><h3><span data-i18n="atlas.n_drive">Trazione 30 kW HIL</span></h3><p data-i18n="atlas.d_drive">Trazione di un trattore elettrico: modello, firmware e banco in tempo reale, dal motore al codice.</p><p class="atlas__ev" data-i18n="atlas.e_drive">8 casi di test HIL</p><a href="#job-drive" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card" data-card="cfdml"><h3>CFDML Enterprise</h3><p data-i18n="atlas.d_cfdml">Piattaforma CFD e machine learning con 54 solver scritti da me, dal portatile al cluster.</p><p class="atlas__ev" data-i18n="atlas.e_cfdml">31 moduli su 31 con nucleo reale</p><a href="#case-cfdml" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card" data-card="psb"><h3>physics-surrogate-benchmarks</h3><p data-i18n="atlas.d_psb">PINN e operatori neurali misurati contro soluzioni esatte, compreso quando perdono contro il solver.</p><p class="atlas__ev" data-i18n="atlas.e_psb">R² 0,9994 su Burgers</p><a href="#case-psb" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card" data-card="rag"><h3>hybrid-rag-mcp</h3><p data-i18n="atlas.d_rag">Memoria per agenti: vettori e BM25 fusi, tutto in locale, esposto come strumenti MCP.</p><p class="atlas__ev" data-i18n="atlas.e_rag">Recall@3 1,00 su 28 query</p><a href="#case-rag" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card" data-card="finops"><h3>agent-finops-router</h3><p data-i18n="atlas.d_finops">Router per chiamate LLM che conta anche i tentativi falliti, perché si pagano.</p><p class="atlas__ev" data-i18n="atlas.e_finops">0,71 $ contro 21,47 $, simulati</p><a href="#case-finops" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card" data-card="devforge"><h3>DevForge / Nexus Omega</h3><p data-i18n="atlas.d_devforge">Piattaforma agentica: sciame con capo squadra, modelli cloud e locali, approvazione umana sulle azioni a rischio.</p><p class="atlas__ev" data-i18n="atlas.e_devforge">126 suite di test</p><a href="#job-devforge" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card" data-card="spazio"><h3>SPAZIO</h3><p data-i18n="atlas.d_spazio">App Android per misurare e progettare ambienti, senza permesso di accesso a Internet.</p><p class="atlas__ev" data-i18n="atlas.e_spazio">zero dati raccolti</p><a href="#case-spazio" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card" data-card="cna"><h3><span data-i18n="atlas.n_cna">Formazione CNA</span></h3><p data-i18n="atlas.d_cna">PLC, robotica e protocolli industriali: la formazione da cui parte tutto il resto.</p><p class="atlas__ev" data-i18n="atlas.e_cna">attestato n. 58867/2026</p><a href="#education" data-i18n="atlas.go">Vedi il lavoro ↓</a></article>
+      <article class="atlas__card atlas__card--cap" hidden></article>
+    </div>
+  </div>
+  <dl class="atlas__layers">
+    <div data-layer="agents"><dt data-i18n="atlas.l_agents">Agenti e prodotto</dt><dd>
+      <button type="button" data-cap="mcp" data-p="rag" aria-pressed="false" data-i18n="atlas.c_mcp">Server MCP</button>
+      <button type="button" data-cap="multi" data-p="devforge" aria-pressed="false" data-i18n="atlas.c_multi">Multi-agente</button>
+      <button type="button" data-cap="routing" data-p="finops devforge" aria-pressed="false" data-i18n="atlas.c_routing">Routing LLM e fallback</button>
+      <button type="button" data-cap="human" data-p="devforge aegis" aria-pressed="false" data-i18n="atlas.c_human">Approvazione umana</button>
+      <button type="button" data-cap="ui" data-p="cfdml aegis charger" aria-pressed="false" data-i18n="atlas.c_ui">API e dashboard</button>
+      <button type="button" data-cap="android" data-p="spazio" aria-pressed="false" data-i18n="atlas.c_android">App Android</button>
+    </dd></div>
+    <div data-layer="data"><dt data-i18n="atlas.l_data">Dati e sicurezza</dt><dd>
+      <button type="button" data-cap="hybrid" data-p="rag devforge" aria-pressed="false" data-i18n="atlas.c_hybrid">Ricerca ibrida</button>
+      <button type="button" data-cap="hash" data-p="charger" aria-pressed="false" data-i18n="atlas.c_hash">Catena di hash</button>
+      <button type="button" data-cap="exact" data-p="charger" aria-pressed="false" data-i18n="atlas.c_exact">Aritmetica esatta</button>
+      <button type="button" data-cap="siem" data-p="aegis" aria-pressed="false" data-i18n="atlas.c_siem">SIEM, SOAR, IDS</button>
+      <button type="button" data-cap="icsmon" data-p="aegis" aria-pressed="false" data-i18n="atlas.c_icsmon">Monitoraggio ICS passivo</button>
+      <button type="button" data-cap="offline" data-p="spazio charger" aria-pressed="false" data-i18n="atlas.c_offline">Privacy: tutto offline</button>
+    </dd></div>
+    <div data-layer="sim"><dt data-i18n="atlas.l_sim">Simulazione e physics-ML</dt><dd>
+      <button type="button" data-cap="cfd" data-p="cfdml" aria-pressed="false" data-i18n="atlas.c_cfd">Solver CFD</button>
+      <button type="button" data-cap="pinn" data-p="psb cfdml" aria-pressed="false" data-i18n="atlas.c_pinn">PINN</button>
+      <button type="button" data-cap="no" data-p="psb cfdml" aria-pressed="false" data-i18n="atlas.c_no">Operatori neurali</button>
+      <button type="button" data-cap="uq" data-p="cfdml" aria-pressed="false" data-i18n="atlas.c_uq">Stima dell’incertezza</button>
+      <button type="button" data-cap="verif" data-p="psb" aria-pressed="false" data-i18n="atlas.c_verif">Verifica su soluzioni esatte</button>
+      <button type="button" data-cap="hpc" data-p="cfdml" aria-pressed="false" data-i18n="atlas.c_hpc">HPC e GPU</button>
+    </dd></div>
+    <div data-layer="ctrl"><dt data-i18n="atlas.l_ctrl">Controllo ed embedded</dt><dd>
+      <button type="button" data-cap="foc" data-p="drive" aria-pressed="false" data-i18n="atlas.c_foc">Controllo vettoriale FOC</button>
+      <button type="button" data-cap="stm32" data-p="drive" aria-pressed="false" data-i18n="atlas.c_stm32">Firmware STM32 in C</button>
+      <button type="button" data-cap="hil" data-p="drive" aria-pressed="false" data-i18n="atlas.c_hil">Hardware-in-the-loop</button>
+      <button type="button" data-cap="plecs" data-p="drive" aria-pressed="false" data-i18n="atlas.c_plecs">Modelli PLECS</button>
+      <button type="button" data-cap="cpp" data-p="charger" aria-pressed="false" data-i18n="atlas.c_cpp">C++17 senza dipendenze</button>
+    </dd></div>
+    <div data-layer="field"><dt data-i18n="atlas.l_field">Campo e macchine</dt><dd>
+      <button type="button" data-cap="motor" data-p="drive" aria-pressed="false" data-i18n="atlas.c_motor">Azionamento IPMSM 30 kW</button>
+      <button type="button" data-cap="can" data-p="charger" aria-pressed="false" data-i18n="atlas.c_can">Bus CAN</button>
+      <button type="button" data-cap="dc" data-p="charger" aria-pressed="false" data-i18n="atlas.c_dc">Ricarica DC</button>
+      <button type="button" data-cap="ot" data-p="aegis" aria-pressed="false" data-i18n="atlas.c_ot">Protocolli OT</button>
+      <button type="button" data-cap="plc" data-p="cna" aria-pressed="false" data-i18n="atlas.c_plc">PLC Siemens e Omron</button>
+      <button type="button" data-cap="robot" data-p="cna" aria-pressed="false" data-i18n="atlas.c_robot">Robot Kawasaki</button>
+      <button type="button" data-cap="ar" data-p="spazio" aria-pressed="false" data-i18n="atlas.c_ar">Misura in AR</button>
+    </dd></div>
+  </dl>
+</section>
+
 <section id="work" class="section wrap">
   <header class="section__head">
     <h2 data-i18n="work.title">Lavori selezionati</h2>
     <p data-i18n="work.intro">Repository pubblici con benchmark riproducibili. I grafici sono disegnati dai file di risultati committati in ciascun repository.</p>
   </header>
 
-  <article class="case">
+  <article class="case" id="case-psb">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/physics-surrogate-benchmarks" rel="noopener">physics-surrogate-benchmarks ↗</a></h3>
-      <p class="tags">Python · PyTorch · PINN · FNO · <span data-i18n="psb.tests">82 test</span></p>
+      <p class="tags">Python · PyTorch · PINN · FNO · <span data-i18n="psb.tests">84 test</span></p>
     </div>
     <div class="case__body">
       <p data-i18n="psb.p1">Una rete PINN risolve l’equazione di Burgers 1D (ν = 0,01/π) senza dati di simulazione: impara solo dal residuo dell’equazione e dalle condizioni iniziali e al contorno. Confrontata con la soluzione esatta di Cole-Hopf ottiene R² 0,9994 ed errore L2 relativo del 2,5 %. L’errore massimo, 0,17, cade sul fronte d’urto in x = 0, dove il gradiente è più ripido. Rete 2-64×4-1 tanh, 10.000 epoche Adam e 3.000 L-BFGS, 26 minuti su CPU.</p>
       <p data-i18n="psb.p2">Il Fourier Neural Operator è scritto da zero e impara l’operatore dell’equazione del calore periodica, che ha soluzione esatta nello spazio di Fourier: l’errore misurato è solo quello del modello. Addestrato su una griglia da 64 punti, mantiene lo stesso errore su 128 e 256 punti senza riaddestramento.</p>
+      <p data-i18n="psb.p3">Il passo successivo è un problema non lineare, l’operatore di Burgers viscoso, con una domanda scomoda: conviene davvero il surrogato? Su un solo thread di CPU l’FNO è da 4 a 6 volte più veloce per query, ma il passo di solver più economico tra quelli stabili è già da 260 a 1.150 volte più preciso. L’addestramento si ripaga solo dopo 71.000-312.000 query.</p>
     </div>
     <div class="case__figs">
       <figure class="chart">
@@ -183,10 +263,15 @@
         <figcaption><b data-i18n="psb.c2_t">FNO: errore sul test set per risoluzione</b><span data-i18n="psb.c2_s">Errore L2 relativo su 200 condizioni iniziali mai viste. Addestrato solo a 64 punti.</span></figcaption>
         <div class="plot" id="chart-fno" role="img" aria-label="Errore 0,049 % a 64 punti, 0,051 % a 128, 0,051 % a 256." data-i18n-attr="aria-label:psb.c2_aria"></div>
       </figure>
+      <figure class="chart chart--wide">
+        <figcaption><b data-i18n="psb.c3_t">Burgers non lineare: errore contro tempo per query</b><span data-i18n="psb.c3_s">Griglia da 256 punti, lotto di 200, un thread di CPU. Scale logaritmiche: in basso a sinistra è meglio. I passi più larghi di 0,005 sono instabili e non compaiono.</span></figcaption>
+        <ul class="legend"><li><i class="sw sw--1"></i><span data-i18n="psb.l_solver">Solver pseudo-spettrale, tre passi temporali</span></li><li><i class="sw sw--2"></i>FNO</li></ul>
+        <div class="plot" id="chart-speed" role="img" aria-label="FNO: 0,52 ms ed errore 0,69 %. Solver: 2,9 ms ed errore 0,0006 % con passo 0,005." data-i18n-attr="aria-label:psb.c3_aria"></div>
+      </figure>
     </div>
   </article>
 
-  <article class="case">
+  <article class="case" id="case-rag">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/hybrid-rag-mcp" rel="noopener">hybrid-rag-mcp ↗</a></h3>
       <p class="tags">Python · LanceDB · BM25 · RRF · MCP · <span data-i18n="rag.tests">58 test</span></p>
@@ -204,7 +289,7 @@
     </div>
   </article>
 
-  <article class="case">
+  <article class="case" id="case-finops">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/agent-finops-router" rel="noopener">agent-finops-router ↗</a></h3>
       <p class="tags">Python · LLM routing · circuit breaker · <span data-i18n="fin.tests">52 test</span></p>
@@ -221,18 +306,26 @@
     </div>
   </article>
 
-  <article class="case">
+  <article class="case" id="case-charger">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/charger_monitor" rel="noopener">charger_monitor ↗</a></h3>
       <p class="tags" data-i18n="chg.tags">C++17 · zero dipendenze · 16k+ righe · 11 suite di test</p>
     </div>
     <div class="case__body">
       <p data-i18n="chg.p1">Registro esatto delle sessioni di ricarica per stazioni DC industriali: ricostruisce le sessioni dal bus CAN e le scrive in un journal a catena di hash (SHA-256, HMAC, marca temporale RFC 3161) che rende visibile ogni manomissione. Esporta in OCPP 2.0.1 e OCPI, con KPI di flotta. Testato con ASan/UBSan e fuzzing.</p>
+      <p data-i18n="chg.p2">Sta nel quadro elettrico accanto alla colonnina, ascolta e non comanda mai lo stadio di potenza. L’energia è contata in micro-wattora interi a 128 bit: un accumulatore in virgola mobile, sommando un milione di letture da 0,1 Wh, sbaglia già di 1 µWh. Se il bus tace, il buco non viene interpolato: diventa un evento registrato e la sessione resta in revisione.</p>
+      <p data-i18n="chg.p3">La Control Room è un solo file HTML che funziona offline: apre il journal, ricalcola la catena SHA-256 nel browser e dice quanto è fatturabile, quanto è trattenuto e perché.</p>
       <p class="callout" data-i18n="chg.xerj">XERJ, motore di ricerca AI e server MCP in Rust con oltre 19.000 stelle su GitHub, ha scelto charger_monitor come corpus di riferimento per gli agenti di coding e mi accredita sul suo hub: <a href="https://hub.xerj.org/contributors/elmoutaouakiltarik-web" rel="noopener">hub.xerj.org ↗</a></p>
+    </div>
+    <div class="case__figs">
+      <figure class="shot shot--wide">
+        <div><picture><source srcset="assets/img/charger-overview-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/img/charger-overview-light.webp" width="1360" height="1010" loading="lazy" decoding="async" alt="Schermata della Control Room: catena verificata, 2.021,644 euro pronti da fatturare, energia per giorno e valore per postazione." data-i18n-attr="alt:chg.f1_alt"></picture></div>
+        <figcaption><b data-i18n="chg.f1_t">Control Room, settimana dimostrativa</b><span data-i18n="chg.f1_s">Dati sintetici: 191 sessioni, 170 fatturabili, 21 trattenute per revisione.</span></figcaption>
+      </figure>
     </div>
   </article>
 
-  <article class="case">
+  <article class="case" id="case-cfdml">
     <div class="case__meta">
       <h3>CFDML Enterprise</h3>
       <p class="tags" data-i18n="cfdml.tags">Python · FastAPI · PyTorch · Julia · OpenFOAM · WSL2 · codice privato</p>
@@ -269,13 +362,37 @@
     </div>
   </article>
 
-  <article class="case case--last">
+  <article class="case" id="case-aegis">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/Cybersecurity-AEGIS" rel="noopener">Cybersecurity-AEGIS ↗</a></h3>
-      <p class="tags">Go · Wazuh · Suricata · CrowdSec · MISP · Sigma</p>
+      <p class="tags" data-i18n="aegis.tags">Go · Python · Wazuh · Suricata · MISP · Sigma · 19 test Go, 73 Python</p>
     </div>
     <div class="case__body">
       <p data-i18n="aegis.p1">Piano di controllo per la sicurezza difensiva: un’API in Go con dashboard che coordina strumenti open source già diffusi (Wazuh, Suricata, CrowdSec, MISP, regole Sigma) invece di sostituirli. Correlazione degli eventi, playbook di risposta e visibilità passiva, in sola lettura, sulle reti OT/ICS.</p>
+      <p data-i18n="aegis.p2">La parte a cui tengo di più è l’OT. Un modulo legge il traffico di fabbrica da una cattura e segnala i comandi di scrittura verso i PLC, con la tecnica MITRE ATT&amp;CK for ICS corrispondente. La risposta si ferma apposta: i 13 playbook partono in simulazione, quelli OT sono solo avvisi, e l’invio di comandi Modbus è tra le azioni vietate nel codice.</p>
+      <p class="callout" data-i18n="aegis.p3">Il classificatore di intrusioni incluso è un prototipo addestrato su 122 righe di NSL-KDD: troppo poche perché la sua accuratezza valga qualcosa, quindi qui non la cito.</p>
+    </div>
+    <div class="case__figs case__figs--one">
+      <figure class="chart purdue">
+        <figcaption><b data-i18n="aegis.d_t">Un comando verso il PLC, visto dalla rete</b><span data-i18n="aegis.d_s">Scegli un frame Modbus/TCP o modificane i byte: il browser lo decodifica con le stesse regole del modulo Python. Impianto e indirizzi sono inventati.</span></figcaption>
+        <div class="purdue__stage" tabindex="0" role="img" aria-label="Scena 3D dei livelli Purdue: il frame scende dalla supervisione al PLC, una sonda passiva ne copia il contenuto verso AEGIS." data-i18n-attr="aria-label:aegis.d_aria"><canvas aria-hidden="true"></canvas></div>
+        <div class="purdue__ui"></div>
+      </figure>
+      <figure class="shot ">
+        <div><img src="assets/img/aegis-soc.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Dashboard AEGIS: otto eventi, due allarmi critici, distribuzione per gravità ed elenco dei moduli attivi." data-i18n-attr="alt:aegis.f1_alt"></div>
+        <figcaption><b data-i18n="aegis.f1_t">Panoramica SOC</b><span data-i18n="aegis.f1_s">Istanza locale con otto eventi sintetici.</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="case case--last" id="case-spazio">
+    <div class="case__meta">
+      <h3>SPAZIO</h3>
+      <p class="tags" data-i18n="spz.tags">Android · ARCore · offline · codice privato</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="spz.p1">App Android per misurare e progettare ambienti: misura in realtà aumentata, livella, creazione di un oggetto da una foto, prezzi. Esporta in PDF, DXF, SVG e CSV, quindi il rilievo passa direttamente al CAD.</p>
+      <p data-i18n="spz.p2">Non chiede il permesso di accesso a Internet: progetti e foto restano sul telefono. Niente account, pubblicità o tracciamento. È scritto anche nella <a href="https://elmoutaouakiltarik-web.github.io/spazio-privacy/" rel="noopener">pagina sulla privacy ↗</a>.</p>
     </div>
   </article>
 </section>
@@ -321,7 +438,7 @@
 <section id="lab" class="section wrap">
   <header class="section__head">
     <h2 data-i18n="lab.title">Laboratorio</h2>
-    <p class="section__lead" data-i18n="lab.intro">Quattro cose che puoi toccare. Ogni demo ricalcola in diretta la matematica di un mio progetto: lo stesso algoritmo, in miniatura, dentro il tuo browser.</p>
+    <p class="section__lead" data-i18n="lab.intro">Cinque cose che puoi toccare. Ogni demo ricalcola in diretta la matematica di un mio progetto: lo stesso algoritmo, in miniatura, dentro il tuo browser.</p>
   </header>
 
   <article class="case">
@@ -337,6 +454,23 @@
       <figure class="chart">
         <figcaption><b data-i18n="lab.hc_c_t">Sei sessioni, una catena</b><span data-i18n="lab.hc_c_s">Valori di esempio. Gli hash sono SHA-256 veri, ricalcolati a ogni modifica.</span></figcaption>
         <div class="lab" id="lab-hc"></div>
+      </figure>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case__meta">
+      <h3 data-i18n="lab.dr_h">Un milione di letture, un micro-wattora</h3>
+      <p class="tags" data-i18n="lab.dr_tags">C++17 · interi a 128 bit · IEEE 754</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="lab.dr_p1">0,1 non ha una rappresentazione binaria esatta. Se sommi letture in virgola mobile l’errore si accumula e prima o poi sposta un’unità sulla fattura; per questo charger_monitor conta in interi. Qui il browser esegue davvero le somme, con gli stessi double a 64 bit del C++.</p>
+      <p data-i18n="lab.dr_p2">Prova 0,25 Wh: è una potenza di due e l’errore resta zero. Il difetto dipende dal valore, quindi un test fortunato non lo trova.</p>
+    </div>
+    <div class="case__figs">
+      <figure class="chart">
+        <figcaption><b data-i18n="lab.dr_c_t">Errore accumulato dal double</b><span data-i18n="lab.dr_c_s">Differenza dal totale esatto, in milionesimi di unità. Gli interi restano sullo zero.</span></figcaption>
+        <div class="lab" id="lab-dr"></div>
       </figure>
     </div>
   </article>
@@ -434,7 +568,7 @@
     <h2 data-i18n="exp.title">Esperienza</h2>
   </header>
 
-  <article class="job">
+  <article class="job" id="job-drive">
     <p class="job__when" data-i18n="exp.rp_when">04/2026 – oggi</p>
     <div class="job__body">
       <h3 data-i18n="exp.rp_role">Tecnico R&amp;D, elettronica di potenza e sistemi di controllo</h3>
@@ -461,7 +595,7 @@
     </div>
   </article>
 
-  <article class="job">
+  <article class="job" id="job-devforge">
     <p class="job__when" data-i18n="exp.df_when">2026 – oggi</p>
     <div class="job__body">
       <h3 data-i18n="exp.df_role">Progettista di una piattaforma AI agentica (DevForge / Nexus Omega)</h3>

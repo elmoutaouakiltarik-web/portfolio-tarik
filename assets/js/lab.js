@@ -1,6 +1,7 @@
-/* Laboratorio: cinque demo interattive, senza librerie.
+/* Laboratorio: sei demo interattive, senza librerie.
    A: catena di hash (SHA-256 vero via WebCrypto). B: fusione RRF. C: equazione del calore in Fourier.
    D: calcolatore di costo del routing. E: inventario dei 31 moduli di CFDML.
+   F: deriva di un accumulatore in virgola mobile (come charger_bench).
    Tutto si ricostruisce al cambio di lingua e alla larghezza reale del contenitore. */
 (function () {
   'use strict';
@@ -663,8 +664,48 @@
     draw();
   }
 
+  /* ---- deriva del double: le stesse somme di charger_bench ---------------------------------- */
+  var dr = { v: 'wh1', n: 1000000 };
+  var DR = { wh1: { add: 0.1, micro: 100000, lab: function () { return f(0.1, 1) + ' Wh'; } },
+    eur: { add: 0.008333, micro: 8333, lab: function () { return f(0.008333, 6) + ' €'; } },
+    wh25: { add: 0.25, micro: 250000, lab: function () { return f(0.25, 2) + ' Wh'; } } };
+  function driftBuild(host) {
+    host.textContent = '';
+    var ctl = h('div', { class: 'lab__ctls' }, host);
+    var plot, out;
+    seg(ctl, Object.keys(DR).map(function (k) { return { id: k, label: DR[k].lab() }; }), dr.v, function (id) { dr.v = id; draw(); });
+    slider(ctl, t('js.dr_n'), 4, 6.7, 0.05, Math.log10(dr.n), function (x) { return f(count(x), 0); }, function (x) { dr.n = count(x); draw(); });
+    plot = h('div', { class: 'plot' }, host);
+    out = h('p', { class: 'lab__line', 'aria-live': 'polite' }, host);
+    function count(x) { return Math.round(Math.pow(10, x) / 1000) * 1000; }
+    function draw() {
+      var d = DR[dr.v], S = 200, step = dr.n / S, acc = 0, i = 0, pts = [[0, 0]], max = 1.2;
+      for (var s = 1; s <= S; s++) {
+        for (var end = Math.round(step * s); i < end; i++) acc += d.add;
+        var e = acc * 1e6 - i * d.micro;
+        pts.push([i, e]); max = Math.max(max, Math.abs(e) * 1.1);
+      }
+      var c = frame(plot, 200), g = c.svg, m = { l: 52, r: 14, t: 10, b: 24 };
+      var sx = function (n) { return m.l + n / dr.n * (c.w - m.l - m.r); };
+      var sy = function (v) { return m.t + (max - v) / (2 * max) * (c.h - m.t - m.b); };
+      var dg = max < 10 ? 1 : 0;
+      [-max / 1.1, 0, max / 1.1].forEach(function (v) {
+        el('line', { x1: m.l, x2: c.w - m.r, y1: sy(v), y2: sy(v), class: v ? 'grid' : 'axis' }, g);
+        el('text', { x: m.l - 6, y: sy(v) + 4, 'text-anchor': 'end' }, g, (v > 0 ? '+' : v < 0 ? '−' : '') + f(Math.abs(v), dg));
+      });
+      el('text', { x: c.w - m.r, y: c.h - 6, 'text-anchor': 'end' }, g, f(dr.n, 0) + ' ' + t('js.dr_n'));
+      el('line', { x1: m.l, x2: c.w - m.r, y1: sy(0), y2: sy(0), class: 's3 line' }, g);
+      el('path', { d: pts.map(function (p, j) { return (j ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1); }).join(''), class: 's2 line' }, g);
+      var ex = dr.n * d.micro, db = Math.trunc(acc * 1e6), df = db - ex;
+      out.className = 'lab__line ' + (df ? 'is-bad' : 'is-ok');
+      out.textContent = t('js.dr_exact') + ' ' + f(ex, 0) + ' · ' + t('js.dr_double') + ' ' + f(db, 0) + ' · ' +
+        (df ? t('js.dr_diff') + ' ' + (df > 0 ? '+' : '−') + f(Math.abs(df), 0) : acc * 1e6 === ex ? t('js.dr_none') : t('js.dr_diff') + ' ' + t('js.dr_hidden'));
+    }
+    draw();
+  }
+
   /* ---- avvio ------------------------------------------------------------------------------- */
-  var MOUNTS = { 'lab-hc': hcBuild, 'lab-rrf': rrfBuild, 'lab-heat': heatBuild, 'lab-fin': finBuild, 'lab-aud-fam': audFamBuild, 'lab-aud-fluid': audFluidBuild, 'lab-aud-list': audListBuild };
+  var MOUNTS = { 'lab-hc': hcBuild, 'lab-dr': driftBuild, 'lab-rrf': rrfBuild, 'lab-heat': heatBuild, 'lab-fin': finBuild, 'lab-aud-fam': audFamBuild, 'lab-aud-fluid': audFluidBuild, 'lab-aud-list': audListBuild };
 
   function renderAll() {
     Object.keys(MOUNTS).forEach(function (id) {
