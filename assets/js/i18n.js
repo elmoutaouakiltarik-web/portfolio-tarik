@@ -133,7 +133,21 @@ var DICT = window.__DICT = {
   "js.e_m_speed": "Velocità",
   "js.e_m_vort": "Vorticità ω",
   "js.bg_pause": "Ferma",
-  "js.bg_play": "Riprendi"
+  "js.bg_play": "Riprendi",
+  "js.mt_housing": "carcassa",
+  "js.mt_stator": "statore, 48 cave",
+  "js.mt_coils": "avvolgimento",
+  "js.mt_rotor": "rotore",
+  "js.mt_magnets": "magneti",
+  "js.mt_shaft": "albero",
+  "js.nx_bal": "Bilancia il ponte",
+  "js.nx_reset": "Valori di riferimento",
+  "js.nx_diff": "Tensione fra N2 e N3",
+  "js.nx_isrc": "Corrente del generatore",
+  "js.nx_mat": "Sistema MNA: G · x = b (conduttanze in mS)",
+  "js.nx_nodes": "nodi",
+  "js.nx_times": "volte più veloce",
+  "js.vi_epoch": "epoca"
  }
 };
 
@@ -198,7 +212,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = 'assets/js/lang/' + lang + '.js?v=20261123a';
+    s.src = 'assets/js/lang/' + lang + '.js?v=20261221a';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

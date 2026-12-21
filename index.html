@@ -56,16 +56,18 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/css/main.css?v=20261123a">
+<link rel="stylesheet" href="assets/css/main.css?v=20261221a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Industrial AI & Agentic Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-480.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20261123a" defer></script>
-<script src="assets/js/charts.js?v=20261123a" defer></script>
-<script src="assets/js/three-d.js?v=20261123a" defer></script>
-<script src="assets/js/engine3d.js?v=20261123a" defer></script>
-<script src="assets/js/lab.js?v=20261123a" defer></script>
-<script src="assets/js/bg-flow.js?v=20261123a" defer></script>
+<script src="assets/js/i18n.js?v=20261221a" defer></script>
+<script src="assets/js/charts.js?v=20261221a" defer></script>
+<script src="assets/js/three-d.js?v=20261221a" defer></script>
+<script src="assets/js/engine3d.js?v=20261221a" defer></script>
+<script src="assets/js/lab.js?v=20261221a" defer></script>
+<script src="assets/js/motor3d.js?v=20261221a" defer></script>
+<script src="assets/js/systems.js?v=20261221a" defer></script>
+<script src="assets/js/bg-flow.js?v=20261221a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -76,7 +78,8 @@
     <a class="brand" href="#main">Tarik El Moutaouakil</a>
     <nav class="nav" aria-label="Sezioni" data-i18n-attr="aria-label:a11y.nav">
       <a href="#work" data-i18n="nav.work">Lavori</a>
-      <a href="#engine" data-i18n="nav.engine">Motore</a>
+      <a href="#systems" data-i18n="nav.systems">Sistemi</a>
+      <a href="#engine" data-i18n="nav.engine">Solver</a>
       <a href="#lab" data-i18n="nav.lab">Laboratorio</a>
       <a href="#experience" data-i18n="nav.experience">Esperienza</a>
       <a href="#education" data-i18n="nav.education">Formazione</a>
@@ -97,7 +100,12 @@
 
 <section class="hero wrap">
   <div class="hero__text">
-    <p class="eyebrow" data-i18n="hero.eyebrow">Reggio Emilia, Italia · remoto UE/US o trasferimento · disponibile da subito</p>
+    <div class="hero__id">
+      <figure class="hero__photo">
+        <img src="assets/img/tarik-480.webp" srcset="assets/img/tarik-320.webp 320w, assets/img/tarik-480.webp 480w" sizes="(max-width: 760px) 84px, 84px" width="480" height="600" alt="Ritratto di Tarik El Moutaouakil" data-i18n-attr="alt:hero.photo_alt">
+      </figure>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Reggio Emilia, Italia · remoto UE/US o trasferimento · disponibile da subito</p>
+    </div>
     <h1 data-i18n="hero.title">Ingegnere AI industriale e sistemi agentici</h1>
     <p class="lede" data-i18n="hero.lede">Costruisco sistemi di intelligenza artificiale che lavorano accanto a macchine fisiche: piattaforme di agenti LLM local-first, surrogati fisici validati su soluzioni esatte e software di controllo verificato in hardware-in-the-loop. Vengo dall’automazione PLC e dalla robotica, quindi lavoro sia sul lato OT sia su quello IT.</p>
     <p class="note" data-i18n="hero.note">Ogni numero in questa pagina viene da un test che ho eseguito. Dove il codice è pubblico, il link porta al repository che lo riproduce.</p>
@@ -108,10 +116,41 @@
       <a class="btn btn--plain" href="https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3" rel="noopener">LinkedIn ↗</a>
     </div>
   </div>
-  <figure class="hero__photo">
-    <img src="assets/img/tarik-480.webp" srcset="assets/img/tarik-320.webp 320w, assets/img/tarik-480.webp 480w" sizes="(max-width: 760px) 140px, 300px" width="480" height="600" alt="Ritratto di Tarik El Moutaouakil" data-i18n-attr="alt:hero.photo_alt">
-  </figure>
+  <div class="motor">
+    <div class="motor__stage" tabindex="0" role="img" aria-label="Motore sincrono a magneti interni in 3D, 48 cave e 8 poli: le bobine si accendono con le correnti di fase e il rotore gira. Trascina per ruotare." data-i18n-attr="aria-label:mt.aria">
+      <canvas class="motor__gl" aria-hidden="true"></canvas>
+      <canvas class="motor__front" aria-hidden="true"></canvas>
+    </div>
+  </div>
 </section>
+
+<section class="wrap" aria-label="Banco prova del motore" data-i18n-attr="aria-label:mt.bench">
+  <div class="bench">
+    <figure class="bench__fig">
+      <canvas class="bench__map" aria-hidden="true"></canvas>
+      <figcaption><b data-i18n="mt.map_t">Mappa di efficienza</b> <span data-i18n="mt.map_s">coppia (Nm) e velocità (giri/min). Tocca un punto per portarci il motore.</span></figcaption>
+    </figure>
+    <div class="bench__side">
+      <dl class="bench__out">
+        <div class="bench__big"><dt data-i18n="mt.o_eta">Efficienza</dt><dd data-o="eta">–</dd></div>
+        <div class="bench__big"><dt data-i18n="mt.o_p">Potenza</dt><dd data-o="p">–</dd></div>
+        <div><dt data-i18n="mt.o_n">Giri/min</dt><dd data-o="n">–</dd></div>
+        <div><dt data-i18n="mt.o_t">Coppia</dt><dd data-o="t">–</dd></div>
+        <div><dt>i<sub>d</sub></dt><dd data-o="id">–</dd></div>
+        <div><dt>i<sub>q</sub></dt><dd data-o="iq">–</dd></div>
+        <div><dt data-i18n="mt.o_v">Tensione</dt><dd data-o="v">–</dd></div>
+      </dl>
+      <div class="bench__ctls">
+        <label class="bench__ctl"><span data-i18n="mt.c_n">Velocità</span><input type="range" data-in="n" min="200" max="9800" step="50" value="4200"></label>
+        <label class="bench__ctl"><span data-i18n="mt.c_t">Coppia richiesta</span><input type="range" data-in="t" min="2" max="100" step="1" value="72"></label>
+        <label class="bench__ctl"><span data-i18n="mt.c_x">Esploso</span><input type="range" data-in="x" min="0" max="100" step="1" value="0"></label>
+        <button type="button" class="mini bench__play" aria-pressed="false">Pausa</button>
+      </div>
+    </div>
+    <p class="bench__note" data-i18n="mt.note">Parametri e perdite del PMSM di trazione da 50 kW della mia <a href="#motorlab">suite motori</a>; la mappa è l’uscita del suo codice Python. Corrente, tensione ed efficienza si ricalcolano qui a ogni spostamento: oltre la velocità base il limite di tensione impone l’indebolimento di campo e i<sub>d</sub> cresce. Modello di perdite semplificato, geometria illustrativa, rotazione rallentata 600 volte.</p>
+  </div>
+</section>
+
 
 <section class="wrap field">
   <figure class="field__fig">
@@ -158,13 +197,49 @@
   </dl>
 </section>
 
+<section id="map" class="section wrap">
+  <header class="section__head">
+    <h2 data-i18n="cap.title">Cosa so fare, e dove</h2>
+    <p data-i18n="cap.intro">Scegli una capacità: si accendono i progetti in cui l’ho usata. Ogni progetto porta alla sua scheda.</p>
+  </header>
+  <div class="capmap">
+    <svg class="capmap__lines" aria-hidden="true" focusable="false"></svg>
+    <ul class="capmap__caps">
+      <li><button type="button" data-cap="ctrl" data-to="raw motorlab mecai nexus" aria-pressed="false" data-i18n="cap.ctrl">Controllo motori ed elettronica di potenza</button></li>
+      <li><button type="button" data-cap="num" data-to="cfdml nexus psb motorlab" aria-pressed="false" data-i18n="cap.num">Simulazione e metodi numerici</button></li>
+      <li><button type="button" data-cap="phml" data-to="psb cfdml motorlab" aria-pressed="false" data-i18n="cap.phml">Machine learning per la fisica</button></li>
+      <li><button type="button" data-cap="agent" data-to="devforge rag finops nexus fashion" aria-pressed="false" data-i18n="cap.agent">Agenti LLM, RAG e MCP</button></li>
+      <li><button type="button" data-cap="vis" data-to="vision mecai" aria-pressed="false" data-i18n="cap.vis">Visione ed edge AI</button></li>
+      <li><button type="button" data-cap="sys" data-to="raw charger nexus aegis" aria-pressed="false" data-i18n="cap.sys">C, C++, Rust e Go</button></li>
+      <li><button type="button" data-cap="sec" data-to="charger aegis macelleria" aria-pressed="false" data-i18n="cap.sec">Sicurezza e tracciabilità</button></li>
+      <li><button type="button" data-cap="full" data-to="macelleria fashion devforge cfdml" aria-pressed="false" data-i18n="cap.full">Prodotti completi, dal database alla UI</button></li>
+    </ul>
+    <ul class="capmap__projs">
+      <li><a href="#raw" data-proj="raw" data-i18n="cap.p_raw">Trazione 30 kW, STM32 e RT Box</a></li>
+      <li><a href="#motorlab" data-proj="motorlab" data-i18n="cap.p_motorlab">Suite motori e gemello digitale</a></li>
+      <li><a href="#mecai" data-proj="mecai">MeCAI-Forge</a></li>
+      <li><a href="#nexus" data-proj="nexus">NEXUS Cockpit</a></li>
+      <li><a href="#cfdml" data-proj="cfdml">CFDML Enterprise</a></li>
+      <li><a href="#psb" data-proj="psb">physics-surrogate-benchmarks</a></li>
+      <li><a href="#devforge" data-proj="devforge">DevForge / Nexus Omega</a></li>
+      <li><a href="#rag" data-proj="rag">hybrid-rag-mcp</a></li>
+      <li><a href="#finops" data-proj="finops">agent-finops-router</a></li>
+      <li><a href="#vision" data-proj="vision" data-i18n="cap.p_vision">Controllo qualità biscotti</a></li>
+      <li><a href="#charger" data-proj="charger">charger_monitor</a></li>
+      <li><a href="#aegis" data-proj="aegis">Cybersecurity-AEGIS</a></li>
+      <li><a href="#macelleria" data-proj="macelleria">Macelleria Pro</a></li>
+      <li><a href="#fashion" data-proj="fashion">Fashion Social AI</a></li>
+    </ul>
+  </div>
+</section>
+
 <section id="work" class="section wrap">
   <header class="section__head">
     <h2 data-i18n="work.title">Lavori selezionati</h2>
     <p data-i18n="work.intro">Repository pubblici con benchmark riproducibili. I grafici sono disegnati dai file di risultati committati in ciascun repository.</p>
   </header>
 
-  <article class="case">
+  <article id="psb" class="case">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/physics-surrogate-benchmarks" rel="noopener">physics-surrogate-benchmarks ↗</a></h3>
       <p class="tags">Python · PyTorch · PINN · FNO · <span data-i18n="psb.tests">82 test</span></p>
@@ -186,7 +261,7 @@
     </div>
   </article>
 
-  <article class="case">
+  <article id="rag" class="case">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/hybrid-rag-mcp" rel="noopener">hybrid-rag-mcp ↗</a></h3>
       <p class="tags">Python · LanceDB · BM25 · RRF · MCP · <span data-i18n="rag.tests">58 test</span></p>
@@ -204,7 +279,7 @@
     </div>
   </article>
 
-  <article class="case">
+  <article id="finops" class="case">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/agent-finops-router" rel="noopener">agent-finops-router ↗</a></h3>
       <p class="tags">Python · LLM routing · circuit breaker · <span data-i18n="fin.tests">52 test</span></p>
@@ -221,7 +296,7 @@
     </div>
   </article>
 
-  <article class="case">
+  <article id="charger" class="case">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/charger_monitor" rel="noopener">charger_monitor ↗</a></h3>
       <p class="tags" data-i18n="chg.tags">C++17 · zero dipendenze · 16k+ righe · 11 suite di test</p>
@@ -232,7 +307,7 @@
     </div>
   </article>
 
-  <article class="case">
+  <article id="cfdml" class="case">
     <div class="case__meta">
       <h3>CFDML Enterprise</h3>
       <p class="tags" data-i18n="cfdml.tags">Python · FastAPI · PyTorch · Julia · OpenFOAM · WSL2 · codice privato</p>
@@ -265,11 +340,11 @@
         </picture>
         <figcaption><b data-i18n="cfdml.f3_t">Ottimizzazione topologica SIMP</b><span data-i18n="cfdml.f3_s">Densità del materiale di una mensola 96 × 48 con il 40% di volume. Cedevolezza da 103,4 a 87,5 in 150 iterazioni, senza convergenza piena.</span></figcaption>
       </figure>
-      <p class="shot__note" data-i18n="cfdml.f_note">Immagini generate dagli stessi file della sezione Motore con <code>tools/render-figs.py</code>: nessun ritocco.</p>
+      <p class="shot__note" data-i18n="cfdml.f_note">Immagini generate dagli stessi file della sezione Solver con <code>tools/render-figs.py</code>: nessun ritocco.</p>
     </div>
   </article>
 
-  <article class="case case--last">
+  <article id="aegis" class="case case--last">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/Cybersecurity-AEGIS" rel="noopener">Cybersecurity-AEGIS ↗</a></h3>
       <p class="tags">Go · Wazuh · Suricata · CrowdSec · MISP · Sigma</p>
@@ -280,9 +355,100 @@
   </article>
 </section>
 
+<section id="systems" class="section wrap">
+  <header class="section__head">
+    <h2 data-i18n="sys.title">Sistemi costruiti</h2>
+    <p data-i18n="sys.intro">Codice privato, demo su richiesta. I test di Macelleria Pro, MeCAI-Forge e dei moduli motore sono stati rieseguiti il 21 dicembre 2026 in un ambiente pulito.</p>
+  </header>
+
+  <article id="nexus" class="case">
+    <div class="case__meta">
+      <h3>NEXUS Cockpit</h3>
+      <p class="tags" data-i18n="nx.tags">Python · Rust · Go · Julia · PLECS · LLM locale · codice privato</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="nx.p1">Banco di lavoro per l’elettronica di potenza che gira tutto sul portatile: editor di circuiti, simulatore, oscilloscopio, laboratorio motori e un agente LLM locale che conosce i datasheet. Il solutore usa l’analisi nodale modificata con Newton-Raphson e modelli di diodo (Shockley), BJT (Ebers-Moll), MOSFET e JFET (Shichman-Hodges), IGBT e tiristori. Un nucleo in Rust, uno streaming in Go e un kernel in Julia affiancano Python.</p>
+      <p data-i18n="nx.p2">Passare dall’eliminazione di Gauss densa in Python puro alla fattorizzazione sparsa ha portato una rete da 500 nodi da 378 secondi a 5 millisecondi, con la stessa soluzione entro 4 · 10⁻¹² V. Sui circuiti piccoli il conto si inverte: a 50 nodi, in AC e nel transitorio, il metodo denso resta più veloce.</p>
+      <p class="callout" data-i18n="nx.note">È un prototipo avanzato, non un prodotto finito. I casi in continua con resistenze e induttori coincidono con un calcolo indipendente; il transitorio non è ancora validato e i test coprono il 26 % del codice del cockpit.</p>
+    </div>
+    <div class="case__figs">
+      <figure class="chart chart--wide">
+        <figcaption><b data-i18n="nx.b_t">Ponte di Wheatstone: la tensione è l’altezza</b><span data-i18n="nx.b_s">Uno dei circuiti di riferimento di NEXUS. Cambia le resistenze: la matrice MNA si risolve di nuovo e i nodi salgono o scendono. Trascina per ruotare.</span></figcaption>
+        <div class="lab bridge" id="nx-bridge"></div>
+      </figure>
+      <figure class="chart chart--wide">
+        <figcaption><b data-i18n="nx.s_t">Punto di lavoro in continua: denso contro sparso</b><span data-i18n="nx.s_s">Tempo medio su 5 esecuzioni, rete a scala. Scala logaritmica.</span></figcaption>
+        <ul class="legend"><li><i class="sw sw--2"></i><span data-i18n="nx.l_dense">Denso, Python puro</span></li><li><i class="sw sw--1"></i><span data-i18n="nx.l_sparse">Sparso, SciPy</span></li></ul>
+        <div class="plot" id="nx-bench" role="img" aria-label="50 nodi: 185 ms denso, 1,8 ms sparso. 200 nodi: 10,4 s e 2,4 ms. 500 nodi: 378 s e 5,4 ms." data-i18n-attr="aria-label:nx.s_aria"></div>
+      </figure>
+    </div>
+  </article>
+
+  <article id="motorlab" class="case">
+    <div class="case__meta">
+      <h3 data-i18n="ml.h">Suite motori e gemello digitale</h3>
+      <p class="tags" data-i18n="ml.tags">Python · PyTorch · Streamlit · PLECS RT Box · codice privato</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="ml.p1">Dalla targa del motore al progetto dell’azionamento: 36 macchine di 12 tipi, dal servo da 400 W al generatore da 5 MW. Per ognuna calcola l’inviluppo coppia-velocità, le mappe di efficienza, la taratura degli anelli FOC, le armoniche, le frequenze di guasto dei cuscinetti e la vita L10, e genera il CAD parametrico su taglie IEC e NEMA. Il motore in cima alla pagina usa i suoi dati.</p>
+      <p data-i18n="ml.p2">I 195 test dei tre moduli di calcolo (mappe, ingegneria, taglie) passano tutti. Le reti PINN incluse sono addestrate solo sulle equazioni e non sono state confrontate con un motore reale.</p>
+    </div>
+  </article>
+
+  <article id="mecai" class="case">
+    <div class="case__meta">
+      <h3>MeCAI-Forge</h3>
+      <p class="tags" data-i18n="mc.tags">Python · Jinja2 · C · FreeRTOS · 70 test</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="mc.p1">Un file YAML descrive motore, carico e requisiti; lo strumento sceglie il microcontrollore fra 10 candidati, stima il tempo di ciclo del FOC e la latenza dell’inferenza, simula l’azionamento e genera lo scheletro del firmware in C con pin, RTOS e protezioni. Aggiunge una bozza di safety case IEC 61508 e una FMEA da un catalogo di 33 modi di guasto.</p>
+      <p data-i18n="mc.p2">Suite di 70 test superata, copertura del 78 %. Il codice generato è un punto di partenza da completare per la scheda reale, non firmware certificato.</p>
+    </div>
+  </article>
+
+  <article id="vision" class="case">
+    <div class="case__meta">
+      <h3 data-i18n="vi.h">Controllo qualità biscotti, su dispositivo edge</h3>
+      <p class="tags" data-i18n="vi.tags">TensorFlow · MobileNetV3 · TFLite INT8</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="vi.p1">Classifica il biscotto in quattro casi: integro, forma sbagliata, colore sbagliato, corpo estraneo. MobileNetV3-Large preaddestrata con una sola testa nuova da 3.844 parametri, 4.900 immagini del dataset IndustryBiscuit, 20 epoche. Il modello quantizzato a 8 bit pesa 3,5 MB, contro i 12,4 dell’originale, e legge i fotogrammi di una telecamera.</p>
+    </div>
+    <div class="case__figs">
+      <figure class="chart chart--wide">
+        <figcaption><b data-i18n="vi.c_t">Accuratezza in validazione: 98,4 % dopo 20 epoche</b><span data-i18n="vi.c_s">Dal registro del notebook, 980 immagini tenute fuori dall’addestramento, modello prima della quantizzazione. L’asse parte da 50 %.</span></figcaption>
+        <ul class="legend"><li><i class="sw sw--1"></i><span data-i18n="vi.l_val">Validazione</span></li><li><i class="sw sw--2 sw--dash"></i><span data-i18n="vi.l_tr">Addestramento</span></li></ul>
+        <div class="plot" id="vi-acc" role="img" aria-label="La validazione sale da 87,4 % alla prima epoca a 98,4 % alla ventesima; l’addestramento da 55,5 % a 97,5 %." data-i18n-attr="aria-label:vi.aria"></div>
+      </figure>
+    </div>
+  </article>
+
+  <article id="macelleria" class="case">
+    <div class="case__meta">
+      <h3>Macelleria Pro</h3>
+      <p class="tags" data-i18n="ma.tags">React · TypeScript · FastAPI · SQLite · PWA · 70 test</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="ma.p1">Gestionale completo per macellerie che continua a vendere anche senza rete: le operazioni finiscono in una coda locale e si sincronizzano al ritorno della connessione. Cassa con lettore di codici, lotti tracciati, registro HACCP, fidelizzazione, quattro ruoli e cinque lingue, arabo e cinese compresi.</p>
+      <p data-i18n="ma.p2">A ogni vendita il server scarica prima il lotto che scade prima (FEFO) e rifiuta la vendita se la merce non basta. Autenticazione, scarico dei lotti, HACCP e clienti sono coperti da 70 test, tutti superati.</p>
+    </div>
+  </article>
+
+  <article id="fashion" class="case case--last">
+    <div class="case__meta">
+      <h3>Fashion Social AI</h3>
+      <p class="tags" data-i18n="fa.tags">FastAPI · MCP · Redis · PostgreSQL · 52 test</p>
+    </div>
+    <div class="case__body">
+      <p data-i18n="fa.p1">Legge le conversazioni social sulla moda e ne ricava tendenze, sentiment, intenzione d’acquisto e confronti fra marchi, in una dashboard e come strumenti MCP per gli agenti. È una piattaforma pilota: la previsione è dichiarata come indice di interesse sociale, non come stima di vendita, finché non viene tarata su dati di negozio.</p>
+    </div>
+  </article>
+
+</section>
+
 <section id="engine" class="section wrap engine">
   <header class="section__head">
-    <h2 data-i18n="eng.title">Il motore, in 3D</h2>
+    <h2 data-i18n="eng.title">Il solver, in 3D</h2>
     <p class="section__lead" data-i18n="eng.intro">Non sono render né illustrazioni: sono i campi calcolati dal mio solver CFDML, ricostruiti come superfici WebGL2 dentro il tuo browser. Altezza e colore rappresentano la stessa grandezza fisica.</p>
   </header>
 
@@ -434,7 +600,7 @@
     <h2 data-i18n="exp.title">Esperienza</h2>
   </header>
 
-  <article class="job">
+  <article id="raw" class="job">
     <p class="job__when" data-i18n="exp.rp_when">04/2026 – oggi</p>
     <div class="job__body">
       <h3 data-i18n="exp.rp_role">Tecnico R&amp;D, elettronica di potenza e sistemi di controllo</h3>
@@ -461,7 +627,7 @@
     </div>
   </article>
 
-  <article class="job">
+  <article id="devforge" class="job">
     <p class="job__when" data-i18n="exp.df_when">2026 – oggi</p>
     <div class="job__body">
       <h3 data-i18n="exp.df_role">Progettista di una piattaforma AI agentica (DevForge / Nexus Omega)</h3>
@@ -469,6 +635,7 @@
       <ul>
         <li data-i18n="exp.df_1">Orchestrazione LLM tra API cloud e modelli locali (Ollama): controllo di salute su 25 provider, fallback trasparente e misura della latenza per chiamata. Sciame multi-agente con capo squadra, quality gate, instradamento per complessità e un meta-learner che impara dal feedback.</li>
         <li data-i18n="exp.df_2">Ricerca: BM25 bilingue e auto-RAG filtrato, hit@3 da 0,11 a 0,83 su un set di riferimento. Sicurezza: blocco dei percorsi sensibili negli strumenti, processi figli senza chiavi, approvazione umana per le azioni a rischio. 126 suite di test.</li>
+        <li data-i18n="exp.df_3">Il catalogo di agenti, skill e comandi viene dal progetto open source <a href="https://github.com/affaan-m/ECC" rel="noopener">ECC</a> (licenza MIT); motore agenti, backend, voce e interfaccia sono sviluppati a parte.</li>
       </ul>
     </div>
   </article>
@@ -503,10 +670,14 @@
         <dd data-i18n="skills.b">PINN, FNO, DeepONet, validazione su soluzioni esatte, OpenFOAM, PyTorch</dd>
         <dt data-i18n="skills.c_t">Controllo ed embedded</dt>
         <dd data-i18n="skills.c">FOC, SVPWM, MTPA, STM32 in C, PLECS, RT Box 3, hardware-in-the-loop</dd>
+        <dt data-i18n="skills.f_t">Circuiti e motori elettrici</dt>
+        <dd data-i18n="skills.f">analisi nodale modificata, Newton-Raphson, modelli di semiconduttori, mappe di efficienza, dimensionamento IEC e NEMA</dd>
+        <dt data-i18n="skills.g_t">Visione, edge e prodotto</dt>
+        <dd data-i18n="skills.g">MobileNetV3, quantizzazione INT8, TensorFlow Lite; React, FastAPI, PWA offline-first, WebGL2</dd>
         <dt data-i18n="skills.d_t">OT/IT e sicurezza</dt>
         <dd data-i18n="skills.d">PLC Siemens (TIA Portal) e Omron, robot Kawasaki, Profinet, MQTT, OPC UA, ROS 2; IDS, SIEM, monitoraggio ICS passivo</dd>
         <dt data-i18n="skills.e_t">Linguaggi</dt>
-        <dd>Python, C, C++, TypeScript, Node.js, Go, Rust, SQL</dd>
+        <dd>Python, C, C++, TypeScript, Node.js, Go, Rust, Julia, SQL</dd>
       </dl>
       <h3 class="sub" data-i18n="lang.h">Lingue</h3>
       <p data-i18n="lang.list">Italiano e arabo madrelingua · inglese C1 · francese B2</p>
