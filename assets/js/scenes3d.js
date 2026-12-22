@@ -6,7 +6,7 @@
   'use strict';
   var doc = document, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
-  var V = '?v=20261223a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
+  var V = '?v=20261224a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
   function css(n) { return getComputedStyle(doc.documentElement).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -306,10 +306,12 @@
   } };
 
   /* robot antropomorfo: cinematica inversa vera su spalla e gomito */
+  var asLn = -1;
   S.robot = { asp: 1.75, cam: [-0.55, 0.34, 7.6], at: [0, 1.15, 0], hero: 2.7, draw: function (g, T) {
-    var c = T % 8, A = [1.9, 0.62, 1.1], B = [1.9, 0.62, -1.2], up = 1.5, hold = c > 1.6 && c < 4.9, p, n = Math.floor(T / 8) % 3;
+    var L0 = window.__labS = window.__labS || {}; L0.asT = T; var c = (T + (L0.asOff || 0)) % 8, A = [1.9, 0.62, 1.1], B = [1.9, 0.62, -1.2], up = 1.5, hold = c > 1.6 && c < 4.9, p, n = Math.floor(T / 8) % 3;
     var K = [[0, [1.9, up, 1.1]], [1.2, A], [1.8, A], [2.8, [1.9, up, 1.1]], [3.9, [1.9, up, -1.2]], [4.6, B], [5.1, B], [6, [1.9, up, -1.2]], [8, [1.9, up, 1.1]]]; for (var i = 0; i < K.length - 1; i++) if (c <= K[i + 1][0]) { p = mix3(K[i][1], K[i + 1][1], ease((c - K[i][0]) / (K[i + 1][0] - K[i][0]))); break; }
     if (c > 2.8 && c < 3.9) { var kk = ease((c - 2.8) / 1.1); p[0] += sin(kk * Math.PI) * 0.45; } p[1] += n * 0.0;
+    var ln = c < 1.2 ? 4 : c < 1.8 ? 5 : c < 2.8 ? 6 : c < 3.9 ? 7 : c < 4.6 ? 9 : c < 5.1 ? 10 : c < 6 ? 11 : c < 7.5 ? 1 : 2; if (ln !== asLn) { asLn = ln; doc.dispatchEvent(new CustomEvent('asline', { detail: ln })); }
     var w = [p[0], p[1] + 0.62, p[2]], bx = -0.6, sh = [bx, 1.05, 0], yaw = Math.atan2(w[2], w[0] - bx), R = Math.hypot(w[0] - bx, w[2]) - 0.25, Y = w[1] - sh[1], L1 = 1.7, L2 = 1.75, d = Math.min(L1 + L2 - 0.01, Math.hypot(R, Y)), q1 = Math.atan2(Y, R) + Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
     var at = function (r, y) { return [bx + cos(yaw) * (r + 0.25), sh[1] + y, sin(yaw) * (r + 0.25)]; }, S0 = at(0, 0), E = at(cos(q1) * L1, sin(q1) * L1), W0 = at(R, Y), sd = [-sin(yaw), 0, cos(yaw)], O = C.d ? [0.88, 0.89, 0.9] : [0.97, 0.97, 0.96];
     var hub = function (q, r, l) { g.rod([q[0] - sd[0] * l, q[1], q[2] - sd[2] * l], [q[0] + sd[0] * l, q[1], q[2] + sd[2] * l], r, C.dark, SAT); };
@@ -591,6 +593,18 @@
       if (u > 0.5 && s.w > 420) { var el = doct ? doc.querySelector('[data-ct="' + q.id + '"]') : doc.querySelector('[data-proj="' + q.id + '"]'); if (el) g.label([p[0], p[1] + (doct ? 0.52 : 0.26), p[2]], el.getAttribute('data-short') ? t(el.getAttribute('data-short')) : el.textContent); }
     }); };
     side(GR.p, 2.75, 0.34, false); side(GR.c, 2.1, 2.25, true);
+  } };
+
+  /* mappa di rendimento: una colonna per ogni punto velocità-coppia calcolato dalla suite motori */
+  S.effmap = { asp: 1.9, cam: [-0.5, 0.52, 10.8], at: [0, 0.6, 0], hero: 1, auto: 0.03, view: function (s) { return s.w < 560 ? { at: [0, 0.7, 0], k: 0.78 } : { at: [0, 0.6, 0], k: 1 }; }, draw: function (g, T, s) {
+    var o = LS('effmap', null), NX = s.w < 560 ? 22 : 34, NY = s.w < 560 ? 16 : 22, W = 5.6, D = 3.5, i, j; if (!o) return; var m = o.m, H = function (e) { return 0.05 + Math.pow(clamp((e - 60) / 40, 0, 1), 1.5) * 2.0; };
+    if (s.mk !== o.id + NX) { s.mk = o.id + NX; s.to = []; s.ev = []; for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) { var a = Math.round(i / (NX - 1) * (m.ns - 1)), b = Math.round((j + 0.5) / NY * (m.nt - 1)), v = m.g[b * m.ns + a]; s.to.push(isNaN(v) ? 0 : Math.max(50, v)); } }
+    var P = lerpTo(s, 'em', s.to), px = function (u) { return (u - 0.5) * W; }, pz = function (u) { return (0.5 - u) * D; };
+    g.add('box', [0, 0.02, 0], [W + 0.5, 0.04, D + 0.5], C.dark, SAT);
+    for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) { var e = P[j * NX + i]; if (e < 45) continue; var h = H(e) * Math.min(1, e / 50), q = clamp((e - 80) / 18, 0, 1), c = q < 0.5 ? mix3(C.s1, C.s3, q * 2) : mix3(C.s3, C.s2, q * 2 - 1); g.add('box', [px((i + 0.5) / NX), 0.04 + h / 2, pz((j + 0.5) / NY)], [W / NX * 0.9, h, D / NY * 0.9], c, { m: 0.15, r: 0.42, e: 0.05 }); }
+    for (i = 0; i < m.ns - 1; i++) g.rod([px(i / (m.ns - 1)), 0.09, pz(m.env[i] / m.t1) - 0.05], [px((i + 1) / (m.ns - 1)), 0.09, pz(m.env[i + 1] / m.t1) - 0.05], 0.022, C.white, { e: 0.7 });
+    var x = px(o.x / (m.ns - 1)), z = pz(o.y / (m.nt - 1)), y = 0.04 + H(o.e); g.rod([x, y, z], [x, 2.75, z], 0.02, C.white, { e: 0.6 }); g.add('sph', [x, y + 0.12, z], [0.24, 0.24, 0.24], C.white, { m: 0.1, r: 0.15, e: 0.35 }); g.add('tor', [x, y + 0.12, z], [0.5, 0.5, 0.5], C.steel, { rx: Math.PI / 2 + 0.3 * sin(T), m: 0.9, r: 0.2 });
+    g.label([x, 2.95, z], (window.I18N ? window.I18N.fmt(o.e, 1) : o.e.toFixed(1)) + '%', 1); g.label([0, -0.05, D / 2 + 0.62], t('js.m_ax')); g.label([-W / 2 - 0.55, 0.05, 0], t('js.m_ay'));
   } };
 
   /* ---- disegno ---------------------------------------------------------------------------------- */

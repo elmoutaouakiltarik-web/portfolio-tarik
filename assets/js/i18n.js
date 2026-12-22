@@ -235,6 +235,26 @@ var DICT = window.__DICT = {
   "js.h_caio": "AI in azienda",
   "js.h_on1": "Onshape CAD",
   "js.h_on2": "Onshape rilasci",
+  "js.m_rpm": "giri/min",
+  "js.m_eta": "Rendimento",
+  "js.m_pow": "Potenza",
+  "js.m_loss": "Calore perso",
+  "js.m_best": "Punto migliore",
+  "js.m_ax": "velocità",
+  "js.m_ay": "coppia",
+  "js.f_ok": "Approvato",
+  "js.f_no": "Bocciato",
+  "js.f_okt": "{m}: il controllo del motore occupa il {c}% del processore e l’AI risponde in {a} ms, con {p} disponibili.",
+  "js.f_not": "{m}: l’AI impiegherebbe {a} ms ma ne ha solo {p}. Disturberebbe il controllo del motore.",
+  "js.f_out": "troppo lento",
+  "js.t_state": "Esito",
+  "js.t_ok": "Stabile",
+  "js.t_no": "Instabile",
+  "js.t_slow": "Oscilla ancora",
+  "js.t_peak": "Sovraelongazione",
+  "js.t_set": "Assestamento",
+  "js.t_load": "carico",
+  "js.t_ax": "Velocità in giri/min",
   "js.eg_tp": "Quante celle hanno una certa densità. Le barre ai due estremi dicono che il pezzo si può costruire: il materiale c’è o non c’è."
  }
 };
@@ -300,7 +320,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = 'assets/js/lang/' + lang + '.js?v=20261223a';
+    s.src = 'assets/js/lang/' + lang + '.js?v=20261224a';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

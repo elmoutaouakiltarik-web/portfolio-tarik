@@ -58,25 +58,26 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/css/main.css?v=20261223a">
+<link rel="stylesheet" href="assets/css/main.css?v=20261224a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Industrial AI & Agentic Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-ufficio-640.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20261223a" defer></script>
-<script src="assets/js/charts.js?v=20261223a" defer></script>
-<script src="assets/js/three-d.js?v=20261223a" defer></script>
-<script src="assets/js/engine3d.js?v=20261223a" defer></script>
-<script src="assets/js/lab.js?v=20261223a" defer></script>
-<script src="assets/js/motor3d.js?v=20261223a" defer></script>
-<script src="assets/js/systems.js?v=20261223a" defer></script>
-<script src="assets/js/scenes3d.js?v=20261223a" defer></script>
-<script src="assets/js/pinn.js?v=20261223a" defer></script>
-<script src="assets/js/nexus.js?v=20261223a" defer></script>
-<script src="assets/js/wing.js?v=20261223a" defer></script>
-<script src="assets/js/proof.js?v=20261223a" defer></script>
-<script src="assets/js/purdue.js?v=20261223a" defer></script>
-<script src="assets/js/bg-flow.js?v=20261223a" defer></script>
-<script src="assets/js/field.js?v=20261223a" defer></script>
+<script src="assets/js/i18n.js?v=20261224a" defer></script>
+<script src="assets/js/charts.js?v=20261224a" defer></script>
+<script src="assets/js/three-d.js?v=20261224a" defer></script>
+<script src="assets/js/engine3d.js?v=20261224a" defer></script>
+<script src="assets/js/lab.js?v=20261224a" defer></script>
+<script src="assets/js/motor3d.js?v=20261224a" defer></script>
+<script src="assets/js/systems.js?v=20261224a" defer></script>
+<script src="assets/js/scenes3d.js?v=20261224a" defer></script>
+<script src="assets/js/pinn.js?v=20261224a" defer></script>
+<script src="assets/js/nexus.js?v=20261224a" defer></script>
+<script src="assets/js/wing.js?v=20261224a" defer></script>
+<script src="assets/js/proof.js?v=20261224a" defer></script>
+<script src="assets/js/bench.js?v=20261224a" defer></script>
+<script src="assets/js/purdue.js?v=20261224a" defer></script>
+<script src="assets/js/bg-flow.js?v=20261224a" defer></script>
+<script src="assets/js/field.js?v=20261224a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -596,6 +597,22 @@
       <p data-i18n="ml.p2">I 195 test dei tre moduli di calcolo (mappe, ingegneria, taglie) passano tutti. Le reti PINN incluse sono addestrate solo sulle equazioni e non sono state confrontate con un motore reale.</p>
       </details>
     </div>
+      <figure class="chart bench" id="effmap">
+      <figcaption><b data-i18n="em.t">Dove rende di più il motore</b><span data-i18n="em.s">Ogni colonna è un punto di velocità e coppia calcolato dalla suite. Sposta il punto di lavoro: la linea bianca è il limite che il motore non può superare.</span></figcaption>
+      <div class="s3d s3d--b6" data-s3d="effmap">
+        <canvas tabindex="0" role="img" aria-label="Mappa di rendimento in 3D: colonne più alte e arancio dove il motore rende di più, una linea bianca segna il limite di coppia e una sfera il punto di lavoro." data-i18n-attr="aria-label:s3.a_effmap"></canvas>
+        <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+        <div class="s3d__pick"><button type="button" data-map="esae" aria-pressed="true" data-i18n="em.esae">Trazione 30 kW</button><button type="button" data-map="trac" aria-pressed="false" data-i18n="em.trac">Trazione 50 kW</button><button type="button" data-map="moto" aria-pressed="false" data-i18n="em.moto">Moto 90 kW</button><button type="button" data-map="axle" aria-pressed="false" data-i18n="em.axle">Assale 150 kW, 800 V</button></div>
+      </div>
+      <div class="b6" id="map-ui">
+        <div>
+          <label class="b6__ctl"><span data-i18n="em.n">Velocità</span><input type="range" min="0" max="100" step="1" value="30"><output></output></label>
+          <label class="b6__ctl"><span data-i18n="em.q">Coppia</span><input type="range" min="2" max="100" step="1" value="75"><output></output></label>
+          </div>
+        <div class="b6__num" aria-live="polite"></div>
+      </div>
+      <p class="wing__note" data-i18n="em.n1">Perdite da un modello semplificato (rame, ferro, attrito), adatto a confrontare e dimensionare. Non è una misura al banco.</p>
+    </figure>
   </article>
 
   <article id="mecai" class="case case--3d case--flip">
@@ -614,6 +631,31 @@
       <p data-i18n="mc.p2">Suite di 70 test superata, copertura del 78 %. Il codice generato è un punto di partenza da completare per la scheda reale, non firmware certificato.</p>
       </details>
     </div>
+      <figure class="chart bench">
+      <figcaption><b data-i18n="fg.t">Il file entra, il verdetto esce</b><span data-i18n="fg.s">Tre progetti d’esempio dati al programma. Uno viene bocciato prima ancora di comprare la scheda.</span></figcaption>
+      <div class="forge" id="forge-ui">
+        <div class="forge__tabs" role="group" aria-label="Progetto" data-i18n-attr="aria-label:fg.tabs"><button type="button" data-spec aria-pressed="false" data-i18n="fg.s0">PMSM 1 kW, manutenzione predittiva</button><button type="button" data-spec aria-pressed="true" data-i18n="fg.s1">BLDC 500 W, coppia ottimale</button><button type="button" data-spec aria-pressed="false" data-i18n="fg.s2">Passo-passo connesso</button></div>
+        <pre tabindex="0" role="region" aria-label="spec.yaml"></pre>
+        <div>
+          <p class="forge__v" aria-live="polite"></p>
+          <p class="forge__h" data-i18n="fg.rk">Classifica dei microcontrollori</p>
+          <ol class="forge__r"></ol>
+        </div>
+      </div>
+    </figure>
+    <figure class="chart bench">
+      <figcaption><b data-i18n="tw.t">Gemello digitale: tara il controllo prima di accendere</b><span data-i18n="tw.s">Il PMSM da 1 kW deve arrivare a 1.500 giri e restarci quando prende carico. Con un guadagno di corrente troppo basso oscilla fino a perdere il controllo: alzalo e guarda la curva calmarsi.</span></figcaption>
+      <div class="b6" id="twin-ui">
+        <div>
+          <label class="b6__ctl"><span data-i18n="tw.k">Guadagno dell’anello di corrente</span><input type="range" min="0.4" max="10" step="0.1" value="0.4"><output></output></label>
+          <label class="b6__ctl"><span data-i18n="tw.i">Integrale dell’anello di velocità</span><input type="range" min="0.05" max="1" step="0.05" value="0.5"><output></output></label>
+          <div class="forge__tabs"><button type="button" data-tune="0.4,0.5" data-i18n="tw.a">Taratura debole</button><button type="button" data-tune="6,0.2" data-i18n="tw.b">Taratura buona</button></div>
+          <div class="b6__num" aria-live="polite"></div>
+        </div>
+        <div class="b6__plot"></div>
+      </div>
+      <p class="wing__note" data-i18n="tw.n">Le equazioni sono quelle del simulatore in Python del progetto, riportate nel browser e confrontate con l’originale. Motore senza inverter reale: niente ritardi né saturazione della tensione.</p>
+    </figure>
   </article>
 
   <article id="vision" class="case case--3d">
@@ -1099,7 +1141,25 @@
       <canvas tabindex="0" role="img" aria-label="Un robot industriale a braccio prende un pezzo da un banco blu e lo posa su un banco verde." data-i18n-attr="aria-label:s3.a_robot"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
     </div>
-    <figcaption class="lead" data-i18n="rb.cap">Vengo da qui: PLC Siemens e Omron, robot Kawasaki, linee vere. Il braccio calcola da solo gli angoli di spalla e gomito per arrivare al pezzo.</figcaption>
+    <div class="as">
+    <p class="lead" data-i18n="rb.cap">Vengo da qui: PLC, robot Kawasaki, linee vere. Il braccio esegue questo programma d’esempio in linguaggio AS: tocca una riga per mandarlo lì.</p>
+    <ol id="as-code">
+      <li><p><code>.PROGRAM pick_place()</code></p></li>
+      <li><button type="button" data-i="1" data-at="6.0"><code>10&nbsp;&nbsp;JAPPRO&nbsp;presa,&nbsp;150</code><span data-i18n="as.1">va sopra il pezzo</span></button></li>
+      <li><button type="button" data-i="2" data-at="7.5"><code>&nbsp;&nbsp;&nbsp;&nbsp;SWAIT&nbsp;1001</code><span data-i18n="as.2">aspetta il sensore</span></button></li>
+      <li><p><code>&nbsp;&nbsp;&nbsp;&nbsp;SPEED&nbsp;20</code><span data-i18n="as.3">rallenta</span></p></li>
+      <li><button type="button" data-i="4" data-at="0.0"><code>&nbsp;&nbsp;&nbsp;&nbsp;LMOVE&nbsp;presa</code><span data-i18n="as.4">scende in linea retta</span></button></li>
+      <li><button type="button" data-i="5" data-at="1.2"><code>&nbsp;&nbsp;&nbsp;&nbsp;CLOSEI&nbsp;1</code><span data-i18n="as.5">chiude la pinza</span></button></li>
+      <li><button type="button" data-i="6" data-at="1.8"><code>&nbsp;&nbsp;&nbsp;&nbsp;LDEPART&nbsp;150</code><span data-i18n="as.6">risale</span></button></li>
+      <li><button type="button" data-i="7" data-at="2.8"><code>&nbsp;&nbsp;&nbsp;&nbsp;JAPPRO&nbsp;deposito,&nbsp;150</code><span data-i18n="as.7">si sposta sul banco verde</span></button></li>
+      <li><p><code>&nbsp;&nbsp;&nbsp;&nbsp;SPEED&nbsp;20</code></p></li>
+      <li><button type="button" data-i="9" data-at="3.9"><code>&nbsp;&nbsp;&nbsp;&nbsp;LMOVE&nbsp;deposito</code><span data-i18n="as.9">scende</span></button></li>
+      <li><button type="button" data-i="10" data-at="4.6"><code>&nbsp;&nbsp;&nbsp;&nbsp;OPENI&nbsp;1</code><span data-i18n="as.10">apre la pinza</span></button></li>
+      <li><button type="button" data-i="11" data-at="5.1"><code>&nbsp;&nbsp;&nbsp;&nbsp;LDEPART&nbsp;150</code><span data-i18n="as.11">risale</span></button></li>
+      <li><p><code>&nbsp;&nbsp;&nbsp;&nbsp;GOTO&nbsp;10</code></p></li>
+      <li><p><code>.END</code></p></li>
+    </ol>
+    </div>
   </figure>
   <h3 class="sub" data-i18n="skills.h">Competenze</h3>
   <div class="sk">
@@ -1170,6 +1230,30 @@
     <h2 data-i18n="contact.title">Contatti</h2>
     <p data-i18n="contact.intro">Cerco ruoli come AI-native engineer, forward deployed engineer, AI solutions engineer o in simulazione e physical AI, da remoto o con trasferimento.</p>
   </header>
+  <div class="roles">
+    <h3 data-i18n="ro.t">Chi stai cercando?</h3>
+    <div class="forge__tabs" role="group" aria-label="Ruolo" data-i18n-attr="aria-label:ro.tabs"><button type="button" data-role aria-pressed="true" data-i18n="ro.0">Agenti AI</button><button type="button" data-role aria-pressed="false" data-i18n="ro.1">Simulazione e physical AI</button><button type="button" data-role aria-pressed="false" data-i18n="ro.2">Elettronica di potenza</button><button type="button" data-role aria-pressed="false" data-i18n="ro.3">Automazione e robotica</button></div>
+    <div class="role">
+      <p class="lead" data-i18n="ro.0p">Costruisco agenti che fanno il lavoro e si fanno controllare: cercano le fonti, stanno nel budget e non consegnano ciò che non passa le prove.</p>
+      <ul><li><a href="#devforge"><b>DevForge</b><span data-i18n="ro.0d0">una squadra di agenti con controllo qualità</span></a></li><li><a href="#rag"><b>hybrid-rag-mcp</b><span data-i18n="ro.0d1">ricerca che unisce parole e significato</span></a></li><li><a href="#finops"><b>agent-finops-router</b><span data-i18n="ro.0d2">il modello giusto al costo giusto</span></a></li></ul>
+      <a class="btn btn--solid" href="mailto:elmoutaouakiltarik@gmail.com?subject=Ruolo%3A%20agenti%20AI" data-i18n-attr="href:ro.0m" data-i18n="ro.go">Scrivimi per questo ruolo</a>
+    </div>
+    <div class="role" hidden>
+      <p class="lead" data-i18n="ro.1p">Metto insieme equazioni e reti neurali, e controllo ogni risultato contro una soluzione nota prima di fidarmi.</p>
+      <ul><li><a href="#cfdml"><b>CFDML Enterprise</b><span data-i18n="ro.1d0">la galleria del vento e i 31 moduli</span></a></li><li><a href="#nexus"><b>NEXUS Cockpit</b><span data-i18n="ro.1d1">un simulatore di circuiti scritto da zero</span></a></li><li><a href="#psb"><b>physics-surrogate-benchmarks</b><span data-i18n="ro.1d2">reti contro soluzioni esatte</span></a></li></ul>
+      <a class="btn btn--solid" href="mailto:elmoutaouakiltarik@gmail.com?subject=Ruolo%3A%20simulazione%20e%20physical%20AI" data-i18n-attr="href:ro.1m" data-i18n="ro.go">Scrivimi per questo ruolo</a>
+    </div>
+    <div class="role" hidden>
+      <p class="lead" data-i18n="ro.2p">Porto un azionamento dal modello al firmware: progetto, taratura, codice per STM32 e banco con il motore simulato.</p>
+      <ul><li><a href="#raw"><b data-i18n="ro.2l0">Trazione da 30 kW</b><span data-i18n="ro.2d0">STM32G474 e RT Box, in azienda</span></a></li><li><a href="#motorlab"><b data-i18n="ro.2l1">Suite motori</b><span data-i18n="ro.2d1">36 macchine, mappe, CAD e tarature</span></a></li><li><a href="#mecai"><b>MeCAI-Forge</b><span data-i18n="ro.2d2">sceglie il chip e prova il controllo</span></a></li></ul>
+      <a class="btn btn--solid" href="mailto:elmoutaouakiltarik@gmail.com?subject=Ruolo%3A%20elettronica%20di%20potenza" data-i18n-attr="href:ro.2m" data-i18n="ro.go">Scrivimi per questo ruolo</a>
+    </div>
+    <div class="role" hidden>
+      <p class="lead" data-i18n="ro.3p">Programmo PLC e robot, leggo i segnali delle macchine e proteggo le reti industriali su cui viaggiano.</p>
+      <ul><li><a href="#education"><b data-i18n="ro.3l0">Qualifica EQF 6 e robot Kawasaki</b><span data-i18n="ro.3d0">attestati e programma AS</span></a></li><li><a href="#aegis"><b>Cybersecurity-AEGIS</b><span data-i18n="ro.3d1">ascolta la rete industriale senza toccarla</span></a></li><li><a href="#charger"><b>charger_monitor</b><span data-i18n="ro.3d2">letture che nessuno può ritoccare di nascosto</span></a></li></ul>
+      <a class="btn btn--solid" href="mailto:elmoutaouakiltarik@gmail.com?subject=Ruolo%3A%20automazione%20e%20robotica" data-i18n-attr="href:ro.3m" data-i18n="ro.go">Scrivimi per questo ruolo</a>
+    </div>
+  </div>
   <ul class="contact__list">
     <li><span data-i18n="contact.email">Email</span><a href="mailto:elmoutaouakiltarik@gmail.com">elmoutaouakiltarik@gmail.com</a></li>
     <li><span data-i18n="contact.phone">Telefono</span><a href="tel:+393755196466">+39 375 519 6466</a></li>

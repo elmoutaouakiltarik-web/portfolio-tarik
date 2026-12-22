@@ -25,6 +25,7 @@ assets/js/pinn.js           PINN addestrata dal vivo nel browser
 assets/js/scenes3d.js        scene 3D delle schede: un solo contesto WebGL2 per tutte
 assets/data/cad-*.bin        CAD dei motori generati dalla suite, compattati
 assets/js/wing.js            galleria del vento di CFDML: solutore a pannelli e rete surrogata
+assets/js/bench.js           mappe di rendimento, MeCAI-Forge (verdetto e gemello digitale), programma del robot, ruoli
 assets/js/proof.js           attestati a schermo intero, competenze e prove
 assets/js/systems.js         ponte MNA, grafici della sezione Sistemi, mappa delle capacità
 assets/cv/                   CV in PDF (inglese, francese)
@@ -49,6 +50,7 @@ node tools/check-motor.js
 node tools/check-pinn.js
 node tools/check-theme.js
 node tools/check-wing.js
+node tools/check-twin.js
 ```
 
 ## Modificare i contenuti
@@ -66,6 +68,12 @@ node tools/check-wing.js
 ## Dati di NEXUS
 
 `assets/data/nexus-b6.json` viene dal transitorio di NEXUS Cockpit (backend Python, trapezi, dt 10 µs, 40 ms) sul ponte B6 a tiristori con α da 0° a 90°: si tiene il secondo periodo, 400 campioni per angolo. `mean` è la media su 1.000 campioni, `th` la formula per carico resistivo. Lo scarto massimo è 0,39% (α = 90°). Alle commutazioni la corrente di sorgente ha picchi non fisici, quindi non è pubblicata.
+
+## Banchi di prova
+
+- `assets/data/motor-maps.json`: uscita di `efficiency_map.py` della suite motori per quattro macchine della libreria, fino al doppio della velocità nominale. Modello di perdite semplificato.
+- `MCU` in `bench.js`: uscite di `mecai analyze` e `mecai select --top 5` sui tre esempi di MeCAI-Forge.
+- `twin()` in `bench.js`: porting di `mecai_forge/twin.py`; `tools/check-twin.js` lo confronta con quattro simulazioni dell’originale.
 
 ## Formazione e competenze
 
