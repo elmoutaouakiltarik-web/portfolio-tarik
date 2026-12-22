@@ -35,7 +35,7 @@
       nums(num, [[t('js.m_eta'), isNaN(e) ? '–' : f(e, 1) + '%'], [t('js.m_pow'), f(P / 1000, 1) + ' kW'], [t('js.m_loss'), isNaN(e) ? '–' : f(P * (100 / e - 1), 0) + ' W'], [t('js.m_best'), f(m.peak[0], 1) + '%']]); pub('effmap', { m: m, x: x, y: y, e: isNaN(e) ? 60 : e, id: sel });
     }
     bt.forEach(function (b) { b.addEventListener('click', function () { sel = b.getAttribute('data-map'); press(bt, b); draw(); }); }); inp.forEach(function (i) { i.addEventListener('input', draw); }); doc.addEventListener('langchange', draw);
-    later(ui, function () { fetch('assets/data/motor-maps.json?v=20261225a').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { for (var k in d) { d[k].g = grid(d[k]); d[k].top = d[k].env.filter(function (v) { return v > 0.05 * d[k].t1; }).length - 1; } D = d; draw(); }).catch(function () { ui.closest('figure').hidden = true; }); });
+    later(ui, function () { fetch('assets/data/motor-maps.json?v=20261226a').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { for (var k in d) { d[k].g = grid(d[k]); d[k].top = d[k].env.filter(function (v) { return v > 0.05 * d[k].t1; }).length - 1; } D = d; draw(); }).catch(function () { ui.closest('figure').hidden = true; }); });
   }
 
   /* uscite di `mecai analyze` e `mecai select --top 5` sui tre esempi del progetto (22/12/2026) */
@@ -68,7 +68,7 @@
     doc.addEventListener('asline', function (e) { ls.forEach(function (l) { l.classList.toggle('is-on', +l.getAttribute('data-i') === e.detail); }); });
     ls.forEach(function (l) { l.addEventListener('click', function () { var S = root.__labS = root.__labS || {}; S.asOff = ((+l.getAttribute('data-at') + 0.02 - (S.asT || 0)) % 8 + 8) % 8 + 8; doc.dispatchEvent(new CustomEvent('lab3d', { detail: 'robot' })); }); });
   }
-  function roles() { var b = [].slice.call(doc.querySelectorAll('[data-role]')), p = [].slice.call(doc.querySelectorAll('.role')); b.forEach(function (x, i) { x.addEventListener('click', function () { press(b, x); p.forEach(function (q, j) { q.hidden = i !== j; }); }); }); }
+  function roles() { var b = [].slice.call(doc.querySelectorAll('[data-role]')), p = [].slice.call(doc.querySelectorAll('.role')); b.forEach(function (x, i) { x.addEventListener('click', function () { press(b, x); p.forEach(function (q, j) { q.hidden = i !== j; }); }); }); [].forEach.call(doc.querySelectorAll('[data-goto]'), function (a) { a.addEventListener('click', function () { b[+a.getAttribute('data-goto')].click(); }); }); }
   function start() { maps(); forge(); tune(); robot(); roles(); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })(typeof window !== 'undefined' ? window : globalThis);
