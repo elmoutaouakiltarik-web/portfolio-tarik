@@ -6,7 +6,9 @@ Sito statico in una pagina (HTML, CSS e JavaScript senza dipendenze e senza buil
 
 - **Contenuti:** solo dati verificabili. Ogni numero viene da un test eseguito; dove il codice è pubblico c’è il link al repository che lo riproduce.
 - **Grafici:** SVG disegnati da `assets/js/charts.js` con i valori dei file di risultati dei repository (`physics-surrogate-benchmarks`, `hybrid-rag-mcp`, `agent-finops-router`). Tooltip al passaggio del mouse o al tocco; ogni grafico ha una descrizione testuale (`aria-label`). Palette verificata per daltonismo e contrasto in tema chiaro e scuro.
-- **Lingue:** italiano (nel markup), inglese e francese caricati solo quando servono; scelta ricordata, oppure `?lang=en|fr|it`.
+- **Agente degli annunci:** `assets/js/match.js` legge un annuncio di lavoro nel browser, ne ricava i requisiti e li confronta con le prove in pagina. Regole scritte a mano, nessuna rete. `node tools/match-eval.js` le misura su 12 annunci di verifica: 83 requisiti trovati su 93, 2 segnalati a torto.
+- **Lingue:** italiano in `index.html`; `en/` e `fr/` sono pagine statiche scritte da `node tools/build-lang.js` (da rilanciare dopo ogni modifica al testo). Nella pagina italiana la lingua cambia anche sul posto, oppure con `?lang=en|fr|it`.
+- **Assistenti AI:** `llms.txt` riassume profilo, prove e lacune in testo semplice.
 - **Privacy:** nessun cookie, nessun tracciamento, nessuna richiesta a terze parti (font self-hosted).
 
 ## Struttura

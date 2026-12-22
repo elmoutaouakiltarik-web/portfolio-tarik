@@ -3,6 +3,25 @@
    quando servono. Dopo ogni modifica: node tools/check-i18n.js */
 var DICT = window.__DICT = {
  "it": {
+  "js.mt_y": "Con una prova",
+  "js.mt_p": "Solo in parte",
+  "js.mt_n": "Senza prova qui",
+  "js.mt_opt": "facoltativo",
+  "js.mt_s1": "Letto l’annuncio: {n} parole",
+  "js.mt_s2": "Requisiti riconosciuti: {n}. Parole che non conosco: {u}",
+  "js.mt_s3": "Cercata la prova nella pagina: {n} trovate",
+  "js.mt_s4": "Ricontrollati i limiti: {n} da dichiarare. Fatto in {ms} ms",
+  "js.mt_sum": "Su {n} requisiti: {l}.",
+  "js.mt_sum1": "Un solo requisito riconosciuto. Incolla l’annuncio intero per un confronto utile.",
+  "js.mt_none": "Non riconosco requisiti in questo testo. Prova con l’annuncio completo, in italiano, inglese o francese.",
+  "js.mt_empty": "Incolla un annuncio, oppure scegli un esempio.",
+  "js.mt_unk": "Non le conosco, chiedimele: {w}",
+  "js.mt_copy": "Copia il confronto",
+  "js.mt_copied": "Copiato",
+  "js.mt_subj": "Annuncio di lavoro: confronto con il portfolio",
+  "js.mt_ad0": "Agentic AI Engineer\nRequisiti:\n- Agenti AI con tool use e MCP\n- Pipeline RAG e database vettoriali\n- Valutazione delle risposte, controllo di latenza e costi\n- Python e FastAPI, test automatici, Git e CI/CD\n- LangGraph o CrewAI\nGradito:\n- Kubernetes\n- AWS o Azure\n- React",
+  "js.mt_ad1": "Automazione e AI in fabbrica\nRequisiti:\n- PLC Siemens, reti Profinet e OPC UA\n- Robotica, meglio se Fanuc o ABB\n- Visione artificiale ed edge AI\n- Sicurezza OT\n- Python e SQL\nGradito:\n- SCADA\n- ROS 2\n- Manutenzione predittiva\n- Inglese e tedesco",
+  "js.mt_ad2": "Controllo motori ed elettronica di potenza\nRequisiti:\n- Firmware in C su STM32\n- Controllo FOC di motori PMSM\n- Inverter SiC e convertitori DC/DC\n- Simulazione con PLECS o MATLAB/Simulink\n- Prove hardware-in-the-loop\nGradito:\n- FreeRTOS\n- CAN bus\n- Altium\n- Laurea in ingegneria",
   "js.exact": "Esatta",
   "js.diff": "Differenza",
   "js.err": "Errore L2 relativo",
@@ -265,6 +284,7 @@ var DICT = window.__DICT = {
   var STORE = 'portfolio-lang';
   var root = document.documentElement;
   var current = 'it';
+  var PAGE = root.getAttribute('data-page-lang'); /* en/ e fr/: pagine già tradotte da tools/build-lang.js */
   var originals = null;
 
   function t(key) {
@@ -311,7 +331,7 @@ var DICT = window.__DICT = {
     });
     root.lang = lang;
     document.querySelectorAll('[data-lang]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+      if (b.getAttribute('data-lang') === lang) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
     try { localStorage.setItem(STORE, lang); } catch (e) { /* senza storage la scelta vale solo per questa visita */ }
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
@@ -320,13 +340,14 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = 'assets/js/lang/' + lang + '.js?v=20261226a';
+    s.src = (window.ROOT || '') + 'assets/js/lang/' + lang + '.js?v=20261228a';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);
   }
 
   function initial() {
+    if (LANGS.indexOf(PAGE) !== -1) return PAGE;
     var q = new URLSearchParams(location.search).get('lang');
     if (LANGS.indexOf(q) !== -1) return q;
     try {
@@ -343,7 +364,12 @@ var DICT = window.__DICT = {
   function start() {
     snapshot();
     document.querySelectorAll('[data-lang]').forEach(function (b) {
-      b.addEventListener('click', function () { load(b.getAttribute('data-lang')); });
+      b.addEventListener('click', function (e) {
+        /* nella radice c'è l'originale italiano: si cambia sul posto. In en/ e fr/ si segue il link. */
+        if (PAGE || e.ctrlKey || e.metaKey || e.shiftKey) { try { localStorage.setItem(STORE, b.getAttribute('data-lang')); } catch (err) { /* ignora */ } return; }
+        e.preventDefault(); var l = b.getAttribute('data-lang'); load(l);
+        try { history.replaceState(null, '', '?lang=' + l + location.hash); } catch (err) { /* ignora */ }
+      });
     });
     load(initial());
   }

@@ -6,7 +6,7 @@
   'use strict';
   var doc = document, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
-  var V = '?v=20261226a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
+  var V = '?v=20261228a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
   function css(n) { return getComputedStyle(doc.documentElement).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -230,7 +230,7 @@
   var MATS = [[0.42, 0.46, 0.52, 0.9, 0.35], [0.38, 0.41, 0.46, 0.9, 0.4], [0.46, 0.49, 0.55, 0.85, 0.45], [0.62, 0.64, 0.67, 0.7, 0.55], [0.45, 0.47, 0.5, 0.8, 0.5], [0.8, 0.18, 0.18, 0.3, 0.6], [0.18, 0.34, 0.8, 0.3, 0.6], [0.75, 0.76, 0.78, 0.95, 0.25], [0.12, 0.13, 0.15, 0.4, 0.6], [0.36, 0.38, 0.42, 0.85, 0.45], [0.78, 0.46, 0.2, 0.6, 0.45], [0.8, 0.82, 0.85, 0.95, 0.15]];
   function loadCad(n, cb) {
     if (mesh['cad-' + n]) { cb(); return; }
-    fetch('assets/data/cad-' + n + '.bin' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) {
+    fetch((window.ROOT || '') + 'assets/data/cad-' + n + '.bin' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) {
       var h = new Uint32Array(b, 0, 2), nv = h[0], ni = h[1], dv = new DataView(b), K = new Uint8Array(nv * 4), i;
       for (i = 0; i < nv; i++) { var m = dv.getUint8(8 + i * 12 + 9), q = MATS[(m & 31) % 12]; K[i * 4] = q[0] * 255; K[i * 4 + 1] = q[1] * 255; K[i * 4 + 2] = q[2] * 255; K[i * 4 + 3] = m & 32 ? 255 : 0; }
       var o = { n: ni, vao: gl.createVertexArray(), t: gl.UNSIGNED_SHORT }; gl.bindVertexArray(o.vao);
@@ -570,6 +570,22 @@
       g.add('cyl', [x, 0.05, z], [0.86, 0.1, 0.86], C.dark, SAT);
       for (var j = 0; j < Math.ceil(n * k - 1e-6); j++) { var th = Math.min(1, n - j), lift = hv * 0.012 * j, sh = Math.max(0, 1 - Math.abs((T * 14) % 70 - j - i * 2) / 3); g.add('cyl', [x, 0.1 + j * p + th * p / 2 + lift, z], [0.7, th * p * 0.82, 0.7], mix3(c, C.white, j % 10 === 9 ? 0.45 : 0), { m: 0.35, r: 0.32, e: 0.05 + hv * 0.2 + sh * 0.35 }); up = 0.1 + (j + th) * p + lift; }
       s.hit.push([x, Math.max(0.25, up * 0.55), z]); if (!nar || h[1] > 100 || hv) g.label([x, up + 0.24, z], h[1] + ' h', hv || i === 8); if (!nar || hv) g.label([x, nar || i % 2 ? -0.02 : -0.3, z + 0.72], [t('js.h_ial'), t('js.h_robb'), t('js.h_plc'), t('js.h_data'), t('js.h_cad'), t('js.h_i40'), t('js.h_ener'), t('js.h_robr'), t('js.h_eqf6'), t('js.h_caio')][i], hv);
+    });
+  } };
+
+  /* annuncio di lavoro: ogni requisito è un mattoncino che cade sul vassoio del suo esito (stato scritto da match.js) */
+  S.match = { asp: 2.05, cam: [0.06, 0.5, 10.4], at: [0.35, 0.62, 0], hero: 8, hot: 0.05, view: function (s) { return { at: [0.35, 0.62, 0], k: s.w < 420 ? 0.9 : 1 }; }, draw: function (g, T, s) {
+    var d = LS('match', null); if (!d) return; if (s.mid !== d.id) { s.mid = d.id; s.mt0 = T; } var t0 = T - s.mt0, col = [C.s3, C.s2, mix3(C.steel, C.floor, 0.35)], W = [3.5, 2.05, 2.05], X = [-2.15, 1.0, 3.3], n = 0; s.hit = []; var flat = [];
+    g.add('box', [0.35, 0.02, 0], [7.6, 0.04, 2.5], mix3(C.floor, C.steel, 0.2), { r: 0.7 });
+    d.g.forEach(function (list, j) {
+      g.add('box', [X[j], 0.09, 0], [W[j], 0.1, 2.05], C.dark, SAT); g.add('box', [X[j], 0.15, 1.0], [W[j], 0.05, 0.05], col[j], { e: 0.35 });
+      var per = j ? 2 : 4, rows = 2, top = 0.15;
+      list.forEach(function (nm, i) {
+        var lay = Math.floor(i / (per * rows)), q = i % (per * rows), cx = q % per, cz = Math.floor(q / per), k = s.play ? clamp((t0 - 0.25 - n * 0.075) * 2.4, 0, 1) : 1, hv = s.hv === flat.length ? 1 : 0; n++;
+        var fall = (1 - k) * (1 - k) * 2.6, x = X[j] + (cx - (per - 1) / 2) * 0.84, z = (cz - 0.5) * 0.9, y = 0.36 + lay * 0.42 + fall + hv * 0.16; if (k > 0.01) g.add('box', [x, y, z], [0.74, 0.36, 0.76], mix3(col[j], C.white, (cx + cz + lay) % 2 ? 0.12 : 0), { r: 0.38, m: 0.1, e: hv * 0.35 });
+        flat.push(nm); s.hit.push([x, y, z]); top = Math.max(top, 0.56 + lay * 0.42); if (hv) g.label([x, y + 0.5, z], nm, 1);
+      });
+      if (s.hv < 0 || s.hv == null) g.label([X[j], top + 0.62, -0.4], list.length + ' ' + [t('js.mt_y'), t('js.mt_p'), t('js.mt_n')][j].toLowerCase(), j === 0);
     });
   } };
 

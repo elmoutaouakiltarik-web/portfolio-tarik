@@ -314,7 +314,7 @@
       e.preventDefault(); root.classList.add('no-3d'); stage.hidden = true; map.hidden = false;
     });
 
-    fetch('assets/data/burgers-u.bin?v=20261121a').then(function (r) {
+    fetch((window.ROOT || '') + 'assets/data/burgers-u.bin?v=20261121a').then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.arrayBuffer();
     }).then(function (buf) {
