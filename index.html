@@ -17,11 +17,12 @@
 <link rel="alternate" type="text/markdown" title="Profile summary" href="llms.txt">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Tarik El Moutaouakil — Agentic AI Engineer, Industrial &amp; Physical AI">
-<meta property="og:description" content="AI agents, physics-ML models and motor control for real machines, with interactive 3D demos. Every figure on the page comes from a test I ran.">
+<meta property="og:description" content="AI agents, physics-ML models and motor control for real machines, with interactive 3D demos. Results come from tests I ran, each with its limit.">
 <meta property="og:url" content="https://elmoutaouakiltarik-web.github.io/portfolio-tarik/">
 <meta property="og:image" content="https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tarik El Moutaouakil, Agentic AI Engineer for industry and physical AI, beside a 3D cutaway of an electric motor.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -63,14 +64,14 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/css/main.css?v=20270102a">
+<link rel="stylesheet" href="assets/css/main.css?v=20270103a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Agentic AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-ufficio-640.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Tecnico di automazione e robotica industriale","educationalLevel":"EQF 6","recognizedBy":{"@type":"Organization","name":"Regione Emilia-Romagna"}},"knowsAbout":["Agentic AI","LLM agents","Retrieval-augmented generation","Model Context Protocol","Physical AI","Physics-informed neural networks","Computational fluid dynamics","Field-oriented control","Power electronics","PLC","Industrial robotics","OT security"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20270102a" defer></script>
-<script src="assets/js/boot.js?v=20270102a" defer></script>
-<script src="assets/js/motor3d.js?v=20270102a" defer></script>
-<script src="assets/js/field.js?v=20270102a" defer></script>
+<script src="assets/js/i18n.js?v=20270103a" defer></script>
+<script src="assets/js/boot.js?v=20270103a" defer></script>
+<script src="assets/js/motor3d.js?v=20270103a" defer></script>
+<script src="assets/js/field.js?v=20270103a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -241,7 +242,7 @@
   <ol class="steps">
     <li data-st="0"><a href="#education" data-i18n="me.s1">Automazione</a><p data-i18n="me.s1p">PLC Siemens e Omron, linee e quadri: ho imparato come si comporta una macchina quando qualcosa va storto.</p></li>
     <li data-st="1"><a href="#education" data-i18n="me.s2">Robotica</a><p data-i18n="me.s2p">Robot industriali, corso base e avanzato su Kawasaki: traiettorie, prese, sicurezza.</p></li>
-    <li data-st="2"><a href="#raw" data-i18n="me.s3">Elettronica di potenza</a><p data-i18n="me.s3p">In Raw Power lavoro sulla trazione di un trattore elettrico da 30 kW, dal modello al firmware sulla scheda.</p></li>
+    <li data-st="2"><a href="#raw" data-i18n="me.s3">Elettronica di potenza</a><p data-i18n="me.s3p">In Raw Power ho lavorato alla trazione di un trattore elettrico da 30 kW: modello in PLECS, prove su RT Box 3, firmware sulla scheda.</p></li>
     <li data-st="3"><a href="#devforge" data-i18n="me.s4">Agenti AI</a><p data-i18n="me.s4p">Costruisco squadre di agenti che si dividono il lavoro, con un controllo qualità prima della consegna.</p></li>
   </ol>
 </section>
@@ -932,7 +933,7 @@
     <p class="field3d__hint" data-i18n="field.hint">Trascina per ruotare · frecce da tastiera · doppio clic per tornare alla vista iniziale</p>
   </div>
 
-  <div class="engine__gauge"><div><h3 class="engine__gt"></h3><p class="engine__gs"></p></div><canvas aria-hidden="true"></canvas></div>
+  <div class="engine__gauge"><div><h3 class="engine__gt" hidden></h3><p class="engine__gs"></p></div><canvas aria-hidden="true"></canvas></div>
   <p class="engine__facts"><span data-i18n="eng.f_wake">Scia · St <b>0,230</b> · Cd <b>≈ 2,0</b> · bloccaggio <b>18,6%</b></span> <span data-i18n="eng.f_cav">Cavità · u al centro <b>−0,2061</b> contro <b>−0,2058</b> (Ghia et al., 1982)</span> <span data-i18n="eng.f_topo">Topologia · cedevolezza <b>103,4 → 87,5</b> · volume <b>0,40</b></span></p>
   <details class="more"><summary data-i18n="eng.more">Condizioni di calcolo e limiti</summary>
   <div class="engine__caps">
@@ -1128,10 +1129,10 @@
   </header>
 
   <article id="raw" class="job">
-    <p class="job__when" data-i18n="exp.rp_when">04/2026 – oggi</p>
+    <p class="job__when" data-i18n="exp.rp_when">04/2026 – 08/2026</p>
     <div class="job__body">
       <h3 data-i18n="exp.rp_role">Tecnico R&amp;D, elettronica di potenza e sistemi di controllo</h3>
-      <p class="job__org" data-i18n="exp.rp_org">Raw Power Srl, Reggio Emilia · tirocinio e R&amp;D</p>
+      <p class="job__org" data-i18n="exp.rp_org">Raw Power Srl, Reggio Emilia · tirocinio, con PLECS e RT Box 3</p>
       <div class="s3d s3d--wide" data-s3d="hil">
       <canvas tabindex="0" role="img" aria-label="Scheda di controllo collegata a una RT Box: gli impulsi PWM vanno in un verso, le misure tornano nell’altro e lo schermo mostra tre correnti sfasate." data-i18n-attr="aria-label:s3.a_hil"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
@@ -1208,6 +1209,13 @@
           <li style="--v:1.000"><span data-i18n="mod.8">Collaudo, taratura e validazione</span><b>76 h</b><i></i></li>
           <li style="--v:0.211"><span data-i18n="mod.9">Sicurezza e ambiente</span><b>16 h</b><i></i></li>
       </ul>
+      <details class="more uc"><summary data-i18n="uc.t">Le otto capacità certificate, voce per voce</summary>
+        <div class="uc__g">
+          <div><h4 data-i18n="uc.a">Dare forma a un sistema di automazione e robotica</h4><ul><li data-i18n="uc.a0">Scegliere i componenti meccanici, elettronici, pneumatici e oleodinamici adatti al progetto</li><li data-i18n="uc.a1">Studiare circuiti elettrici e impianti a fluido con la simulazione</li><li data-i18n="uc.a2">Modellare in 3D gruppi, organi meccanici e trasmissioni</li><li data-i18n="uc.a3">Tradurre in codice il comando e la regolazione dei movimenti</li></ul></div>
+          <div><h4 data-i18n="uc.b">Collaudare, qualificare e validare un impianto</h4><ul><li data-i18n="uc.b0">Collaudare una macchina automatica o robotizzata e decidere le regolazioni</li><li data-i18n="uc.b1">Riconoscere malfunzionamenti e perdite di efficienza</li><li data-i18n="uc.b2">Risalire alla causa di un guasto elettrico, elettronico o informatico</li><li data-i18n="uc.b3">Definire le prove che validano e qualificano l’impianto</li></ul></div>
+        </div>
+        <p data-i18n="uc.k">Conoscenze comprese: PLC, HMI e SCADA, ambienti di programmazione dei robot, Ethernet e TCP/IP, protocolli IoT, ricerca guasti, norme di sicurezza delle macchine, certificazione di qualità.</p>
+      </details>
     </div>
   </div>
   <figure class="hours">
@@ -1224,7 +1232,7 @@
       <button type="button" data-open="robr"><img src="assets/img/cert-roba.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Robot industriali, livello avanzato" data-i18n-attr="alt:ct.robr_a"></button>
       <h4 data-i18n="ct.robr">Robot industriali, livello avanzato</h4>
       <p class="certs__meta" data-i18n="ct.robr_m">Centro Europeo di Automazione e Robotica, Brescia · 04/2026 · 40 h · EQF 4</p>
-      <p data-i18n="ct.robr_d">Programmazione offline su Kawasaki, linguaggio AS, celle con più macchine, interfaccia PLC-robot su Profinet, robot mobili, sicurezza fra uomo e robot.</p>
+      <p data-i18n="ct.robr_d">Programmazione offline su Kawasaki in linguaggio AS, celle con più macchine, interfaccia PLC-robot su Profinet, TCP/IP e UDP, studi di fattibilità al simulatore, robot mobili, sicurezza fra uomo e robot.</p>
     </li>
     <li data-ct="robb" data-short="js.h_robb">
       <button type="button" data-open="robb"><img src="assets/img/cert-robb.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Robot industriali, livello base" data-i18n-attr="alt:ct.robb_a"></button>
@@ -1268,6 +1276,13 @@
       <p class="certs__meta" data-i18n="ct.on2_m">Onshape by PTC · 12/2025</p>
       <p data-i18n="ct.on2_d">Flussi personalizzati per approvare e rilasciare le revisioni di un progetto.</p>
     </li>
+    <li data-ct="saf" data-short="js.h_saf">
+      <button type="button" data-open="saf"><img src="assets/img/cert-saf1.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Sicurezza sul lavoro, rischio alto" data-i18n-attr="alt:ct.saf_a"></button>
+      <h4 data-i18n="ct.saf">Sicurezza sul lavoro, rischio alto</h4>
+      <p class="certs__meta" data-i18n="ct.saf_m">IAL Emilia-Romagna, Modena · 01/2025 · 16 h · test superato</p>
+      <p data-i18n="ct.saf_d">D.Lgs. 81/08: 4 ore generali e 12 specifiche per il settore a rischio alto, fra macchine, rischio elettrico, sollevamento ed emergenze.</p>
+      <p class="certs__more"><span data-i18n="ct.saf_x">Formazione generale, 4 h:</span> <button type="button" data-open="saf2" data-src="assets/img/cert-saf2.webp">Atena, 12/2025</button> <button type="button" data-open="saf3" data-src="assets/img/cert-saf3.webp">Talentform, 12/2025</button></p>
+    </li>
     <li data-ct="ener" data-short="js.h_ener">
       <button type="button" data-open="ener"><img src="assets/img/cert-ener.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Audit energetico" data-i18n-attr="alt:ct.ener_a"></button>
       <h4 data-i18n="ct.ener">Audit energetico</h4>
@@ -1287,7 +1302,7 @@
       <p data-i18n="ct.caio_d">Corso online su come portare l’AI in un’azienda.</p>
     </li>
   </ul>
-  <p class="certs__note" data-i18n="edu.safe">Sicurezza sul lavoro, D.Lgs. 81/08: formazione generale 4 ore e specifica a rischio alto 12 ore. Su ogni immagine ho coperto i dati personali; gli originali completi sono disponibili su richiesta.</p>
+  <p class="certs__note" data-i18n="edu.safe">Su ogni immagine ho coperto i dati personali; gli originali completi sono disponibili su richiesta.</p>
   <figure class="robot">
     <div class="s3d s3d--wide" data-s3d="robot">
       <canvas tabindex="0" role="img" aria-label="Un robot industriale a braccio prende un pezzo da un banco blu e lo posa su un banco verde." data-i18n-attr="aria-label:s3.a_robot"></canvas>
@@ -1323,12 +1338,12 @@
       <div class="forge__tabs" role="group" aria-label="Pulsantiera" data-i18n-attr="aria-label:pl.panel"><button type="button" data-b="start" data-i18n="pl.start">Marcia</button><button type="button" data-b="stop" data-i18n="pl.stop">Arresto</button><button type="button" data-b="term" data-i18n="pl.bt" aria-pressed="false">Fai scattare il termico</button><button type="button" data-b="reset" data-i18n="pl.br">Azzera il conteggio</button></div>
       <p class="plc__say" aria-live="polite"></p>
       <ol class="ld">
-      <li><p data-i18n="pl.w0">Marcia: resta attiva da sola finché arresto e termico sono chiusi</p><div class="ld__r"><span class="ld__or"><span class="ld__e ld__e--no" data-t="start"><small data-i18n="pl.start">Marcia</small><i></i><b>I0.0</b></span><span class="ld__e ld__e--no" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span></span><span class="ld__e ld__e--no" data-t="stop"><small data-i18n="pl.stop">Arresto</small><i></i><b>I0.1</b></span><span class="ld__e ld__e--no" data-t="term"><small data-i18n="pl.term">Termico</small><i></i><b>I0.2</b></span><span class="ld__e ld__e--nc" data-t="nc1"><small data-i18n="pl.c1">Lotto pieno</small><i></i><b>C1.Q</b></span><span class="ld__e ld__e--co" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span></div></li>
-      <li><p data-i18n="pl.w1">Il nastro gira finché il sensore non vede un pezzo</p><div class="ld__r"><span class="ld__e ld__e--no" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span><span class="ld__e ld__e--nc" data-t="nb1"><small data-i18n="pl.b1">Sensore B1</small><i></i><b>I0.3</b></span><span class="ld__e ld__e--co" data-t="k1"><small data-i18n="pl.k1">Nastro K1</small><i></i><b>Q0.0</b></span></div></li>
-      <li><p data-i18n="pl.w2">Mezzo secondo di attesa, perché il pezzo si fermi</p><div class="ld__r"><span class="ld__e ld__e--no" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span><span class="ld__e ld__e--no" data-t="b1"><small data-i18n="pl.b1">Sensore B1</small><i></i><b>I0.3</b></span><span class="ld__e ld__b" data-t="tt"><small>TON T1</small><span>PT 500 ms</span><b data-v="et">0</b></span></div></li>
-      <li><p data-i18n="pl.w3">Conta il pezzo quando, spinto, lascia il sensore</p><div class="ld__r"><span class="ld__e ld__e--no" data-t="y1"><small data-i18n="pl.y1">Spintore Y1</small><i></i><b>Q0.1</b></span><span class="ld__e ld__e--nc" data-t="nb1"><small data-i18n="pl.b1">Sensore B1</small><i></i><b>I0.3</b></span><span class="ld__e ld__b" data-t="ct"><small>CTU C1</small><span>PV 5 · R I0.4</span><b data-v="cv">0</b></span><span class="ld__e ld__e--co ld__e--soft" data-t="c1"><small data-i18n="pl.c1">Lotto pieno</small><i></i><b>C1.Q</b></span></div></li>
-      <li><p data-i18n="pl.w4">Lo spintore scarica il pezzo</p><div class="ld__r"><span class="ld__e ld__e--no" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span><span class="ld__e ld__e--no" data-t="t1"><small data-i18n="pl.t1">Ritardo</small><i></i><b>T1.Q</b></span><span class="ld__e ld__e--co" data-t="y1"><small data-i18n="pl.y1">Spintore Y1</small><i></i><b>Q0.1</b></span></div></li>
-      <li><p data-i18n="pl.w5">Al quinto pezzo tutto si ferma e si accende la lampada</p><div class="ld__r"><span class="ld__e ld__e--no" data-t="c1"><small data-i18n="pl.c1">Lotto pieno</small><i></i><b>C1.Q</b></span><span class="ld__e ld__e--co" data-t="h1"><small data-i18n="pl.h1">Lampada H1</small><i></i><b>Q0.2</b></span></div></li>
+      <li><p data-i18n="pl.w0">Marcia: resta attiva da sola finché arresto e termico sono chiusi</p><div class="ld__r" tabindex="0" role="group" aria-label="Riga di Ladder" data-i18n-attr="aria-label:pl.rung"><span class="ld__or"><span class="ld__e ld__e--no" data-t="start"><small data-i18n="pl.start">Marcia</small><i></i><b>I0.0</b></span><span class="ld__e ld__e--no" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span></span><span class="ld__e ld__e--no" data-t="stop"><small data-i18n="pl.stop">Arresto</small><i></i><b>I0.1</b></span><span class="ld__e ld__e--no" data-t="term"><small data-i18n="pl.term">Termico</small><i></i><b>I0.2</b></span><span class="ld__e ld__e--nc" data-t="nc1"><small data-i18n="pl.c1">Lotto pieno</small><i></i><b>C1.Q</b></span><span class="ld__e ld__e--co" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span></div></li>
+      <li><p data-i18n="pl.w1">Il nastro gira finché il sensore non vede un pezzo</p><div class="ld__r" tabindex="0" role="group" aria-label="Riga di Ladder" data-i18n-attr="aria-label:pl.rung"><span class="ld__e ld__e--no" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span><span class="ld__e ld__e--nc" data-t="nb1"><small data-i18n="pl.b1">Sensore B1</small><i></i><b>I0.3</b></span><span class="ld__e ld__e--co" data-t="k1"><small data-i18n="pl.k1">Nastro K1</small><i></i><b>Q0.0</b></span></div></li>
+      <li><p data-i18n="pl.w2">Mezzo secondo di attesa, perché il pezzo si fermi</p><div class="ld__r" tabindex="0" role="group" aria-label="Riga di Ladder" data-i18n-attr="aria-label:pl.rung"><span class="ld__e ld__e--no" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span><span class="ld__e ld__e--no" data-t="b1"><small data-i18n="pl.b1">Sensore B1</small><i></i><b>I0.3</b></span><span class="ld__e ld__b" data-t="tt"><small>TON T1</small><span>PT 500 ms</span><b data-v="et">0</b></span></div></li>
+      <li><p data-i18n="pl.w3">Conta il pezzo quando, spinto, lascia il sensore</p><div class="ld__r" tabindex="0" role="group" aria-label="Riga di Ladder" data-i18n-attr="aria-label:pl.rung"><span class="ld__e ld__e--no" data-t="y1"><small data-i18n="pl.y1">Spintore Y1</small><i></i><b>Q0.1</b></span><span class="ld__e ld__e--nc" data-t="nb1"><small data-i18n="pl.b1">Sensore B1</small><i></i><b>I0.3</b></span><span class="ld__e ld__b" data-t="ct"><small>CTU C1</small><span>PV 5 · R I0.4</span><b data-v="cv">0</b></span><span class="ld__e ld__e--co ld__e--soft" data-t="c1"><small data-i18n="pl.c1">Lotto pieno</small><i></i><b>C1.Q</b></span></div></li>
+      <li><p data-i18n="pl.w4">Lo spintore scarica il pezzo</p><div class="ld__r" tabindex="0" role="group" aria-label="Riga di Ladder" data-i18n-attr="aria-label:pl.rung"><span class="ld__e ld__e--no" data-t="run"><small data-i18n="pl.run">In marcia</small><i></i><b>M0.0</b></span><span class="ld__e ld__e--no" data-t="t1"><small data-i18n="pl.t1">Ritardo</small><i></i><b>T1.Q</b></span><span class="ld__e ld__e--co" data-t="y1"><small data-i18n="pl.y1">Spintore Y1</small><i></i><b>Q0.1</b></span></div></li>
+      <li><p data-i18n="pl.w5">Al quinto pezzo tutto si ferma e si accende la lampada</p><div class="ld__r" tabindex="0" role="group" aria-label="Riga di Ladder" data-i18n-attr="aria-label:pl.rung"><span class="ld__e ld__e--no" data-t="c1"><small data-i18n="pl.c1">Lotto pieno</small><i></i><b>C1.Q</b></span><span class="ld__e ld__e--co" data-t="h1"><small data-i18n="pl.h1">Lampada H1</small><i></i><b>Q0.2</b></span></div></li>
       </ol>
     </div>
     <details class="more"><summary data-i18n="pl.st">Lo stesso programma in testo strutturato, e come l’ho provato</summary>
@@ -1352,7 +1367,7 @@ H1  := C1.Q;</pre>
       <ul class="legend"><li><i class="sw" style="background:var(--s1)"></i><span data-i18n="sk.l1">Progetti</span></li><li><i class="sw" style="background:var(--s3)"></i><span data-i18n="sk.l2">Attestati</span></li></ul>
     </figure>
     <div class="sk__list">
-      <details data-sk="0" data-p="raw" data-c="eqf6 robr robb plc ial" open>
+      <details data-sk="0" data-p="raw" data-c="eqf6 robr robb plc ial saf" open>
         <summary><span data-i18n="skills.h_t">Automazione e robotica</span></summary>
         <p data-i18n="skills.h">PLC Siemens (TIA Portal) e Omron (Sysmac Studio), linguaggi Ladder, ST e FBD, robot Kawasaki, SCARA, delta, cobot e robot mobili, messa in servizio, collaudo e diagnosi dei guasti</p>
         <ul class="proofs"><li><a href="#plc" data-i18n="ev.plc">Programma PLC</a></li><li><a href="#raw" data-i18n="cap.p_raw">Trazione 30 kW, STM32 e RT Box</a></li><li><button type="button" data-open="eqf6" data-i18n="ct.eqf6">Qualifica EQF 6</button></li><li><button type="button" data-open="robr" data-i18n="ct.robr">Robot industriali, livello avanzato</button></li><li><button type="button" data-open="robb" data-i18n="ct.robb">Robot industriali, livello base</button></li><li><button type="button" data-open="plc" data-i18n="ct.plc">Automazione e programmazione PLC</button></li><li><button type="button" data-open="ial" data-i18n="ct.ial">Automazione e sistemi robotizzati</button></li></ul>
@@ -1455,10 +1470,10 @@ H1  := C1.Q;</pre>
   <p data-i18n="s3.note">Le scene 3D dei progetti sono illustrazioni animate del principio, non dati; quelle del laboratorio seguono i calcoli delle demo, tranne i modellini dei 31 solver. I motori sono i CAD generati dalla suite.</p>
   <p>© 2026 Tarik El Moutaouakil · <span data-i18n="foot.static">sito statico, nessun cookie né tracciamento</span> · <a href="https://github.com/elmoutaouakiltarik-web/portfolio-tarik" rel="noopener" data-i18n="foot.source">codice sorgente</a></p>
 </footer>
-<div class="bgflow-badge" role="note">
+<aside class="bgflow-badge" aria-label="Sfondo" data-i18n-attr="aria-label:lk.bg">
   <span class="bgflow-badge__dot" aria-hidden="true"></span>
   <span class="bgflow-badge__txt"><span class="bgflow-badge__name"></span></span>
   <button type="button" class="bgflow-badge__btn" aria-pressed="false">Ferma</button>
-</div>
+</aside>
 </body>
 </html>

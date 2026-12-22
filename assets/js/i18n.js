@@ -3,6 +3,8 @@
    quando servono. Dopo ogni modifica: node tools/check-i18n.js */
 var DICT = window.__DICT = {
  "it": {
+  "js.h_saf": "Sicurezza",
+  "js.lab_heat_aria": "Soluzione u(x): profilo iniziale, soluzione esatta al tempo scelto e campioni",
   "js.br_all": "485 file uniti da 2.133 collegamenti. Gli altri 843 file dell’archivio non sono ancora in questa rete.",
   "js.br_sel": "{n} file, {a} collegamenti al loro interno e {b} verso le altre aree.",
   "js.pl_off": "Impianto fermo. Premi Marcia.",
@@ -364,7 +366,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = (window.ROOT || '') + 'assets/js/lang/' + lang + '.js?v=20270102a';
+    s.src = (window.ROOT || '') + 'assets/js/lang/' + lang + '.js?v=20270103a';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

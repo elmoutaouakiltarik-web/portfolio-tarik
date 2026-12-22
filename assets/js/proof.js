@@ -5,7 +5,9 @@
   function start() {
     var dlg = doc.getElementById('cert-view'), img = dlg && dlg.querySelector('img'), cap = dlg && dlg.querySelector('p'), sk = [].slice.call(doc.querySelectorAll('[data-sk]'));
     function open(id) {
-      var c = doc.querySelector('[data-ct="' + id + '"]'); if (!c || !dlg) return; var im = c.querySelector('img'), h = c.querySelector('h4, h3');
+      var c = doc.querySelector('[data-ct="' + id + '"]'), x = !c && doc.querySelector('[data-open="' + id + '"][data-src]'); if (!dlg) return;
+      if (x) { img.src = (window.ROOT || '') + x.getAttribute('data-src'); img.alt = cap.textContent = x.parentNode.querySelector('span').textContent + ' ' + x.textContent; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); return; }
+      if (!c) return; var im = c.querySelector('img'), h = c.querySelector('h4, h3');
       img.src = im.getAttribute('src'); img.alt = im.alt; cap.textContent = h.textContent; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     }
     doc.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-open')); }); });

@@ -260,7 +260,7 @@
     });
     var ctl = h('div', { class: 'lab__ctls' }, host);
     h('p', { class: 'lab__sub' }, host, t('js.lab_rrf_res'));
-    var chart = h('div', { class: 'plot', role: 'img' }, host);
+    var chart = h('div', { class: 'plot', role: 'img', 'aria-label': t('js.lab_rrf_res') }, host);
     slider(ctl, t('js.lab_rrf_k'), 1, 120, 1, rrf.k, function (v) { return String(v); }, function (v) { rrf.k = v; rrfDraw(chart); });
     rrfDraw(chart);
   }
@@ -329,9 +329,9 @@
   function heatBuild(host) {
     host.textContent = '';
     var ctl = h('div', { class: 'lab__ctls' }, host);
-    var curve = h('div', { class: 'plot', role: 'img' }, host);
+    var curve = h('div', { class: 'plot', role: 'img', 'aria-label': t('js.lab_heat_aria') }, host);
     h('p', { class: 'lab__sub' }, host, t('js.lab_heat_modes'));
-    var modes = h('div', { class: 'plot', role: 'img' }, host);
+    var modes = h('div', { class: 'plot', role: 'img', 'aria-label': t('js.lab_heat_modes') }, host);
     var redraw = function () { heatDraw(curve, modes); pub('heat', { t: heat.t, nu: heat.nu, a: HEAT.a }); };
     slider(ctl, t('js.lab_heat_t'), 0, 1, 0.01, heat.t, function (v) { return f(v, 2); }, function (v) { heat.t = v; redraw(); });
     slider(ctl, t('js.lab_heat_nu'), 0.002, 0.03, 0.001, heat.nu, function (v) { return f(v, 3); }, function (v) { heat.nu = v; redraw(); });
@@ -539,10 +539,10 @@
     var lim = h('p', { class: 'fx__limn' }, facts);
     h('i', {}, lim);
     lim.appendChild(document.createTextNode(nLim + ' ' + t('js.fx_lim')));
-    var spec = h('div', { class: 'fx__spec', role: 'list' }, hero);
+    var spec = h('div', { class: 'fx__spec' }, hero);
     FX_G.forEach(function (g) {
       var n = mods.filter(function (m) { return FX[m.id].g === g.id; }).length;
-      var s = h('a', { class: 'fx__seg', role: 'listitem', href: '#fx-' + g.id, style: '--g:' + g.c + ';flex:' + n }, spec);
+      var s = h('a', { class: 'fx__seg', href: '#fx-' + g.id, style: '--g:' + g.c + ';flex:' + n }, spec);
       h('b', {}, s, String(n));
       h('span', {}, s, t(g.k));
     });

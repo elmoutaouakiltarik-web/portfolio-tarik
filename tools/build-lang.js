@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..'), src = fs.readFileSync(path.join(root
 const URL0 = 'https://elmoutaouakiltarik-web.github.io/portfolio-tarik/', NAME = 'Tarik El Moutaouakil — ';
 const META = {
   en: { title: 'Agentic AI Engineer for Industry and Physical AI', og: null, locale: 'en_GB' },
-  fr: { title: 'Ingénieur IA agentique, industrie et IA physique', og: 'Agents IA, physics-ML et commande de moteurs pour de vraies machines, avec des démos 3D interactives. Chaque chiffre vient d’un test que j’ai exécuté.', locale: 'fr_FR' }
+  fr: { title: 'Ingénieur IA agentique, industrie et IA physique', og: 'Agents IA, physics-ML et commande de moteurs pour de vraies machines, avec des démos 3D interactives. Les résultats viennent d’essais que j’ai exécutés, chacun avec sa limite.', locale: 'fr_FR' }
 };
 const dict = l => { const t = fs.readFileSync(path.join(root, 'assets/js/lang', l + '.js'), 'utf8'), w = {}; new Function('window', 'DICT', t)(w, w.__DICT = {}); return w.__DICT[l]; };
 const esc = v => v.replace(/&(?!#?\w+;)/g, '&amp;').replace(/"/g, '&quot;');

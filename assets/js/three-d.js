@@ -311,7 +311,7 @@
     window.__u.soon(stage, function () {
     window.__u.gl(glc, { antialias: true, alpha: true, premultipliedAlpha: true }, function (g) {
     gl = g; if (!gl) { root.classList.add('no-3d'); stage.hidden = true; map.hidden = false; return; } glc = gl.canvas;
-    fetch((window.ROOT || '') + 'assets/data/burgers-u.bin?v=20270102a').then(function (r) {
+    fetch((window.ROOT || '') + 'assets/data/burgers-u.bin?v=20270103a').then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.arrayBuffer();
     }).then(function (buf) {

@@ -9,7 +9,7 @@
    // in un altro file, spostarli in un modulo condiviso. */
 (function () {
   'use strict';
-  var BASE = (window.ROOT || '') + 'assets/data/', V = '?v=20270102a';
+  var BASE = (window.ROOT || '') + 'assets/data/', V = '?v=20270103a';
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* page theme (head script in index.html): same shape as a MediaQueryList, follows the manual toggle too */
   var darkMQ = {
@@ -421,7 +421,7 @@
         bin.forEach(function (b, i) { var v = b / sc.data.length * 100; x.fillStyle = i > 9 ? col.sPos : col.sNeg; x.fillRect(X(i / 20) + 1.5, Y(v), (w - L - 10) / 20 - 3, Y(0) - Y(v)); });
       }
     }
-    function gaugeText() { if (!gbox || !cur) return; var k = { wake: ['js.eg_w', 'js.eg_wp'], cav: ['js.eg_c', 'js.eg_cp'], topo: ['js.eg_t', 'js.eg_tp'] }[cur.key]; gbox.querySelector('h3').textContent = t(k[0]); gbox.querySelector('p').textContent = t(k[1]); }
+    function gaugeText() { if (!gbox || !cur) return; var k = { wake: ['js.eg_w', 'js.eg_wp'], cav: ['js.eg_c', 'js.eg_cp'], topo: ['js.eg_t', 'js.eg_tp'] }[cur.key]; var h3 = gbox.querySelector('h3'); h3.textContent = t(k[0]); h3.hidden = false; gbox.querySelector('p').textContent = t(k[1]); }
     function draw() {
       if (queued) return;
       queued = true;

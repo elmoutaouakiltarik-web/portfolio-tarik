@@ -169,7 +169,7 @@
   var badge = doc.querySelector('.bgflow-badge'), btns = [].slice.call(doc.querySelectorAll('.bgflow-badge__btn, .look__pause')), txt = badge && badge.querySelector('.bgflow-badge__name'), t = function (k) { return self.I18N ? self.I18N.t(k) : k; };
   function css(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
-  var mode = 'field', on = false, paused = false, send = null, sec = 'main', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20270102a';
+  var mode = 'field', on = false, paused = false, send = null, sec = 'main', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20270103a';
   function dead() { on = false; send = null; cv.hidden = true; root.classList.add('no-bgflow'); if (badge) badge.hidden = true; }
   function local() { try { var n = cv.cloneNode(false); cv.replaceWith(n); cv = n; send = Core(cv, innerWidth < 760, function (f) { return doc.hidden ? 0 : requestAnimationFrame(f); }, dead); all(); } catch (e) { dead(); } }
   function init() {
