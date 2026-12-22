@@ -218,6 +218,23 @@ var DICT = window.__DICT = {
   "js.eg_c": "Il confronto con il 1982",
   "js.eg_cp": "Velocità u lungo la mezzeria verticale. La linea è il mio solver, i punti sono la tabella di Ghia, il riferimento classico. Lontano dalle pareti lo scarto massimo è 0,006.",
   "js.eg_t": "Pieno o vuoto, quasi niente in mezzo",
+  "js.w_sol": "Cl del solutore",
+  "js.w_net": "Cl della rete",
+  "js.w_err": "Differenza",
+  "js.w_fast": "Rete più veloce",
+  "js.w_ax": "Portanza Cl e angolo (linea: rete; punti: solutore)",
+  "js.h_ial": "Automazione",
+  "js.h_robb": "Robot, base",
+  "js.h_plc": "PLC",
+  "js.h_data": "Dati",
+  "js.h_cad": "CAD",
+  "js.h_i40": "Industria 4.0",
+  "js.h_ener": "Energia",
+  "js.h_robr": "Robot, avanzato",
+  "js.h_eqf6": "Qualifica EQF 6",
+  "js.h_caio": "AI in azienda",
+  "js.h_on1": "Onshape CAD",
+  "js.h_on2": "Onshape rilasci",
   "js.eg_tp": "Quante celle hanno una certa densità. Le barre ai due estremi dicono che il pezzo si può costruire: il materiale c’è o non c’è."
  }
 };
@@ -283,7 +300,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = 'assets/js/lang/' + lang + '.js?v=20261222b';
+    s.src = 'assets/js/lang/' + lang + '.js?v=20261223a';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

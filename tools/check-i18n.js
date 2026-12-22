@@ -28,6 +28,7 @@ for (const m of html.matchAll(/data-i18n-attr="([^"]+)"/g)) {
     if (key) used.add(key.trim());
   }
 }
+for (const m of html.matchAll(/data-short="([^"]+)"/g)) used.add(m[1]);
 const markupKeys = new Set(used);
 
 const scriptKeys = new Set();

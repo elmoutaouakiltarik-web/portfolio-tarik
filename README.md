@@ -24,6 +24,8 @@ assets/js/purdue.js         scena OT sui livelli Purdue con decoder Modbus/TCP (
 assets/js/pinn.js           PINN addestrata dal vivo nel browser
 assets/js/scenes3d.js        scene 3D delle schede: un solo contesto WebGL2 per tutte
 assets/data/cad-*.bin        CAD dei motori generati dalla suite, compattati
+assets/js/wing.js            galleria del vento di CFDML: solutore a pannelli e rete surrogata
+assets/js/proof.js           attestati a schermo intero, competenze e prove
 assets/js/systems.js         ponte MNA, grafici della sezione Sistemi, mappa delle capacità
 assets/cv/                   CV in PDF (inglese, francese)
 assets/fonts/                Hanken Grotesk, IBM Plex Mono (SIL OFL, licenze incluse)
@@ -32,6 +34,8 @@ tools/check-i18n.js          chiavi mancanti, punteggiatura francese, apostrofi
 tools/check-theme.js         contrasto WCAG dei cinque temi
 tools/check-pinn.js          gradiente e convergenza della PINN
 tools/check-motor.js         confronta il solutore del motore con la mappa prodotta dal codice Python
+tools/check-wing.js          galleria del vento: stessi numeri in JavaScript e in Python
+tools/train-wing.py          dati e addestramento della rete della galleria del vento
 tools/check-html.js          id duplicati, ancore e file mancanti, alt, rel=noopener
 ```
 
@@ -44,6 +48,7 @@ node tools/check-html.js
 node tools/check-motor.js
 node tools/check-pinn.js
 node tools/check-theme.js
+node tools/check-wing.js
 ```
 
 ## Modificare i contenuti
@@ -61,6 +66,12 @@ node tools/check-theme.js
 ## Dati di NEXUS
 
 `assets/data/nexus-b6.json` viene dal transitorio di NEXUS Cockpit (backend Python, trapezi, dt 10 µs, 40 ms) sul ponte B6 a tiristori con α da 0° a 90°: si tiene il secondo periodo, 400 campioni per angolo. `mean` è la media su 1.000 campioni, `th` la formula per carico resistivo. Lo scarto massimo è 0,39% (α = 90°). Alle commutazioni la corrente di sorgente ha picchi non fisici, quindi non è pubblicata.
+
+## Formazione e competenze
+
+- Un attestato è un `<li data-ct="id">` in `.certs`; la sua torre è una riga di `HRS` in `scenes3d.js`.
+- Una competenza è un `<details data-sk data-p="progetti" data-c="attestati">`: il grafo 3D si costruisce da questi attributi.
+- Le immagini `cert-*.webp` sono ritagli con codice fiscale, dati di nascita, bollo e firme coperti o esclusi. Non caricare gli originali: il repository è pubblico.
 
 ## Licenze
 

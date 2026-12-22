@@ -58,23 +58,25 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/css/main.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/main.css?v=20261223a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Industrial AI & Agentic Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-ufficio-640.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20261222b" defer></script>
-<script src="assets/js/charts.js?v=20261222b" defer></script>
-<script src="assets/js/three-d.js?v=20261222b" defer></script>
-<script src="assets/js/engine3d.js?v=20261222b" defer></script>
-<script src="assets/js/lab.js?v=20261222b" defer></script>
-<script src="assets/js/motor3d.js?v=20261222b" defer></script>
-<script src="assets/js/systems.js?v=20261222b" defer></script>
-<script src="assets/js/scenes3d.js?v=20261222b" defer></script>
-<script src="assets/js/pinn.js?v=20261222b" defer></script>
-<script src="assets/js/nexus.js?v=20261222b" defer></script>
-<script src="assets/js/purdue.js?v=20261222b" defer></script>
-<script src="assets/js/bg-flow.js?v=20261222b" defer></script>
-<script src="assets/js/field.js?v=20261222b" defer></script>
+<script src="assets/js/i18n.js?v=20261223a" defer></script>
+<script src="assets/js/charts.js?v=20261223a" defer></script>
+<script src="assets/js/three-d.js?v=20261223a" defer></script>
+<script src="assets/js/engine3d.js?v=20261223a" defer></script>
+<script src="assets/js/lab.js?v=20261223a" defer></script>
+<script src="assets/js/motor3d.js?v=20261223a" defer></script>
+<script src="assets/js/systems.js?v=20261223a" defer></script>
+<script src="assets/js/scenes3d.js?v=20261223a" defer></script>
+<script src="assets/js/pinn.js?v=20261223a" defer></script>
+<script src="assets/js/nexus.js?v=20261223a" defer></script>
+<script src="assets/js/wing.js?v=20261223a" defer></script>
+<script src="assets/js/proof.js?v=20261223a" defer></script>
+<script src="assets/js/purdue.js?v=20261223a" defer></script>
+<script src="assets/js/bg-flow.js?v=20261223a" defer></script>
+<script src="assets/js/field.js?v=20261223a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -200,7 +202,7 @@
       </div>
   <ol class="steps">
     <li data-st="0"><a href="#education" data-i18n="me.s1">Automazione</a><p data-i18n="me.s1p">PLC Siemens e Omron, linee e quadri: ho imparato come si comporta una macchina quando qualcosa va storto.</p></li>
-    <li data-st="1"><a href="#education" data-i18n="me.s2">Robotica</a><p data-i18n="me.s2p">Robot Kawasaki, corso base e avanzato: traiettorie, prese, sicurezza.</p></li>
+    <li data-st="1"><a href="#education" data-i18n="me.s2">Robotica</a><p data-i18n="me.s2p">Robot industriali, corso base e avanzato su Kawasaki: traiettorie, prese, sicurezza.</p></li>
     <li data-st="2"><a href="#raw" data-i18n="me.s3">Elettronica di potenza</a><p data-i18n="me.s3p">In Raw Power lavoro sulla trazione di un trattore elettrico da 30 kW, dal modello al firmware sulla scheda.</p></li>
     <li data-st="3"><a href="#devforge" data-i18n="me.s4">Agenti AI</a><p data-i18n="me.s4p">Costruisco squadre di agenti che si dividono il lavoro, con un controllo qualità prima della consegna.</p></li>
   </ol>
@@ -429,6 +431,38 @@
       </details>
     </div>
     <div class="case__figs case__figs--img">
+    <figure class="chart chart--wide" id="wing">
+        <figcaption><b data-i18n="w.t">Galleria del vento: il solutore e la rete che lo imita</b><span data-i18n="w.s">Cambia l’ala: un solutore a pannelli calcola la pressione e una rete neurale prevede la stessa portanza senza risolvere niente. È l’idea al centro di CFDML, e gira nel tuo browser. Arancio: aria veloce. Blu: aria lenta.</span></figcaption>
+      <div class="s3d s3d--b6" data-s3d="wing">
+        <canvas tabindex="0" role="img" aria-label="Galleria del vento in 3D: un’ala colorata dalla pressione, fili di fumo che le girano attorno e due frecce di portanza, una del solutore e una della rete." data-i18n-attr="aria-label:s3.a_wing"></canvas>
+        <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      </div>
+        <div class="b6" id="wing-ui">
+          <div>
+            <p class="wing__name"></p>
+            <label class="b6__ctl"><span data-i18n="w.m">Curvatura</span><input type="range" min="0" max="6" step="1" value="2"><output></output></label>
+            <label class="b6__ctl"><span data-i18n="w.th">Spessore</span><input type="range" min="6" max="21" step="1" value="12"><output></output></label>
+            <label class="b6__ctl"><span data-i18n="w.a">Angolo d’attacco</span><input type="range" min="-6" max="12" step="1" value="5"><output></output></label>
+            <div class="b6__num" aria-live="polite"></div>
+          </div>
+          <div class="b6__plot"></div>
+        </div>
+        <p class="wing__note" data-i18n="w.n">La rete usa la struttura a blocchi residui dei surrogati di CFDML, in piccolo: 11.699 pesi, addestrata per questa pagina su 20.000 ali. Sulle 4.000 tenute da parte sbaglia la portanza al massimo di 0,014. Il solutore è senza viscosità: non vede né la resistenza né lo stallo.</p>
+      </figure>
+    <div class="viewer">
+      <div class="viewer__main">
+        <figure><img src="assets/img/cfdml-gesti.webp" width="1600" height="929" loading="lazy" decoding="async" alt="CFDML parte da Linux in WSL e si apre nel browser di Windows. Qui la webcam legge la mano: sette gesti cambiano velocità, vista e pressione del flusso." data-i18n-attr="alt:cf.g1c"><figcaption data-i18n="cf.g1c">CFDML parte da Linux in WSL e si apre nel browser di Windows. Qui la webcam legge la mano: sette gesti cambiano velocità, vista e pressione del flusso.</figcaption></figure>
+        <figure hidden><img src="assets/img/cfdml-tubo.webp" width="1600" height="829" loading="lazy" decoding="async" alt="Il visualizzatore interattivo con un tubo curvo e le sue linee di corrente, a 43 fotogrammi al secondo." data-i18n-attr="alt:cf.g2c"><figcaption data-i18n="cf.g2c">Il visualizzatore interattivo con un tubo curvo e le sue linee di corrente, a 43 fotogrammi al secondo.</figcaption></figure>
+        <figure hidden><img src="assets/img/cfdml-api.webp" width="1600" height="929" loading="lazy" decoding="async" alt="Il menu di avvio della versione 8.6 e la documentazione dell’API che risponde sulla porta 8000." data-i18n-attr="alt:cf.g3c"><figcaption data-i18n="cf.g3c">Il menu di avvio della versione 8.6 e la documentazione dell’API che risponde sulla porta 8000.</figcaption></figure>
+        <figure hidden><img src="assets/img/cfdml-paraview.webp" width="1600" height="930" loading="lazy" decoding="async" alt="Pressione nel caso guida pitzDaily di OpenFOAM: calcolato in WSL, 12.225 celle, aperto in ParaView." data-i18n-attr="alt:cf.g4c"><figcaption data-i18n="cf.g4c">Pressione nel caso guida pitzDaily di OpenFOAM: calcolato in WSL, 12.225 celle, aperto in ParaView.</figcaption></figure>
+      </div>
+      <div class="viewer__nav" role="group" aria-label="Schermate" data-i18n-attr="aria-label:cf.nav">
+        <button type="button" aria-pressed="true"><img src="assets/img/cfdml-gesti.webp" width="1600" height="929" loading="lazy" decoding="async" alt=""><span data-i18n="cf.g1">Dal terminale WSL al browser</span></button>
+        <button type="button" aria-pressed="false"><img src="assets/img/cfdml-tubo.webp" width="1600" height="829" loading="lazy" decoding="async" alt=""><span data-i18n="cf.g2">Tubo curvo in 3D</span></button>
+        <button type="button" aria-pressed="false"><img src="assets/img/cfdml-api.webp" width="1600" height="929" loading="lazy" decoding="async" alt=""><span data-i18n="cf.g3">Server di previsione</span></button>
+        <button type="button" aria-pressed="false"><img src="assets/img/cfdml-paraview.webp" width="1600" height="930" loading="lazy" decoding="async" alt=""><span data-i18n="cf.g4">OpenFOAM in ParaView</span></button>
+      </div>
+    </div>
       <figure class="shot shot--wide">
         <picture>
           <source srcset="assets/img/cfdml-wake-dark.webp" media="(prefers-color-scheme: dark)">
@@ -450,7 +484,7 @@
         </picture>
         <figcaption><b data-i18n="cfdml.f3_t">Ottimizzazione topologica SIMP</b><span data-i18n="cfdml.f3_s">Densità del materiale di una mensola 96 × 48 con il 40% di volume. Cedevolezza da 103,4 a 87,5 in 150 iterazioni, senza convergenza piena.</span></figcaption>
       </figure>
-      <p class="shot__note" data-i18n="cfdml.f_note">Immagini generate dagli stessi file della sezione Solver con <code>tools/render-figs.py</code>: nessun ritocco.</p>
+      <p class="shot__note" data-i18n="cfdml.f_note">Tre immagini generate dagli stessi file della sezione Solver con <code>tools/render-figs.py</code>: nessun ritocco.</p>
     </div>
   </article>
 
@@ -960,7 +994,106 @@
 <section id="education" class="section wrap">
   <header class="section__head">
     <h2 data-i18n="edu.title">Formazione e competenze</h2>
+    <p data-i18n="edu.intro">Più di 1.100 ore di corsi in due anni, chiuse con una qualifica EQF 6. Ogni competenza qui sotto ha accanto la sua prova: un progetto da aprire o l’attestato da leggere.</p>
   </header>
+  <div class="deg" data-ct="eqf6" data-short="js.h_eqf6">
+    <button type="button" class="deg__img" data-open="eqf6"><img src="assets/img/cert-eqf6.webp" width="900" height="720" loading="lazy" decoding="async" alt="Certificato di competenze della Regione Emilia-Romagna, qualifica EQF 6, con i dati personali coperti." data-i18n-attr="alt:edu.img"></button>
+    <div>
+      <h3 data-i18n="ct.eqf6">Tecnico di automazione e robotica industriale (EQF 6)</h3>
+      <p class="muted" data-i18n="edu.degree_meta">CNA Formazione Emilia-Romagna · 30/09/2026 · certificato n. 58867/2026 · 500 ore, di cui 160 in azienda</p>
+      <p data-i18n="edu.uc">Percorso specializzato in machine learning, AI e manutenzione predittiva, con docenti di Unimore e dell’Università di Parma. Certifica due unità: dare forma a un sistema di automazione e robotica, e collaudare, qualificare e validare un impianto.</p>
+      <ul class="mods">
+          <li style="--v:0.105"><span data-i18n="mod.0">Lavoro di squadra e comunicazione</span><b>8 h</b><i></i></li>
+          <li style="--v:1.000"><span data-i18n="mod.1">Automazione e sistemi integrati</span><b>76 h</b><i></i></li>
+          <li style="--v:0.513"><span data-i18n="mod.2">Programmazione e simulazione di robot</span><b>39 h</b><i></i></li>
+          <li style="--v:0.842"><span data-i18n="mod.3">Componenti e simulazione</span><b>64 h</b><i></i></li>
+          <li style="--v:1.000"><span data-i18n="mod.4">Progettazione 3D per la robotica</span><b>76 h</b><i></i></li>
+          <li style="--v:0.632"><span data-i18n="mod.5">Cablaggi e protocolli</span><b>48 h</b><i></i></li>
+          <li style="--v:0.618"><span data-i18n="mod.6">Alimentazioni e interfacce</span><b>47 h</b><i></i></li>
+          <li style="--v:0.658"><span data-i18n="mod.7">Diagnosi dei guasti</span><b>50 h</b><i></i></li>
+          <li style="--v:1.000"><span data-i18n="mod.8">Collaudo, taratura e validazione</span><b>76 h</b><i></i></li>
+          <li style="--v:0.211"><span data-i18n="mod.9">Sicurezza e ambiente</span><b>16 h</b><i></i></li>
+      </ul>
+    </div>
+  </div>
+  <figure class="hours">
+    <figcaption><b data-i18n="hr.t">Le ore, una piastra ogni dieci</b><span data-i18n="hr.s">Dieci percorsi in ordine di tempo, dal 2024 al 2026. Tocca una torre per aprire l’attestato.</span></figcaption>
+    <div class="s3d s3d--hours" data-s3d="hours">
+        <canvas tabindex="0" role="img" aria-label="Dieci torri di dischi in fila: la più alta è la qualifica da 500 ore, poi analisi dei dati 200, PLC 168 e automazione 122." data-i18n-attr="aria-label:s3.a_hours"></canvas>
+        <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      </div>
+    <ul class="legend"><li><i class="sw" style="background:var(--s1)"></i><span data-i18n="hr.l1">Automazione</span></li><li><i class="sw" style="background:var(--s2)"></i><span data-i18n="hr.l2">Robotica</span></li><li><i class="sw" style="background:var(--s3)"></i><span data-i18n="hr.l3">Dati e AI</span></li><li><i class="sw" style="background:var(--g3)"></i><span data-i18n="hr.l4">Progettazione ed energia</span></li></ul>
+  </figure>
+  <h3 class="sub" data-i18n="edu.cert_h">Attestati</h3>
+  <ul class="certs">
+    <li data-ct="robr" data-short="js.h_robr">
+      <button type="button" data-open="robr"><img src="assets/img/cert-roba.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Robot industriali, livello avanzato" data-i18n-attr="alt:ct.robr_a"></button>
+      <h4 data-i18n="ct.robr">Robot industriali, livello avanzato</h4>
+      <p class="certs__meta" data-i18n="ct.robr_m">Centro Europeo di Automazione e Robotica, Brescia · 04/2026 · 40 h · EQF 4</p>
+      <p data-i18n="ct.robr_d">Programmazione offline su Kawasaki, linguaggio AS, celle con più macchine, interfaccia PLC-robot su Profinet.</p>
+    </li>
+    <li data-ct="robb" data-short="js.h_robb">
+      <button type="button" data-open="robb"><img src="assets/img/cert-robb.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Robot industriali, livello base" data-i18n-attr="alt:ct.robb_a"></button>
+      <h4 data-i18n="ct.robb">Robot industriali, livello base</h4>
+      <p class="certs__meta" data-i18n="ct.robb_m">Centro Europeo di Automazione e Robotica, Brescia · 05/2025 · 40 h · EQF 4</p>
+      <p data-i18n="ct.robb_d">Cinematica, traiettorie, sensori ed encoder, prese e depositi, messa in servizio.</p>
+    </li>
+    <li data-ct="plc" data-short="js.h_plc">
+      <button type="button" data-open="plc"><img src="assets/img/cert-plc.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Automazione e programmazione PLC" data-i18n-attr="alt:ct.plc_a"></button>
+      <h4 data-i18n="ct.plc">Automazione e programmazione PLC</h4>
+      <p class="certs__meta" data-i18n="ct.plc_m">Eurointerim, Forma.Temp · 12/2025 · 168 h</p>
+      <p data-i18n="ct.plc_d">24 ore di elettrotecnica e schemi, 48 di logica e architettura PLC, 88 di programmazione avanzata.</p>
+    </li>
+    <li data-ct="data" data-short="js.h_data">
+      <button type="button" data-open="data"><img src="assets/img/cert-data.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Data Analyst con Excel e Python" data-i18n-attr="alt:ct.data_a"></button>
+      <h4 data-i18n="ct.data">Data Analyst con Excel e Python</h4>
+      <p class="certs__meta" data-i18n="ct.data_m">Oasi Lavoro, Forma.Temp · 12/2025 · 200 h</p>
+      <p data-i18n="ct.data_d">Pulizia, struttura, analisi e grafici dei dati con pandas, NumPy ed Excel avanzato.</p>
+    </li>
+    <li data-ct="ial" data-short="js.h_ial">
+      <button type="button" data-open="ial"><img src="assets/img/cert-ial.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Automazione e sistemi robotizzati" data-i18n-attr="alt:ct.ial_a"></button>
+      <h4 data-i18n="ct.ial">Automazione e sistemi robotizzati</h4>
+      <p class="certs__meta" data-i18n="ct.ial_m">IAL Emilia-Romagna, Modena · 02/2025 · 122 h su 800</p>
+      <p data-i18n="ct.ial_d">Percorso parziale: elettrotecnica, impianti industriali, pneumatica, PLC-HMI, azionamenti.</p>
+    </li>
+    <li data-ct="cad" data-short="js.h_cad">
+      <button type="button" data-open="cad"><img src="assets/img/cert-cad.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: CAD e progettazione meccanica" data-i18n-attr="alt:ct.cad_a"></button>
+      <h4 data-i18n="ct.cad">CAD e progettazione meccanica</h4>
+      <p class="certs__meta" data-i18n="ct.cad_m">Sicurform Italia, Mirandola · 12/2025 · 24 h</p>
+      <p data-i18n="ct.cad_d">Disegno tecnico, organi di collegamento, lavorazioni, progettazione 3D dall’assieme al pezzo.</p>
+    </li>
+    <li data-ct="on1" data-short="js.h_on1">
+      <button type="button" data-open="on1"><img src="assets/img/cert-on1.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Onshape: CAD parametrico" data-i18n-attr="alt:ct.on1_a"></button>
+      <h4 data-i18n="ct.on1">Onshape: CAD parametrico</h4>
+      <p class="certs__meta" data-i18n="ct.on1_m">Onshape by PTC · 12/2025</p>
+      <p data-i18n="ct.on1_d">Modellazione parametrica basata su feature.</p>
+    </li>
+    <li data-ct="on2" data-short="js.h_on2">
+      <button type="button" data-open="on2"><img src="assets/img/cert-on2.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Onshape Enterprise: rilasci" data-i18n-attr="alt:ct.on2_a"></button>
+      <h4 data-i18n="ct.on2">Onshape Enterprise: rilasci</h4>
+      <p class="certs__meta" data-i18n="ct.on2_m">Onshape by PTC · 12/2025</p>
+      <p data-i18n="ct.on2_d">Flussi personalizzati per approvare e rilasciare le revisioni di un progetto.</p>
+    </li>
+    <li data-ct="ener" data-short="js.h_ener">
+      <button type="button" data-open="ener"><img src="assets/img/cert-ener.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Audit energetico" data-i18n-attr="alt:ct.ener_a"></button>
+      <h4 data-i18n="ct.ener">Audit energetico</h4>
+      <p class="certs__meta" data-i18n="ct.ener_m">Ferrarilearn, Parma · 03/2026 · 24 h</p>
+      <p data-i18n="ct.ener_d">UNI CEI EN 16247, indicatori di prestazione, impianti termici, ISO 50001, valutazione economica.</p>
+    </li>
+    <li data-ct="i40" data-short="js.h_i40">
+      <button type="button" data-open="i40"><img src="assets/img/cert-i40.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Industria 4.0 e digitalizzazione" data-i18n-attr="alt:ct.i40_a"></button>
+      <h4 data-i18n="ct.i40">Industria 4.0 e digitalizzazione</h4>
+      <p class="certs__meta" data-i18n="ct.i40_m">Form Industria Emilia-Romagna · 02/2026 · 24 h</p>
+      <p data-i18n="ct.i40_d">Strumenti di AI in azienda, tecnologie digitali integrate nella produzione.</p>
+    </li>
+    <li data-ct="caio" data-short="js.h_caio">
+      <button type="button" data-open="caio"><img src="assets/img/cert-caio.webp" width="900" height="720" loading="lazy" decoding="async" alt="Attestato: Chief AI Officer" data-i18n-attr="alt:ct.caio_a"></button>
+      <h4 data-i18n="ct.caio">Chief AI Officer</h4>
+      <p class="certs__meta" data-i18n="ct.caio_m">School of AI, Udemy · 10/2026 · 10 h</p>
+      <p data-i18n="ct.caio_d">Corso online su come portare l’AI in un’azienda.</p>
+    </li>
+  </ul>
+  <p class="certs__note" data-i18n="edu.safe">Sicurezza sul lavoro, D.Lgs. 81/08: formazione generale 4 ore e specifica a rischio alto 12 ore. Su ogni immagine ho coperto i dati personali; gli originali completi sono disponibili su richiesta.</p>
   <figure class="robot">
     <div class="s3d s3d--wide" data-s3d="robot">
       <canvas tabindex="0" role="img" aria-label="Un robot industriale a braccio prende un pezzo da un banco blu e lo posa su un banco verde." data-i18n-attr="aria-label:s3.a_robot"></canvas>
@@ -968,44 +1101,68 @@
     </div>
     <figcaption class="lead" data-i18n="rb.cap">Vengo da qui: PLC Siemens e Omron, robot Kawasaki, linee vere. Il braccio calcola da solo gli angoli di spalla e gomito per arrivare al pezzo.</figcaption>
   </figure>
-  <div class="cols">
-    <div>
-      <h3 class="sub" data-i18n="edu.degree_h">Formazione</h3>
-      <p class="strong" data-i18n="edu.degree">Tecnico per l’automazione e la robotica: machine learning, AI e manutenzione predittiva (EQF 6)</p>
-      <p class="muted" data-i18n="edu.degree_meta">2026 · CNA Formazione Emilia-Romagna · attestato n. 58867/2026 · docenti Unimore e Università di Parma · protocolli industriali, cybersecurity OT, messa in servizio</p>
-      <h3 class="sub" data-i18n="edu.cert_h">Certificazioni</h3>
-      <ul class="plain">
-        <li data-i18n="edu.c1">Data Analyst: Excel e Python</li>
-        <li data-i18n="edu.c2">Automazione e PLC: Siemens, Omron</li>
-        <li data-i18n="edu.c3">Robot Kawasaki, base e avanzato (EQF 4)</li>
-        <li data-i18n="edu.c4">Diagnosi energetica: UNI EN 16247</li>
-        <li data-i18n="edu.c5">Industria 4.0 e digitalizzazione</li>
-        <li data-i18n="edu.c6">Onshape Academy e CAD 3D</li>
-        <li data-i18n="edu.c8">Sicurezza sul lavoro: D.Lgs. 81/08</li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="sub" data-i18n="skills.h">Competenze</h3>
-      <dl class="skills">
-        <dt data-i18n="skills.a_t">Sistemi agentici e LLM</dt>
-        <dd data-i18n="skills.a">tool use, MCP, orchestrazione multi-agente, routing e fallback, RAG ibrido e sua valutazione, modelli locali con Ollama; sviluppo AI-native con Claude Code</dd>
-        <dt data-i18n="skills.b_t">Physics-ML e simulazione</dt>
-        <dd data-i18n="skills.b">PINN, FNO, DeepONet, validazione su soluzioni esatte, OpenFOAM, PyTorch</dd>
-        <dt data-i18n="skills.c_t">Controllo ed embedded</dt>
-        <dd data-i18n="skills.c">FOC, SVPWM, MTPA, STM32 in C, PLECS, RT Box 3, hardware-in-the-loop</dd>
-        <dt data-i18n="skills.f_t">Circuiti e motori elettrici</dt>
-        <dd data-i18n="skills.f">analisi nodale modificata, Newton-Raphson, modelli di semiconduttori, mappe di efficienza, dimensionamento IEC e NEMA</dd>
-        <dt data-i18n="skills.g_t">Visione, edge e prodotto</dt>
-        <dd data-i18n="skills.g">MobileNetV3, quantizzazione INT8, TensorFlow Lite; React, FastAPI, PWA offline-first, WebGL2</dd>
-        <dt data-i18n="skills.d_t">OT/IT e sicurezza</dt>
-        <dd data-i18n="skills.d">PLC Siemens (TIA Portal) e Omron, robot Kawasaki, Profinet, MQTT, OPC UA, ROS 2; IDS, SIEM, monitoraggio ICS passivo</dd>
-        <dt data-i18n="skills.e_t">Linguaggi</dt>
-        <dd>Python, C, C++, TypeScript, Node.js, Go, Rust, Julia, SQL</dd>
-      </dl>
-      <h3 class="sub" data-i18n="lang.h">Lingue</h3>
-      <p data-i18n="lang.list">Italiano e arabo madrelingua · inglese C1 · francese B2</p>
+  <h3 class="sub" data-i18n="skills.h">Competenze</h3>
+  <div class="sk">
+    <figure>
+      <div class="s3d s3d--graph" data-s3d="graph">
+        <canvas tabindex="0" role="img" aria-label="Grafo in 3D: le competenze al centro, i progetti attorno come blocchi, gli attestati in alto come fogli. I fili accesi mostrano le prove della competenza scelta." data-i18n-attr="aria-label:s3.a_graph"></canvas>
+        <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      </div>
+      <ul class="legend"><li><i class="sw" style="background:var(--s1)"></i><span data-i18n="sk.l1">Progetti</span></li><li><i class="sw" style="background:var(--s3)"></i><span data-i18n="sk.l2">Attestati</span></li></ul>
+    </figure>
+    <div class="sk__list">
+      <details data-sk="0" data-p="raw" data-c="eqf6 robr robb plc ial" open>
+        <summary><span data-i18n="skills.h_t">Automazione e robotica</span></summary>
+        <p data-i18n="skills.h">PLC Siemens (TIA Portal) e Omron (Sysmac Studio), linguaggi Ladder, ST e FBD, robot Kawasaki, messa in servizio, collaudo e diagnosi dei guasti</p>
+        <ul class="proofs"><li><a href="#raw" data-i18n="cap.p_raw">Trazione 30 kW, STM32 e RT Box</a></li><li><button type="button" data-open="eqf6" data-i18n="ct.eqf6">Qualifica EQF 6</button></li><li><button type="button" data-open="robr" data-i18n="ct.robr">Robot industriali, livello avanzato</button></li><li><button type="button" data-open="robb" data-i18n="ct.robb">Robot industriali, livello base</button></li><li><button type="button" data-open="plc" data-i18n="ct.plc">Automazione e programmazione PLC</button></li><li><button type="button" data-open="ial" data-i18n="ct.ial">Automazione e sistemi robotizzati</button></li></ul>
+      </details>
+      <details data-sk="1" data-p="raw motorlab mecai" data-c="plc ial">
+        <summary><span data-i18n="skills.c_t">Controllo ed embedded</span></summary>
+        <p data-i18n="skills.c">FOC, SVPWM, MTPA, STM32 in C, PLECS, RT Box 3, hardware-in-the-loop</p>
+        <ul class="proofs"><li><a href="#raw" data-i18n="cap.p_raw">Trazione 30 kW, STM32 e RT Box</a></li><li><a href="#motorlab" data-i18n="cap.p_motorlab">Suite motori e gemello digitale</a></li><li><a href="#mecai">MeCAI-Forge</a></li><li><button type="button" data-open="plc" data-i18n="ct.plc">Automazione e programmazione PLC</button></li><li><button type="button" data-open="ial" data-i18n="ct.ial">Automazione e sistemi robotizzati</button></li></ul>
+      </details>
+      <details data-sk="2" data-p="nexus motorlab raw" data-c="plc ial">
+        <summary><span data-i18n="skills.f_t">Circuiti e motori elettrici</span></summary>
+        <p data-i18n="skills.f">analisi nodale modificata, Newton-Raphson, modelli di semiconduttori, mappe di efficienza, dimensionamento IEC e NEMA</p>
+        <ul class="proofs"><li><a href="#nexus">NEXUS Cockpit</a></li><li><a href="#motorlab" data-i18n="cap.p_motorlab">Suite motori e gemello digitale</a></li><li><a href="#raw" data-i18n="cap.p_raw">Trazione 30 kW, STM32 e RT Box</a></li><li><button type="button" data-open="plc" data-i18n="ct.plc">Automazione e programmazione PLC</button></li><li><button type="button" data-open="ial" data-i18n="ct.ial">Automazione e sistemi robotizzati</button></li></ul>
+      </details>
+      <details data-sk="3" data-p="cfdml psb nexus" data-c="eqf6">
+        <summary><span data-i18n="skills.b_t">Physics-ML e simulazione</span></summary>
+        <p data-i18n="skills.b">PINN, FNO, DeepONet, validazione su soluzioni esatte, OpenFOAM, PyTorch</p>
+        <ul class="proofs"><li><a href="#cfdml">CFDML Enterprise</a></li><li><a href="#psb">physics-surrogate-benchmarks</a></li><li><a href="#nexus">NEXUS Cockpit</a></li><li><button type="button" data-open="eqf6" data-i18n="ct.eqf6">Qualifica EQF 6</button></li></ul>
+      </details>
+      <details data-sk="4" data-p="devforge rag finops" data-c="caio">
+        <summary><span data-i18n="skills.a_t">Sistemi agentici e LLM</span></summary>
+        <p data-i18n="skills.a">tool use, MCP, orchestrazione multi-agente, routing e fallback, RAG ibrido e sua valutazione, modelli locali con Ollama; sviluppo AI-native con Claude Code</p>
+        <ul class="proofs"><li><a href="#devforge">DevForge / Nexus Omega</a></li><li><a href="#rag">hybrid-rag-mcp</a></li><li><a href="#finops">agent-finops-router</a></li><li><button type="button" data-open="caio" data-i18n="ct.caio">Chief AI Officer</button></li></ul>
+      </details>
+      <details data-sk="5" data-p="vision mecai spazio macelleria fashion" data-c="">
+        <summary><span data-i18n="skills.g_t">Visione, edge e prodotto</span></summary>
+        <p data-i18n="skills.g">MobileNetV3, quantizzazione INT8, TensorFlow Lite; React, FastAPI, PWA offline-first, WebGL2</p>
+        <ul class="proofs"><li><a href="#vision" data-i18n="cap.p_vision">Controllo qualità biscotti</a></li><li><a href="#mecai">MeCAI-Forge</a></li><li><a href="#spazio">SPAZIO</a></li><li><a href="#macelleria">Macelleria Pro</a></li><li><a href="#fashion">Fashion Social AI</a></li></ul>
+      </details>
+      <details data-sk="6" data-p="aegis charger" data-c="eqf6 robr">
+        <summary><span data-i18n="skills.d_t">OT/IT e sicurezza</span></summary>
+        <p data-i18n="skills.d">Profinet, MQTT, OPC UA, ROS 2; IDS, SIEM, monitoraggio passivo delle reti industriali, registri a prova di manomissione</p>
+        <ul class="proofs"><li><a href="#aegis">Cybersecurity-AEGIS</a></li><li><a href="#charger">charger_monitor</a></li><li><button type="button" data-open="eqf6" data-i18n="ct.eqf6">Qualifica EQF 6</button></li><li><button type="button" data-open="robr" data-i18n="ct.robr">Robot industriali, livello avanzato</button></li></ul>
+      </details>
+      <details data-sk="7" data-p="motorlab spazio" data-c="cad on1 on2 ener">
+        <summary><span data-i18n="skills.j_t">CAD, progettazione ed energia</span></summary>
+        <p data-i18n="skills.j">Onshape parametrico e gestione dei rilasci, disegno tecnico, CAD generati dal codice, arredo e misura in 3D, diagnosi energetica</p>
+        <ul class="proofs"><li><a href="#motorlab" data-i18n="cap.p_motorlab">Suite motori e gemello digitale</a></li><li><a href="#spazio">SPAZIO</a></li><li><button type="button" data-open="cad" data-i18n="ct.cad">CAD e progettazione meccanica</button></li><li><button type="button" data-open="on1" data-i18n="ct.on1">Onshape: CAD parametrico</button></li><li><button type="button" data-open="on2" data-i18n="ct.on2">Onshape Enterprise: rilasci</button></li><li><button type="button" data-open="ener" data-i18n="ct.ener">Audit energetico</button></li></ul>
+      </details>
+      <details data-sk="8" data-p="macelleria fashion finops" data-c="data i40">
+        <summary><span data-i18n="skills.k_t">Dati e gestionali</span></summary>
+        <p data-i18n="skills.k">pandas, NumPy, SQL, Excel avanzato, cruscotti; gestione di magazzino e scadenze</p>
+        <ul class="proofs"><li><a href="#macelleria">Macelleria Pro</a></li><li><a href="#fashion">Fashion Social AI</a></li><li><a href="#finops">agent-finops-router</a></li><li><button type="button" data-open="data" data-i18n="ct.data">Data Analyst con Excel e Python</button></li><li><button type="button" data-open="i40" data-i18n="ct.i40">Industria 4.0 e digitalizzazione</button></li></ul>
+      </details>
     </div>
   </div>
+  <dl class="langs">
+    <div><dt data-i18n="skills.e_t">Linguaggi</dt><dd>Python, C, C++, TypeScript, Node.js, Go, Rust, Julia, SQL</dd></div>
+    <div><dt data-i18n="lang.h">Lingue</dt><dd data-i18n="lang.list">Italiano e arabo madrelingua · inglese C1 · francese B2</dd></div>
+  </dl>
+  <dialog id="cert-view" class="certv" aria-label="Attestato" data-i18n-attr="aria-label:ct.view"><button type="button" aria-label="Chiudi" data-i18n-attr="aria-label:ct.close">×</button><img src="assets/img/cert-eqf6.webp" width="900" height="720" loading="lazy" alt=""><p></p></dialog>
 </section>
 
 <section id="contact" class="section wrap contact">
