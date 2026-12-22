@@ -126,7 +126,7 @@
   if (root.document) { root.GLR = GLR; return; }
   var R = null, oc;
   root.onmessage = function (e) {
-    var m = e.data;
+    var m = e.data; if (m === 'hi') return root.postMessage('hi');
     if (m.t === 'init') {
       try { oc = new OffscreenCanvas(16, 16); R = GLR(oc, false); oc.addEventListener('webglcontextlost', function () { root.postMessage({ t: 'lost' }); }); root.postMessage({ t: 'ok', soft: R.soft }); } catch (x) { root.postMessage({ t: 'no' }); }
     } else if (m.t === 'cad') R.cad(m); else if (m.t === 'f') { R.frame(m); var b = oc.transferToImageBitmap(); root.postMessage({ t: 'f', id: m.id, bmp: b, buf: m.buf }, [b, m.buf.buffer]); }

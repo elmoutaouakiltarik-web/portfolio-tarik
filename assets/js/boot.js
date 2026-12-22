@@ -2,12 +2,20 @@
    si avvia un file alla volta, nei momenti in cui il browser è libero: così il primo scorrimento non trova code. */
 (function () {
   'use strict';
-  var V = '?v=20261231a', D = (window.ROOT || '') + 'assets/js/', doc = document, moved = false, quiet = [], still = 0;
+  var V = '?v=20270101a', D = (window.ROOT || '') + 'assets/js/', doc = document, moved = false, quiet = [], still = 0;
   var LIST = ['systems', 'scenes3d', 'bench', 'agent', 'charts', 'proof', 'nexus', 'brain', 'three-d', 'engine3d', 'lab', 'pinn', 'wing', 'purdue', 'plc'];
   var idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 120 }); } : function (f) { setTimeout(f, 16); };
   /* attrezzi comuni: lavoro a fette, avvio in vicinanza dello schermo, shader compilati senza aspettarli */
   window.__u = {
     idle: idle,
+    /* un worker dai file del sito; se la finestra è isolata e lo rifiuta, si passa dal suo testo. Risponde null se non si può */
+    worker: function (name, cb) {
+      var url = D + name + '.js' + V, done = false, tried = false, w = null; if (!window.Worker) return cb(null);
+      function end(x) { if (!done) { done = true; clearTimeout(late); cb(x); } }
+      function open(u) { try { w = new Worker(u); } catch (e) { return blob(); } w.onerror = function (e) { if (e.preventDefault) e.preventDefault(); if (!done) { w.terminate(); blob(); } }; w.onmessage = function (e) { if (e.data === 'hi') { w.onerror = w.onmessage = null; end(w); } }; w.postMessage('hi'); }
+      function blob() { if (tried) return end(null); tried = true; fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { open(URL.createObjectURL(new Blob([t], { type: 'text/javascript' }))); }).catch(function () { end(null); }); }
+      var late = setTimeout(function () { if (w) w.terminate(); end(null); }, 6000); open(url);
+    },
     slices: function (fns) { (function go() { var g = fns.shift(); if (g) { g(); idle(go); } })(); },
     near: function (el, fn, m) { if (!('IntersectionObserver' in window)) return idle(fn); new IntersectionObserver(function (e, io) { if (e[e.length - 1].isIntersecting) { io.disconnect(); idle(fn); } }, { rootMargin: (m || 1400) + 'px 0px' }).observe(el); },
     /* come near, ma parte prima se il lettore è fermo: così la preparazione non cade a metà di uno scorrimento */
@@ -26,13 +34,13 @@
         g.canvas = { get width() { return W; }, set width(v) { W = v; g.size(W, H); }, get height() { return H; }, set height(v) { H = v; g.size(W, H); } }; return g;
       }
       if (!window.Worker || !cv.transferControlToOffscreen) return real();
-      try {
-        w = new Worker(D + 'glr.js' + V); var late = setTimeout(real, 4000); w.onerror = function (e) { if (e.preventDefault) e.preventDefault(); clearTimeout(late); real(); };
+      window.__u.worker('glr', function (x) {
+        if (!x) return real(); w = x; done = true; w.onerror = function (e) { if (e.preventDefault) e.preventDefault(); };
         w.onmessage = function (e) {
-          if (e.data === 'hi' && !done) { done = true; clearTimeout(late); var o = cv.transferControlToOffscreen(); w.postMessage({ cv: o, opt: opt }, [o]); } else if (e.data === 'ok') cb(remote());
-          else if (e.data === 'drew') open--; else if (e.data === 'no' || e.data === 'lost') cv.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
-        }; w.postMessage('hi');
-      } catch (e) { real(); }
+          if (e.data === 'ok') cb(remote()); else if (e.data === 'drew') open--; else if (e.data === 'no' || e.data === 'lost') cv.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
+        };
+        var o = cv.transferControlToOffscreen(); w.postMessage({ cv: o, opt: opt }, [o]);
+      });
     },
     program: function (gl, vs, fs, ok, bad) {
       var x = gl.getExtension('KHR_parallel_shader_compile'), p = gl.createProgram(); [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (s) { var h = gl.createShader(s[0]); gl.shaderSource(h, s[1]); gl.compileShader(h); gl.attachShader(p, h); }); gl.linkProgram(p); gl.flush();

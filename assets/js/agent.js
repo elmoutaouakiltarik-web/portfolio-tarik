@@ -93,7 +93,7 @@
     yes.addEventListener('click', function () { done = true; state(); }); more.addEventListener('click', function () { mg = 0.25; draw(); });
     copy.addEventListener('click', function () { try { root.navigator.clipboard.writeText(report()).then(function () { copy.textContent = T('js.ag_copied'); setTimeout(function () { copy.textContent = T('js.ag_copy'); }, 1800); }, function () {}); } catch (e) { /* senza permesso non si copia */ } });
     doc.addEventListener('langchange', draw);
-    function get() { fetch((root.ROOT || '') + 'assets/data/motor-maps.json?v=20261231a').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { for (var k in d) d[k].g = root.MMAP.grid(d[k]); D = d; load(0); }).catch(function () { ui.classList.add('is-off'); }); }
+    function get() { fetch((root.ROOT || '') + 'assets/data/motor-maps.json?v=20270101a').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { for (var k in d) d[k].g = root.MMAP.grid(d[k]); D = d; load(0); }).catch(function () { ui.classList.add('is-off'); }); }
     if ('IntersectionObserver' in root) new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); get(); } }, { rootMargin: '700px' }).observe(ui); else get();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();

@@ -364,7 +364,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = (window.ROOT || '') + 'assets/js/lang/' + lang + '.js?v=20261231a';
+    s.src = (window.ROOT || '') + 'assets/js/lang/' + lang + '.js?v=20270101a';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

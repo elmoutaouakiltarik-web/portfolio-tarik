@@ -157,7 +157,7 @@
 
   if (!self.document) {                                                  /* nel worker */
     var C = null; self.onmessage = function (e) {
-      var m = e.data; if (m.t !== 'init') { if (C) C(m); return; }
+      var m = e.data; if (m === 'hi') return self.postMessage('hi'); if (m.t !== 'init') { if (C) C(m); return; }
       try { C = Core(m.cv, m.small, self.requestAnimationFrame ? function (f) { return self.requestAnimationFrame(f); } : function (f) { return setTimeout(function () { f(performance.now()); }, 16); }, function () { self.postMessage('lost'); }); self.postMessage('ok'); } catch (x) { self.postMessage('no'); }
     }; return;
   }
@@ -167,18 +167,20 @@
   var badge = doc.querySelector('.bgflow-badge'), btns = [].slice.call(doc.querySelectorAll('.bgflow-badge__btn, .look__pause')), txt = badge && badge.querySelector('.bgflow-badge__name'), t = function (k) { return self.I18N ? self.I18N.t(k) : k; };
   function css(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
-  var mode = 'field', on = false, paused = false, send = null, sec = 'main', SRC = (self.ROOT || '') + 'assets/js/field.js?v=20261231a', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20261231a';
+  var mode = 'field', on = false, paused = false, send = null, sec = 'main', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20270101a';
   function dead() { on = false; send = null; cv.hidden = true; root.classList.add('no-bgflow'); if (badge) badge.hidden = true; }
   function local() { try { var n = cv.cloneNode(false); cv.replaceWith(n); cv = n; send = Core(cv, innerWidth < 760, function (f) { return doc.hidden ? 0 : requestAnimationFrame(f); }, dead); all(); } catch (e) { dead(); } }
   function init() {
     if (send) return; send = function () {};
+    var n = 0, m = doc.querySelector('.motor'); (function wait() { if (n++ < 30 && m && !m.classList.contains('is-drawn') && !root.classList.contains('no-motor')) return setTimeout(wait, 60); light(); })();
+  }
+  function light() {
     if (!self.Worker || !cv.transferControlToOffscreen) return local();
-    try {
-      var w = new Worker(SRC), ok = false, bad = function () { if (ok) return; ok = true; w.terminate(); local(); }, late = setTimeout(bad, 6000);
-      w.onerror = function (e) { if (e.preventDefault) e.preventDefault(); bad(); };
-      w.onmessage = function (e) { clearTimeout(late); if (e.data === 'ok') { ok = true; send = function (m) { w.postMessage(m); }; all(); } else if (e.data === 'no') bad(); else dead(); };
-      var o = cv.transferControlToOffscreen(); w.postMessage({ t: 'init', cv: o, small: innerWidth < 760 }, [o]);
-    } catch (e) { local(); }
+    self.__u.worker('field', function (w) {
+      if (!w) return local(); var o = cv.transferControlToOffscreen();
+      w.onmessage = function (e) { if (e.data === 'ok') { send = function (m) { w.postMessage(m); }; all(); } else dead(); };
+      w.postMessage({ t: 'init', cv: o, small: innerWidth < 760 }, [o]);
+    });
   }
   function colors() { if (send) send({ t: 'col', c: [].concat(rgb(css('--s1')), rgb(css('--s2')), rgb(css('--s3')), rgb(css('--ink'))), dark: !!(self.isDark && self.isDark()) }); }
   function size() { if (send) send({ t: 'size', w: innerWidth, h: innerHeight, dpr: self.devicePixelRatio || 1 }); }

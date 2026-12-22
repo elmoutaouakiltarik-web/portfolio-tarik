@@ -80,7 +80,7 @@
     var t0 = performance.now(), o = solve(q.m, 0.4, q.th, q.a), ms = performance.now() - t0, i; if (!pts) { pts = {}; for (i = -6; i <= 12; i += 3) pts[i] = solve(q.m, 0.4, q.th, i).cl; }
     t0 = performance.now(); solve(q.m, 0.4, q.th, q.a); ms = Math.min(ms, performance.now() - t0); o.lines = lines(o); return { o: o, pts: pts, ms: ms, m: q.m, th: q.th, a: q.a };
   }
-  if (!root.document) { var pk = '', pp = null; root.onmessage = function (e) { var k = e.data.m + '|' + e.data.th, w = work(e.data, k === pk ? pp : null); pk = k; pp = w.pts; root.postMessage(w); }; return; }
+  if (!root.document) { var pk = '', pp = null; root.onmessage = function (e) { if (e.data === 'hi') return root.postMessage('hi'); var k = e.data.m + '|' + e.data.th, w = work(e.data, k === pk ? pp : null); pk = k; pp = w.pts; root.postMessage(w); }; return; }
 
   /* ---- pagina ----------------------------------------------------------------------------------- */
   var doc = document, t = function (k) { return root.I18N ? root.I18N.t(k) : k; }, f = function (n, d) { return root.I18N ? root.I18N.fmt(n, d) : n.toFixed(d); };
@@ -105,9 +105,9 @@
     var R = null, wk = null, busy = false, again = false, netms = 0;
     function got(w) { busy = false; R = w; draw(); if (again) { again = false; ask(); } }
     function ask() { if (!W) return; if (busy) { again = true; return; } busy = true; var q = { m: inp[0].value / 100, th: inp[1].value / 100, a: +inp[2].value }; if (wk) wk.postMessage(q); else setTimeout(function () { got(work(q)); }, 0); }
-    try { wk = new Worker((root.ROOT || '') + 'assets/js/wing.js?v=20261231a'); wk.onmessage = function (e) { got(e.data); }; wk.onerror = function (e) { if (e.preventDefault) e.preventDefault(); wk = null; busy = false; ask(); }; } catch (e) { wk = null; }
+    root.__u.worker('wing', function (w) { if (!w) return; wk = w; wk.onmessage = function (e) { got(e.data); }; });
     inp.forEach(function (i) { i.addEventListener('input', ask); }); doc.addEventListener('langchange', draw);
-    function go() { if (seen) return; seen = true; fetch((window.ROOT || '') + 'assets/data/wing-net.bin?v=20261231a').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { load(b); ask(); }).catch(function () { host.closest('figure').hidden = true; }); }
+    function go() { if (seen) return; seen = true; fetch((window.ROOT || '') + 'assets/data/wing-net.bin?v=20270101a').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { load(b); ask(); }).catch(function () { host.closest('figure').hidden = true; }); }
     if ('IntersectionObserver' in root) new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '900px' }).observe(host); else go();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();

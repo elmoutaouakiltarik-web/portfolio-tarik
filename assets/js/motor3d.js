@@ -41,7 +41,7 @@
   }
   if (typeof module !== 'undefined' && module.exports) { module.exports = { solve: solve, limitTorque: limitTorque, MAP: MAP, NT: NT, NS: NS }; return; }
 
-  var doc = root.document, SRC = (root.ROOT || '') + 'assets/js/motor3d.js?v=20261231a', reduced = root.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doc = root.document, reduced = root.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t = function (k) { return root.I18N ? root.I18N.t(k) : k; };
   var f = function (n, d) { return root.I18N ? root.I18N.fmt(n, d) : n.toFixed(d); };
   function sg(n) { return (n < -0.5 ? '−' : '') + f(Math.abs(n), 0); }
@@ -262,7 +262,7 @@
   }
   if (!doc) {
     var D = null, next = null, wait = false; root.onmessage = function (e) {
-      var m = e.data; if (m.cv) { try { D = Motor(m.cv); m.cv.addEventListener('webglcontextlost', function () { root.postMessage({ t: 'lost' }); }); root.postMessage({ t: 'ok', soft: D.soft }); } catch (x) { root.postMessage({ t: 'no' }); } return; }
+      var m = e.data; if (m === 'hi') return root.postMessage('hi'); if (m.cv) { try { D = Motor(m.cv); m.cv.addEventListener('webglcontextlost', function () { root.postMessage({ t: 'lost' }); }); root.postMessage({ t: 'ok', soft: D.soft }); } catch (x) { root.postMessage({ t: 'no' }); } return; }
       /* si disegna solo lo stato più recente: niente coda se la scheda video è lenta */
       next = m; if (!wait && D) { wait = true; var f = function () { wait = false; D(next); }; if (root.requestAnimationFrame) root.requestAnimationFrame(f); else setTimeout(f, 0); }
     }; return;
@@ -275,15 +275,14 @@
     var sN = con.querySelector('[data-in="n"]'), sT = con.querySelector('[data-in="t"]'), sX = con.querySelector('[data-in="x"]'), play = con.querySelector('.bench__play');
     var send = null, seenS = true, seenC = true, geom = null, beat = 0, half = 1;
     function dead() { doc.documentElement.classList.add('no-motor'); st.playing = false; send = function () {}; }
-    function local() { try { var n = cv.cloneNode(false); cv.replaceWith(n); cv = n; var d = Motor(cv); if (d.soft) { QL = 0.5; half = 2; } send = d; n.addEventListener('webglcontextlost', function (e) { e.preventDefault(); dead(); }); draw(); } catch (e) { dead(); } }
+    function local() { try { var n = cv.cloneNode(false); cv.replaceWith(n); cv = n; var d = Motor(cv); if (d.soft) { QL = 0.5; half = 2; } send = d; host.classList.add('is-drawn'); n.addEventListener('webglcontextlost', function (e) { e.preventDefault(); dead(); }); draw(); } catch (e) { dead(); } }
     function engine() {
       if (!root.Worker || !cv.transferControlToOffscreen) return local();
-      try {
-        var w = new Worker(SRC), ok = false, bad = function () { if (ok) return; ok = true; w.terminate(); local(); }, late = setTimeout(bad, 6000);
-        w.onerror = function (e) { if (e.preventDefault) e.preventDefault(); bad(); };
-        w.onmessage = function (e) { clearTimeout(late); if (e.data.t === 'ok') { ok = true; if (e.data.soft) { QL = 0.5; half = 2; } send = function (m) { w.postMessage(m); }; size(); draw(); host.classList.add('is-drawn'); } else if (e.data.t === 'no') bad(); else dead(); };
-        var o = cv.transferControlToOffscreen(); w.postMessage({ cv: o }, [o]);
-      } catch (e) { local(); }
+      root.__u.worker('motor3d', function (w) {
+        if (!w) return local(); var o = cv.transferControlToOffscreen();
+        w.onmessage = function (e) { if (e.data.t === 'ok') { if (e.data.soft) { QL = 0.5; half = 2; } send = function (m) { w.postMessage(m); }; size(); draw(); host.classList.add('is-drawn'); } else dead(); };
+        w.postMessage({ cv: o }, [o]);
+      });
     }
 
     var HOME = { yaw: 0.66, pitch: 0.3 }, view = { yaw: HOME.yaw, pitch: HOME.pitch };
