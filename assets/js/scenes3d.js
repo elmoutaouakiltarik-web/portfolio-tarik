@@ -6,7 +6,7 @@
   'use strict';
   var doc = document, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
-  var V = '?v=20261228a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
+  var V = '?v=20261229a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
   function css(n) { return getComputedStyle(doc.documentElement).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -573,20 +573,14 @@
     });
   } };
 
-  /* annuncio di lavoro: ogni requisito è un mattoncino che cade sul vassoio del suo esito (stato scritto da match.js) */
-  S.match = { asp: 2.05, cam: [0.06, 0.5, 10.4], at: [0.35, 0.62, 0], hero: 8, hot: 0.05, view: function (s) { return { at: [0.35, 0.62, 0], k: s.w < 420 ? 0.9 : 1 }; }, draw: function (g, T, s) {
-    var d = LS('match', null); if (!d) return; if (s.mid !== d.id) { s.mid = d.id; s.mt0 = T; } var t0 = T - s.mt0, col = [C.s3, C.s2, mix3(C.steel, C.floor, 0.35)], W = [3.5, 2.05, 2.05], X = [-2.15, 1.0, 3.3], n = 0; s.hit = []; var flat = [];
-    g.add('box', [0.35, 0.02, 0], [7.6, 0.04, 2.5], mix3(C.floor, C.steel, 0.2), { r: 0.7 });
-    d.g.forEach(function (list, j) {
-      g.add('box', [X[j], 0.09, 0], [W[j], 0.1, 2.05], C.dark, SAT); g.add('box', [X[j], 0.15, 1.0], [W[j], 0.05, 0.05], col[j], { e: 0.35 });
-      var per = j ? 2 : 4, rows = 2, top = 0.15;
-      list.forEach(function (nm, i) {
-        var lay = Math.floor(i / (per * rows)), q = i % (per * rows), cx = q % per, cz = Math.floor(q / per), k = s.play ? clamp((t0 - 0.25 - n * 0.075) * 2.4, 0, 1) : 1, hv = s.hv === flat.length ? 1 : 0; n++;
-        var fall = (1 - k) * (1 - k) * 2.6, x = X[j] + (cx - (per - 1) / 2) * 0.84, z = (cz - 0.5) * 0.9, y = 0.36 + lay * 0.42 + fall + hv * 0.16; if (k > 0.01) g.add('box', [x, y, z], [0.74, 0.36, 0.76], mix3(col[j], C.white, (cx + cz + lay) % 2 ? 0.12 : 0), { r: 0.38, m: 0.1, e: hv * 0.35 });
-        flat.push(nm); s.hit.push([x, y, z]); top = Math.max(top, 0.56 + lay * 0.42); if (hv) g.label([x, y + 0.5, z], nm, 1);
-      });
-      if (s.hv < 0 || s.hv == null) g.label([X[j], top + 0.62, -0.4], list.length + ' ' + [t('js.mt_y'), t('js.mt_p'), t('js.mt_n')][j].toLowerCase(), j === 0);
-    });
+  /* agente di dimensionamento: una fila per motore, una colonna per rapporto; altezza = rendimento se regge (stato da agent.js) */
+  S.agent = { asp: 1.7, cam: [-0.3, 0.52, 9.9], at: [-0.75, 0.6, 0], hero: 9, view: function (s) { return s.w < 520 ? { at: [0, 0.75, 0], k: 0.96 } : { at: [-0.6, 0.85, 0], k: 1.15 }; }, draw: function (g, T, s) {
+    var d = LS('agent', null); if (!d) return; if (s.aid !== d.id) { s.aid = d.id; s.at0 = T; } var tt = T - s.at0, W = 6.0, st = s.w < 520 ? 2 : 1, NB = Math.ceil(d.nr / st), to = [], col = [], seen = 0;
+    d.order.forEach(function (k, r) { var a = d.all[k]; for (var i = 0; i < NB; i++) { var h = 0.07, c = mix3(C.steel, C.floor, 0.45); if (a) { var u = a[i * st]; for (var q = 1; q < st; q++) if (a[i * st + q] && !a[i * st + q].why) u = a[i * st + q]; if (u.why) { h = 0.07 + 0.72 * clamp(1 / u.gap, 0, 1); c = mix3(C.steel, C.s2, 0.35 + 0.65 * clamp(1 / u.gap, 0, 1)); } else { h = 0.95 + clamp((u.eta - 75) / 20, 0, 1) * 0.75; c = C.s3; } } if (s.play && tt < r * 0.35 + i / NB * 0.5 && a) { h = 0.07; c = mix3(C.steel, C.floor, 0.45); } to.push(h); col.push(c); } if (a) seen = r; });
+    var H = lerpTo(s, 'ah', to); g.add('box', [0, 0.02, 0], [W + 0.4, 0.04, 3.7], C.dark, SAT);
+    d.order.forEach(function (k, r) { var z = -1.26 + r * 0.84; for (var i = 0; i < NB; i++) { var n = r * NB + i, x = (i + 0.5) / NB * W - W / 2; g.add('box', [x, 0.04 + H[n] / 2, z], [W / NB * 0.78, H[n], 0.5], col[n], { m: 0.15, r: 0.42, e: d.all[k] ? 0.06 : 0 }); } });
+    if (d.best) { var r = d.order.indexOf(d.best.k), x = Math.log(d.best.i / 1.5) / Math.log(80) * W * (1 - 1 / NB) - W / 2 + W / NB / 2, z = -1.26 + r * 0.84, y = 0.04 + 0.95 + clamp((d.best.eta - 75) / 20, 0, 1) * 0.75; if (!s.play || tt > r * 0.35 + 0.7) { g.rod([x, y, z], [x, 2.25, z], 0.022, C.white, { e: 0.6 }); g.add('sph', [x, y + 0.1, z], [0.2, 0.2, 0.2], C.white, { r: 0.2, e: 0.4 }); g.label([x, 2.43, z], (s.w < 520 ? d.names[r] + ', ' : '') + (window.I18N ? window.I18N.fmt(d.best.i, 1) : d.best.i.toFixed(1)) + ':1', 1); } }
+    if (s.w >= 520) d.order.forEach(function (k, r) { g.label([-W / 2 - 1.05, 0.1, -1.26 + r * 0.84], d.names[r], d.best && d.best.k === k); }); g.label([0, -0.05, 2.3], t('js.ag_ax')); g.label([-W / 2, -0.05, 2.12], '1,5'.replace(',', window.I18N && window.I18N.lang() === 'en' ? '.' : ',')); g.label([W / 2, -0.05, 2.12], '120');
   } };
 
   /* competenze al centro, progetti fuori, attestati in alto: i fili sono le prove */

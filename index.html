@@ -63,27 +63,27 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/css/main.css?v=20261228a">
+<link rel="stylesheet" href="assets/css/main.css?v=20261229a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Agentic AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-ufficio-640.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Tecnico di automazione e robotica industriale","educationalLevel":"EQF 6","recognizedBy":{"@type":"Organization","name":"Regione Emilia-Romagna"}},"knowsAbout":["Agentic AI","LLM agents","Retrieval-augmented generation","Model Context Protocol","Physical AI","Physics-informed neural networks","Computational fluid dynamics","Field-oriented control","Power electronics","PLC","Industrial robotics","OT security"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20261228a" defer></script>
-<script src="assets/js/charts.js?v=20261228a" defer></script>
-<script src="assets/js/three-d.js?v=20261228a" defer></script>
-<script src="assets/js/engine3d.js?v=20261228a" defer></script>
-<script src="assets/js/lab.js?v=20261228a" defer></script>
-<script src="assets/js/motor3d.js?v=20261228a" defer></script>
-<script src="assets/js/systems.js?v=20261228a" defer></script>
-<script src="assets/js/scenes3d.js?v=20261228a" defer></script>
-<script src="assets/js/pinn.js?v=20261228a" defer></script>
-<script src="assets/js/nexus.js?v=20261228a" defer></script>
-<script src="assets/js/wing.js?v=20261228a" defer></script>
-<script src="assets/js/proof.js?v=20261228a" defer></script>
-<script src="assets/js/bench.js?v=20261228a" defer></script>
-<script src="assets/js/match.js?v=20261228a" defer></script>
-<script src="assets/js/purdue.js?v=20261228a" defer></script>
-<script src="assets/js/bg-flow.js?v=20261228a" defer></script>
-<script src="assets/js/field.js?v=20261228a" defer></script>
+<script src="assets/js/i18n.js?v=20261229a" defer></script>
+<script src="assets/js/charts.js?v=20261229a" defer></script>
+<script src="assets/js/three-d.js?v=20261229a" defer></script>
+<script src="assets/js/engine3d.js?v=20261229a" defer></script>
+<script src="assets/js/lab.js?v=20261229a" defer></script>
+<script src="assets/js/motor3d.js?v=20261229a" defer></script>
+<script src="assets/js/systems.js?v=20261229a" defer></script>
+<script src="assets/js/scenes3d.js?v=20261229a" defer></script>
+<script src="assets/js/pinn.js?v=20261229a" defer></script>
+<script src="assets/js/nexus.js?v=20261229a" defer></script>
+<script src="assets/js/wing.js?v=20261229a" defer></script>
+<script src="assets/js/proof.js?v=20261229a" defer></script>
+<script src="assets/js/bench.js?v=20261229a" defer></script>
+<script src="assets/js/agent.js?v=20261229a" defer></script>
+<script src="assets/js/purdue.js?v=20261229a" defer></script>
+<script src="assets/js/bg-flow.js?v=20261229a" defer></script>
+<script src="assets/js/field.js?v=20261229a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -153,8 +153,7 @@
     <p class="lede" data-i18n="hero.lede">Costruisco agenti AI che lavorano accanto a macchine vere: cercano le fonti, fanno i calcoli, scrivono codice e si fanno controllare. Conosco PLC, robot ed elettronica di potenza, quindi so quanto costa un numero sbagliato.</p>
     <p class="note" data-i18n="hero.note">Ogni numero in questa pagina viene da un test che ho eseguito. Dove il codice è pubblico, il link porta al repository che lo riproduce.</p>
     <div class="actions">
-      <a class="btn btn--solid" href="#match" data-i18n="mt2.cta">Confronta con il tuo annuncio</a>
-      <a class="btn" href="assets/cv/Tarik_El_Moutaouakil_CV_EN.pdf" download data-i18n="hero.cv_en">CV in inglese (PDF)</a>
+      <a class="btn btn--solid" href="assets/cv/Tarik_El_Moutaouakil_CV_EN.pdf" download data-i18n="hero.cv_en">CV in inglese (PDF)</a>
       <a class="btn" href="assets/cv/Tarik_El_Moutaouakil_CV_FR.pdf" download data-i18n="hero.cv_fr">CV in francese (PDF)</a>
       <a class="btn btn--plain" href="https://github.com/elmoutaouakiltarik-web" rel="noopener">GitHub ↗</a>
       <a class="btn btn--plain" href="https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3" rel="noopener">LinkedIn ↗</a>
@@ -178,30 +177,37 @@
   </dl>
 </section>
 
-<section id="match" class="section wrap">
+<section id="agent" class="section wrap">
   <header class="section__head">
-    <h2 data-i18n="mt2.t">Mettimi alla prova con il tuo annuncio</h2>
-    <p data-i18n="mt2.p">Incolla un annuncio di lavoro. Un piccolo agente ne ricava i requisiti, cerca la prova in questa pagina e ti dice anche che cosa manca.</p>
+    <h2 data-i18n="ag.t">Un agente al lavoro</h2>
+    <p data-i18n="ag.p">Gli dai un veicolo. L’agente calcola i carichi, prova i motori della mia suite dal più piccolo, scarta quelli che superano un limite, rifà i conti e si ferma: decide una persona.</p>
   </header>
-  <div class="mt">
-    <div class="mt__in">
-      <label for="mt-ad" data-i18n="mt2.l">Il testo dell’annuncio</label>
-      <textarea id="mt-ad" rows="13" spellcheck="false" maxlength="20000"></textarea>
-      <div class="mt__acts"><button type="button" class="btn btn--solid mt__go" data-i18n="mt2.go">Confronta</button><button type="button" class="btn mt__clear" data-i18n="mt2.clear">Svuota</button></div>
-      <p class="mt__eg"><span data-i18n="mt2.e">Oppure prova un esempio</span> <button type="button" class="mini" data-eg aria-pressed="true" data-i18n="mt2.e0">Agenti AI</button><button type="button" class="mini" data-eg aria-pressed="false" data-i18n="mt2.e1">Fabbrica e robot</button><button type="button" class="mini" data-eg aria-pressed="false" data-i18n="mt2.e2">Controllo motori</button></p>
+  <div class="ag">
+    <div class="ag__in">
+      <h3 data-i18n="ag.spec">Specifica del veicolo</h3>
+      <div class="forge__tabs" role="group" aria-label="Specifica del veicolo" data-i18n-attr="aria-label:ag.spec"><button type="button" data-case aria-pressed="true" data-i18n="ag.c0">Trattore</button><button type="button" data-case aria-pressed="false" data-i18n="ag.c1">Moto</button><button type="button" data-case aria-pressed="false" data-i18n="ag.c2">Furgone</button><button type="button" data-case aria-pressed="false" data-i18n="ag.c3">Montagna</button></div>
+      <label class="b6__ctl"><span data-i18n="ag.m">Massa</span><input type="range" data-in="m" min="150" max="6000" step="10" value="2600"><output></output></label>
+      <label class="b6__ctl"><span data-i18n="ag.s">Pendenza allo spunto</span><input type="range" data-in="s" min="0" max="35" step="1" value="20"><output></output></label>
+      <label class="b6__ctl"><span data-i18n="ag.vx">Velocità massima</span><input type="range" data-in="vx" min="10" max="180" step="1" value="18"><output></output></label>
+      <label class="b6__ctl"><span data-i18n="ag.vw">Velocità di lavoro</span><input type="range" data-in="vw" min="5" max="130" step="1" value="8"><output></output></label>
+      <label class="b6__ctl"><span data-i18n="ag.f">Forza di traino</span><input type="range" data-in="f" min="0" max="8000" step="100" value="4000"><output></output></label>
     </div>
-    <div class="mt__see">
-      <div class="s3d s3d--match" data-s3d="match">
-        <canvas tabindex="0" role="img" aria-label="I requisiti dell’annuncio come mattoncini su tre vassoi: con una prova, solo in parte, senza prova qui." data-i18n-attr="aria-label:mt2.aria"></canvas>
+    <div class="ag__see">
+      <div class="s3d s3d--agent" data-s3d="agent">
+        <canvas tabindex="0" role="img" aria-label="Tutte le combinazioni provate, una colonna per rapporto di riduzione e una fila per motore: verdi quelle che reggono, arancio quelle scartate, grigie quelle non provate. La scelta ha un’etichetta." data-i18n-attr="aria-label:ag.aria"></canvas>
         <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
       </div>
-      <p class="mt__sum" role="status"></p>
-      <ol class="mt__log"></ol>
     </div>
-    <div class="mt__out"></div>
-    <p class="mt__ask" hidden></p>
-    <p class="mt__send" hidden><a class="btn btn--solid mt__mail" href="mailto:elmoutaouakiltarik@gmail.com" data-i18n="mt2.mail">Mandami questo confronto</a><button type="button" class="btn mt__copy" data-i18n="js.mt_copy">Copia il confronto</button></p>
-    <p class="mt__note" data-i18n="mt2.note">L’annuncio non lascia il tuo browser. Non c’è un modello linguistico: sono regole che ho scritto e misurato. Su 12 annunci di prova, scritti dopo averle chiuse, hanno trovato 83 requisiti su 93 e ne hanno segnalati 2 a torto. <a href="https://github.com/elmoutaouakiltarik-web/portfolio-tarik/blob/master/tools/match-eval.js" rel="noopener">Codice della prova ↗</a></p>
+    <div class="ag__res">
+      <p class="ag__state" role="status"></p>
+      <div class="ag__card"></div>
+      <div class="ag__acts"><button type="button" class="btn btn--solid ag__yes" data-i18n="ag.yes">Approva</button><button type="button" class="btn ag__more" data-i18n="ag.more">Chiedi un margine del 25%</button><button type="button" class="btn btn--plain ag__copy" data-i18n="js.ag_copy">Copia il rapporto</button></div>
+    </div>
+    <div class="ag__trace">
+      <h3 data-i18n="ag.logt">Registro delle decisioni</h3>
+      <ol class="ag__log"></ol>
+    </div>
+    <p class="ag__note" data-i18n="ag.note">L’ho provato su 5.000 veicoli a caso contro una ricerca scritta a parte: 2.914 proposte, nessuna fuori limite, e 10 rinunce che si potevano evitare. <a href="https://github.com/elmoutaouakiltarik-web/portfolio-tarik/blob/master/tools/check-agent.js" rel="noopener">Codice della prova ↗</a> Segue regole, senza modello linguistico. Usa perdite semplificate e i dati di targa; non calcola le temperature, quindi serve per una prima scelta e non sostituisce il progetto.</p>
   </div>
 </section>
 
@@ -348,7 +354,7 @@
         <tr><th scope="row"><a href="#psb">physics-surrogate-benchmarks</a><span data-i18n="ev.2a">PINN contro la soluzione esatta di Burgers</span></th><td><b data-i18n="ev.2b">R² 0,9994, errore L2 del 2,5%</b> <a class="ev__f" href="https://github.com/elmoutaouakiltarik-web/physics-surrogate-benchmarks/blob/main/benchmarks/burgers_1d_results.json" rel="noopener" data-i18n="ev.f">dati ↗</a></td><td data-i18n="ev.2c">Sul fronte d’urto l’errore arriva a 0,17</td></tr>
         <tr><th scope="row"><a href="#psb">FNO</a><span data-i18n="ev.3a">Rete contro solver, a parità di macchina</span></th><td><b data-i18n="ev.3b">Da 4 a 6 volte più veloce</b> <a class="ev__f" href="https://github.com/elmoutaouakiltarik-web/physics-surrogate-benchmarks/blob/main/benchmarks/speed_burgers_results.json" rel="noopener" data-i18n="ev.f">dati ↗</a></td><td data-i18n="ev.3c">Il solver resta da 260 a 1.150 volte più preciso</td></tr>
         <tr><th scope="row"><a href="#cfdml">CFDML</a><span data-i18n="ev.4a">Portanza di 4.000 ali mai viste dalla rete</span></th><td><b data-i18n="ev.4b">Errore massimo 0,014</b></td><td data-i18n="ev.4c">Il riferimento è un solver senza viscosità</td></tr>
-        <tr><th scope="row"><a href="#match" data-i18n="ev.ag">Agente degli annunci</a><span data-i18n="ev.5a">12 annunci di lavoro etichettati a mano</span></th><td><b data-i18n="ev.5b">83 requisiti trovati su 93, 2 segnalati a torto</b> <a class="ev__f" href="https://github.com/elmoutaouakiltarik-web/portfolio-tarik/blob/master/tools/match-holdout.json" rel="noopener" data-i18n="ev.f">dati ↗</a></td><td data-i18n="ev.5c">Gli annunci di prova li ho scritti io</td></tr>
+        <tr><th scope="row"><a href="#agent" data-i18n="ev.ag">Agente di dimensionamento</a><span data-i18n="ev.5a">5.000 veicoli a caso, contro una ricerca scritta a parte</span></th><td><b data-i18n="ev.5b">2.914 proposte, nessuna fuori limite</b> <a class="ev__f" href="https://github.com/elmoutaouakiltarik-web/portfolio-tarik/blob/master/tools/check-agent.js" rel="noopener" data-i18n="ev.f">dati ↗</a></td><td data-i18n="ev.5c">10 rinunce evitabili su 2.086. Perdite semplificate, niente temperature</td></tr>
       </tbody>
     </table>
   </div>

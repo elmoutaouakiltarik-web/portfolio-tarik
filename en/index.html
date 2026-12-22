@@ -65,28 +65,28 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="../assets/css/main.css?v=20261228a">
+<link rel="stylesheet" href="../assets/css/main.css?v=20261229a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Agentic AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-ufficio-640.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Tecnico di automazione e robotica industriale","educationalLevel":"EQF 6","recognizedBy":{"@type":"Organization","name":"Regione Emilia-Romagna"}},"knowsAbout":["Agentic AI","LLM agents","Retrieval-augmented generation","Model Context Protocol","Physical AI","Physics-informed neural networks","Computational fluid dynamics","Field-oriented control","Power electronics","PLC","Industrial robotics","OT security"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
 <script>window.ROOT = '../';</script>
-<script src="../assets/js/i18n.js?v=20261228a" defer></script>
-<script src="../assets/js/charts.js?v=20261228a" defer></script>
-<script src="../assets/js/three-d.js?v=20261228a" defer></script>
-<script src="../assets/js/engine3d.js?v=20261228a" defer></script>
-<script src="../assets/js/lab.js?v=20261228a" defer></script>
-<script src="../assets/js/motor3d.js?v=20261228a" defer></script>
-<script src="../assets/js/systems.js?v=20261228a" defer></script>
-<script src="../assets/js/scenes3d.js?v=20261228a" defer></script>
-<script src="../assets/js/pinn.js?v=20261228a" defer></script>
-<script src="../assets/js/nexus.js?v=20261228a" defer></script>
-<script src="../assets/js/wing.js?v=20261228a" defer></script>
-<script src="../assets/js/proof.js?v=20261228a" defer></script>
-<script src="../assets/js/bench.js?v=20261228a" defer></script>
-<script src="../assets/js/match.js?v=20261228a" defer></script>
-<script src="../assets/js/purdue.js?v=20261228a" defer></script>
-<script src="../assets/js/bg-flow.js?v=20261228a" defer></script>
-<script src="../assets/js/field.js?v=20261228a" defer></script>
+<script src="../assets/js/i18n.js?v=20261229a" defer></script>
+<script src="../assets/js/charts.js?v=20261229a" defer></script>
+<script src="../assets/js/three-d.js?v=20261229a" defer></script>
+<script src="../assets/js/engine3d.js?v=20261229a" defer></script>
+<script src="../assets/js/lab.js?v=20261229a" defer></script>
+<script src="../assets/js/motor3d.js?v=20261229a" defer></script>
+<script src="../assets/js/systems.js?v=20261229a" defer></script>
+<script src="../assets/js/scenes3d.js?v=20261229a" defer></script>
+<script src="../assets/js/pinn.js?v=20261229a" defer></script>
+<script src="../assets/js/nexus.js?v=20261229a" defer></script>
+<script src="../assets/js/wing.js?v=20261229a" defer></script>
+<script src="../assets/js/proof.js?v=20261229a" defer></script>
+<script src="../assets/js/bench.js?v=20261229a" defer></script>
+<script src="../assets/js/agent.js?v=20261229a" defer></script>
+<script src="../assets/js/purdue.js?v=20261229a" defer></script>
+<script src="../assets/js/bg-flow.js?v=20261229a" defer></script>
+<script src="../assets/js/field.js?v=20261229a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -156,8 +156,7 @@
     <p class="lede" data-i18n="hero.lede">I build AI agents that work beside real machines: they find the sources, run the calculations, write code and accept being checked. I know PLCs, robots and power electronics, so I know what a wrong number costs.</p>
     <p class="note" data-i18n="hero.note">Every number on this page comes from a test I ran. Where the code is public, the link goes to the repository that reproduces it.</p>
     <div class="actions">
-      <a class="btn btn--solid" href="#match" data-i18n="mt2.cta">Compare with your job ad</a>
-      <a class="btn" href="../assets/cv/Tarik_El_Moutaouakil_CV_EN.pdf" download data-i18n="hero.cv_en">CV in English (PDF)</a>
+      <a class="btn btn--solid" href="../assets/cv/Tarik_El_Moutaouakil_CV_EN.pdf" download data-i18n="hero.cv_en">CV in English (PDF)</a>
       <a class="btn" href="../assets/cv/Tarik_El_Moutaouakil_CV_FR.pdf" download data-i18n="hero.cv_fr">CV in French (PDF)</a>
       <a class="btn btn--plain" href="https://github.com/elmoutaouakiltarik-web" rel="noopener">GitHub ↗</a>
       <a class="btn btn--plain" href="https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3" rel="noopener">LinkedIn ↗</a>
@@ -181,30 +180,37 @@
   </dl>
 </section>
 
-<section id="match" class="section wrap">
+<section id="agent" class="section wrap">
   <header class="section__head">
-    <h2 data-i18n="mt2.t">Test me with your job ad</h2>
-    <p data-i18n="mt2.p">Paste a job ad. A small agent extracts the requirements, looks for the evidence on this page and also tells you what is missing.</p>
+    <h2 data-i18n="ag.t">An agent at work</h2>
+    <p data-i18n="ag.p">You give it a vehicle. The agent works out the loads, tries the motors in my suite from the smallest up, rejects any that break a limit, checks its own maths and stops: a person decides.</p>
   </header>
-  <div class="mt">
-    <div class="mt__in">
-      <label for="mt-ad" data-i18n="mt2.l">The job ad text</label>
-      <textarea id="mt-ad" rows="13" spellcheck="false" maxlength="20000"></textarea>
-      <div class="mt__acts"><button type="button" class="btn btn--solid mt__go" data-i18n="mt2.go">Compare</button><button type="button" class="btn mt__clear" data-i18n="mt2.clear">Clear</button></div>
-      <p class="mt__eg"><span data-i18n="mt2.e">Or try an example</span> <button type="button" class="mini" data-eg aria-pressed="true" data-i18n="mt2.e0">AI agents</button><button type="button" class="mini" data-eg aria-pressed="false" data-i18n="mt2.e1">Factory and robots</button><button type="button" class="mini" data-eg aria-pressed="false" data-i18n="mt2.e2">Motor control</button></p>
+  <div class="ag">
+    <div class="ag__in">
+      <h3 data-i18n="ag.spec">Vehicle specification</h3>
+      <div class="forge__tabs" role="group" aria-label="Vehicle specification" data-i18n-attr="aria-label:ag.spec"><button type="button" data-case aria-pressed="true" data-i18n="ag.c0">Tractor</button><button type="button" data-case aria-pressed="false" data-i18n="ag.c1">Motorcycle</button><button type="button" data-case aria-pressed="false" data-i18n="ag.c2">Van</button><button type="button" data-case aria-pressed="false" data-i18n="ag.c3">Mountain</button></div>
+      <label class="b6__ctl"><span data-i18n="ag.m">Mass</span><input type="range" data-in="m" min="150" max="6000" step="10" value="2600"><output></output></label>
+      <label class="b6__ctl"><span data-i18n="ag.s">Gradient at start</span><input type="range" data-in="s" min="0" max="35" step="1" value="20"><output></output></label>
+      <label class="b6__ctl"><span data-i18n="ag.vx">Top speed</span><input type="range" data-in="vx" min="10" max="180" step="1" value="18"><output></output></label>
+      <label class="b6__ctl"><span data-i18n="ag.vw">Working speed</span><input type="range" data-in="vw" min="5" max="130" step="1" value="8"><output></output></label>
+      <label class="b6__ctl"><span data-i18n="ag.f">Towing force</span><input type="range" data-in="f" min="0" max="8000" step="100" value="4000"><output></output></label>
     </div>
-    <div class="mt__see">
-      <div class="s3d s3d--match" data-s3d="match">
-        <canvas tabindex="0" role="img" aria-label="The ad’s requirements as blocks on three trays: with evidence, only in part, no evidence here." data-i18n-attr="aria-label:mt2.aria"></canvas>
+    <div class="ag__see">
+      <div class="s3d s3d--agent" data-s3d="agent">
+        <canvas tabindex="0" role="img" aria-label="Every combination tried, one column per gear ratio and one row per motor: green if it holds, orange if rejected, grey if not tried. The choice is labelled." data-i18n-attr="aria-label:ag.aria"></canvas>
         <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
       </div>
-      <p class="mt__sum" role="status"></p>
-      <ol class="mt__log"></ol>
     </div>
-    <div class="mt__out"></div>
-    <p class="mt__ask" hidden></p>
-    <p class="mt__send" hidden><a class="btn btn--solid mt__mail" href="mailto:elmoutaouakiltarik@gmail.com" data-i18n="mt2.mail">Email me this comparison</a><button type="button" class="btn mt__copy" data-i18n="js.mt_copy">Copy the comparison</button></p>
-    <p class="mt__note" data-i18n="mt2.note">The ad never leaves your browser. There is no language model: these are rules I wrote and measured. On 12 test ads, written after the rules were frozen, they found 83 requirements out of 93 and flagged 2 wrongly. <a href="https://github.com/elmoutaouakiltarik-web/portfolio-tarik/blob/master/tools/match-eval.js" rel="noopener">Evaluation code ↗</a></p>
+    <div class="ag__res">
+      <p class="ag__state" role="status"></p>
+      <div class="ag__card"></div>
+      <div class="ag__acts"><button type="button" class="btn btn--solid ag__yes" data-i18n="ag.yes">Approve</button><button type="button" class="btn ag__more" data-i18n="ag.more">Ask for a 25% margin</button><button type="button" class="btn btn--plain ag__copy" data-i18n="js.ag_copy">Copy the report</button></div>
+    </div>
+    <div class="ag__trace">
+      <h3 data-i18n="ag.logt">Decision log</h3>
+      <ol class="ag__log"></ol>
+    </div>
+    <p class="ag__note" data-i18n="ag.note">I tested it on 5,000 random vehicles against a separately written search: 2,914 proposals, none over a limit, and 10 refusals that could have been avoided. <a href="https://github.com/elmoutaouakiltarik-web/portfolio-tarik/blob/master/tools/check-agent.js" rel="noopener">Test code ↗</a> It follows rules, with no language model. It uses simplified losses and nameplate data and does not compute temperatures, so it supports a first choice and does not replace the design work.</p>
   </div>
 </section>
 
@@ -351,7 +357,7 @@
         <tr><th scope="row"><a href="#psb">physics-surrogate-benchmarks</a><span data-i18n="ev.2a">PINN against the exact Burgers solution</span></th><td><b data-i18n="ev.2b">R² 0.9994, L2 error of 2.5%</b> <a class="ev__f" href="https://github.com/elmoutaouakiltarik-web/physics-surrogate-benchmarks/blob/main/benchmarks/burgers_1d_results.json" rel="noopener" data-i18n="ev.f">data ↗</a></td><td data-i18n="ev.2c">At the shock front the error reaches 0.17</td></tr>
         <tr><th scope="row"><a href="#psb">FNO</a><span data-i18n="ev.3a">Network against solver, on the same machine</span></th><td><b data-i18n="ev.3b">4 to 6 times faster</b> <a class="ev__f" href="https://github.com/elmoutaouakiltarik-web/physics-surrogate-benchmarks/blob/main/benchmarks/speed_burgers_results.json" rel="noopener" data-i18n="ev.f">data ↗</a></td><td data-i18n="ev.3c">The solver stays 260 to 1,150 times more accurate</td></tr>
         <tr><th scope="row"><a href="#cfdml">CFDML</a><span data-i18n="ev.4a">Lift of 4,000 wings the network never saw</span></th><td><b data-i18n="ev.4b">Maximum error 0.014</b></td><td data-i18n="ev.4c">The reference is an inviscid solver</td></tr>
-        <tr><th scope="row"><a href="#match" data-i18n="ev.ag">Job-ad agent</a><span data-i18n="ev.5a">12 job ads labelled by hand</span></th><td><b data-i18n="ev.5b">83 requirements found out of 93, 2 flagged wrongly</b> <a class="ev__f" href="https://github.com/elmoutaouakiltarik-web/portfolio-tarik/blob/master/tools/match-holdout.json" rel="noopener" data-i18n="ev.f">data ↗</a></td><td data-i18n="ev.5c">I wrote the test ads myself</td></tr>
+        <tr><th scope="row"><a href="#agent" data-i18n="ev.ag">Sizing agent</a><span data-i18n="ev.5a">5,000 random vehicles, against a separately written search</span></th><td><b data-i18n="ev.5b">2,914 proposals, none over a limit</b> <a class="ev__f" href="https://github.com/elmoutaouakiltarik-web/portfolio-tarik/blob/master/tools/check-agent.js" rel="noopener" data-i18n="ev.f">data ↗</a></td><td data-i18n="ev.5c">10 avoidable refusals out of 2,086. Simplified losses, no temperatures</td></tr>
       </tbody>
     </table>
   </div>
