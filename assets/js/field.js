@@ -95,7 +95,7 @@
   function clampf(v) { return Math.max(-1, Math.min(1, v)); }
   /* sezione → forma, tipo di moto, posizione, scala, inclinazione [beccheggio, imbardata] */
   var SEC = {
-    main: ['flux', 0, [0.95, 0.12], 0.95, [0.28, -0.5]], map: ['pcb', 1, [0.1, 0], 1.12, [-1.02, 0.2]], work: ['net', 1, [0, 0], 1.12, [0.12, 0.35]],
+    main: ['flux', 0, [0.95, 0.12], 0.95, [0.28, -0.5]], about: ['gears', 6, [0, 0], 1.18, [0.22, 0.45]], map: ['pcb', 1, [0.1, 0], 1.12, [-1.02, 0.2]], work: ['net', 1, [0, 0], 1.12, [0.12, 0.35]],
     systems: ['torus', 2, [0, 0], 1.22, [0.6, 0]], engine: ['street', 3, [0, 0], 1.05, [-0.5, 0.18]], lab: ['heat', 4, [0, -0.15], 1.08, [0.5, 0.3]],
     experience: ['phase', 5, [0, 0], 1.12, [0.16, 0.4]], education: ['gears', 6, [0, 0], 1.18, [0.22, 0.45]], contact: ['globe', 2, [0.7, 0], 0.98, [0.24, 0]]
   };

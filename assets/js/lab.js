@@ -188,6 +188,8 @@
       ui.cells.push(c);
     });
     var bar = h('div', { class: 'lab__bar' }, host);
+    var hit = h('button', { type: 'button', class: 'btn btn--solid lab__hit' }, bar, t('js.hc_hit')), nh = 1;
+    hit.addEventListener('click', function () { var i = nh = (nh + 2) % hc.rows.length; hc.rows[i].kwh = Math.round((hc.rows[i].kwh + 10) * 10) / 10; ui.cells[i].input.value = hc.rows[i].kwh.toFixed(1); hcUpdate(); });
     ui.fix1 = h('button', { type: 'button', class: 'mini' }, bar, t('js.lab_hc_fix1'));
     ui.fixAll = h('button', { type: 'button', class: 'mini' }, bar, t('js.lab_hc_fixall'));
     var rs = h('button', { type: 'button', class: 'mini' }, bar, t('js.lab_hc_reset'));
@@ -682,6 +684,7 @@
       el('line', { x1: m.l, x2: c.w - m.r, y1: sy(0), y2: sy(0), class: 's3 line' }, g);
       el('path', { d: pts.map(function (p, j) { return (j ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1); }).join(''), class: 's2 line' }, g);
       var ex = dr.n * d.micro, db = Math.trunc(acc * 1e6), df = db - ex;
+      var pk = pts.reduce(function (a, p) { return Math.max(a, Math.abs(p[1])); }, 0); pub('drift', { e: pts.map(function (p) { return pk >= 0.5 ? p[1] / pk : 0; }), lab: df ? (df > 0 ? '+' : '−') + f(Math.abs(df), 0) : '0' });
       out.className = 'lab__line ' + (df ? 'is-bad' : 'is-ok');
       out.textContent = t('js.dr_exact') + ' ' + f(ex, 0) + ' · ' + t('js.dr_double') + ' ' + f(db, 0) + ' · ' +
         (df ? t('js.dr_diff') + ' ' + (df > 0 ? '+' : '−') + f(Math.abs(df), 0) : acc * 1e6 === ex ? t('js.dr_none') : t('js.dr_diff') + ' ' + t('js.dr_hidden'));

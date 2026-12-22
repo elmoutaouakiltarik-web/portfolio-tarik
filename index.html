@@ -58,22 +58,23 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/css/main.css?v=20261222a">
+<link rel="stylesheet" href="assets/css/main.css?v=20261222b">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Industrial AI & Agentic Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-480.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"knowsLanguage":["it","ar","en","fr"]}
+{"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Industrial AI & Agentic Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-ufficio-640.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
-<script src="assets/js/i18n.js?v=20261222a" defer></script>
-<script src="assets/js/charts.js?v=20261222a" defer></script>
-<script src="assets/js/three-d.js?v=20261222a" defer></script>
-<script src="assets/js/engine3d.js?v=20261222a" defer></script>
-<script src="assets/js/lab.js?v=20261222a" defer></script>
-<script src="assets/js/motor3d.js?v=20261222a" defer></script>
-<script src="assets/js/systems.js?v=20261222a" defer></script>
-<script src="assets/js/scenes3d.js?v=20261222a" defer></script>
-<script src="assets/js/pinn.js?v=20261222a" defer></script>
-<script src="assets/js/purdue.js?v=20261222a" defer></script>
-<script src="assets/js/bg-flow.js?v=20261222a" defer></script>
-<script src="assets/js/field.js?v=20261222a" defer></script>
+<script src="assets/js/i18n.js?v=20261222b" defer></script>
+<script src="assets/js/charts.js?v=20261222b" defer></script>
+<script src="assets/js/three-d.js?v=20261222b" defer></script>
+<script src="assets/js/engine3d.js?v=20261222b" defer></script>
+<script src="assets/js/lab.js?v=20261222b" defer></script>
+<script src="assets/js/motor3d.js?v=20261222b" defer></script>
+<script src="assets/js/systems.js?v=20261222b" defer></script>
+<script src="assets/js/scenes3d.js?v=20261222b" defer></script>
+<script src="assets/js/pinn.js?v=20261222b" defer></script>
+<script src="assets/js/nexus.js?v=20261222b" defer></script>
+<script src="assets/js/purdue.js?v=20261222b" defer></script>
+<script src="assets/js/bg-flow.js?v=20261222b" defer></script>
+<script src="assets/js/field.js?v=20261222b" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Vai al contenuto</a>
@@ -84,6 +85,7 @@
   <div class="wrap top__in">
     <a class="brand" href="#main">Tarik El Moutaouakil</a>
     <nav class="nav" id="menu" aria-label="Sezioni" data-i18n-attr="aria-label:a11y.nav">
+      <a href="#about" data-i18n="nav.about">Chi sono</a>
       <a href="#map" data-i18n="nav.map">Capacità</a>
       <a href="#work" data-i18n="nav.work">Lavori</a>
       <a href="#systems" data-i18n="nav.systems">Sistemi</a>
@@ -126,14 +128,20 @@
 
 <section class="hero wrap">
   <div class="hero__text">
-    <div class="hero__id">
-      <figure class="hero__photo">
-        <img src="assets/img/tarik-480.webp" srcset="assets/img/tarik-320.webp 320w, assets/img/tarik-480.webp 480w" sizes="(max-width: 760px) 84px, 84px" width="480" height="600" alt="Ritratto di Tarik El Moutaouakil" data-i18n-attr="alt:hero.photo_alt">
-      </figure>
-      <p class="eyebrow" data-i18n="hero.eyebrow">Reggio Emilia, Italia · remoto UE/US o trasferimento · disponibile da subito</p>
+    <div class="me">
+      <div class="me__photo"><img src="assets/img/tarik-ufficio-640.webp" srcset="assets/img/tarik-ufficio-320.webp 320w, assets/img/tarik-ufficio-640.webp 640w, assets/img/tarik-ufficio-960.webp 960w" sizes="(max-width: 760px) 132px, 188px" width="640" height="800" fetchpriority="high" alt="Tarik El Moutaouakil seduto in ufficio, polo nera e occhiali." data-i18n-attr="alt:hero.photo_alt"></div>
+      <div class="me__id">
+        <p class="me__name">Tarik El Moutaouakil</p>
+        <ul class="me__facts">
+          <li data-i18n="me.f1">Reggio Emilia, Italia</li>
+          <li data-i18n="me.f2">Da remoto in UE e USA, o con trasferimento</li>
+          <li data-i18n="me.f3">Italiano, arabo, inglese, francese</li>
+          <li class="me__go" data-i18n="me.f4">Disponibile da subito</li>
+        </ul>
+      </div>
     </div>
     <h1 data-i18n="hero.title">Ingegnere AI industriale e sistemi agentici</h1>
-    <p class="lede" data-i18n="hero.lede">Costruisco sistemi di intelligenza artificiale che lavorano accanto a macchine fisiche: piattaforme di agenti LLM local-first, surrogati fisici validati su soluzioni esatte e software di controllo verificato in hardware-in-the-loop. Vengo dall’automazione PLC e dalla robotica, quindi lavoro sia sul lato OT sia su quello IT.</p>
+    <p class="lede" data-i18n="hero.lede">Metto l’intelligenza artificiale accanto alle macchine vere. Progetto motori e convertitori, scrivo i simulatori che li provano e gli agenti AI che aiutano a farlo.</p>
     <p class="note" data-i18n="hero.note">Ogni numero in questa pagina viene da un test che ho eseguito. Dove il codice è pubblico, il link porta al repository che lo riproduce.</p>
     <div class="actions">
       <a class="btn btn--solid" href="assets/cv/Tarik_El_Moutaouakil_CV_EN.pdf" download data-i18n="hero.cv_en">CV in inglese (PDF)</a>
@@ -176,6 +184,28 @@
     <p class="bench__note" data-i18n="mt.note">Parametri e perdite del PMSM di trazione da 50 kW della mia <a href="#motorlab">suite motori</a>; la mappa è l’uscita del suo codice Python. Corrente, tensione ed efficienza si ricalcolano qui a ogni spostamento: oltre la velocità base il limite di tensione impone l’indebolimento di campo e i<sub>d</sub> cresce. Modello di perdite semplificato, geometria illustrativa, rotazione rallentata 600 volte.</p>
   </div>
 </section>
+
+<section id="about" class="section wrap">
+  <header class="about__head">
+    <h2 data-i18n="me.t">Vengo dalle macchine, non solo dal codice</h2>
+    <div class="about__txt">
+      <p data-i18n="me.p1">Ho cominciato con PLC, robot e quadri elettrici. Per questo, quando scrivo un algoritmo, penso subito a cosa succede se un sensore mente, se il cavo si stacca, se il motore scalda.</p>
+      <p data-i18n="me.p2">Porto le idee fino in fondo da solo: matematica, codice, interfaccia, prove. Così sono nati un simulatore di circuiti, un solutore di fluidi, un registro per colonnine di ricarica e un’app per arredare casa.</p>
+      <p data-i18n="me.p3">Un risultato per me vale quando un altro può rifarlo. Confronto i modelli con soluzioni esatte e scrivo anche quello che non funziona ancora.</p>
+    </div>
+  </header>
+  <div class="s3d s3d--path" data-s3d="path">
+        <canvas tabindex="0" role="img" aria-label="Quattro tappe in miniatura unite da un cavo luminoso: quadro PLC con nastro trasportatore, braccio robotico, scheda di controllo con motore, squadra di agenti." data-i18n-attr="aria-label:s3.a_path"></canvas>
+        <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      </div>
+  <ol class="steps">
+    <li data-st="0"><a href="#education" data-i18n="me.s1">Automazione</a><p data-i18n="me.s1p">PLC Siemens e Omron, linee e quadri: ho imparato come si comporta una macchina quando qualcosa va storto.</p></li>
+    <li data-st="1"><a href="#education" data-i18n="me.s2">Robotica</a><p data-i18n="me.s2p">Robot Kawasaki, corso base e avanzato: traiettorie, prese, sicurezza.</p></li>
+    <li data-st="2"><a href="#raw" data-i18n="me.s3">Elettronica di potenza</a><p data-i18n="me.s3p">In Raw Power lavoro sulla trazione di un trattore elettrico da 30 kW, dal modello al firmware sulla scheda.</p></li>
+    <li data-st="3"><a href="#devforge" data-i18n="me.s4">Agenti AI</a><p data-i18n="me.s4p">Costruisco squadre di agenti che si dividono il lavoro, con un controllo qualità prima della consegna.</p></li>
+  </ol>
+</section>
+
 
 
 <section class="wrap field">
@@ -461,28 +491,48 @@
     <p data-i18n="sys.intro">Codice privato, demo su richiesta. I test di Macelleria Pro, MeCAI-Forge e dei moduli motore sono stati rieseguiti il 21 dicembre 2026 in un ambiente pulito.</p>
   </header>
 
-  <article id="nexus" class="case">
+  <article id="nexus" class="case case--lab">
     <div class="case__meta">
       <h3>NEXUS Cockpit</h3>
       <p class="tags" data-i18n="nx.tags">Python · Rust · Go · Julia · PLECS · LLM locale · codice privato</p>
     </div>
     <div class="case__body">
-      <p class="lead" data-i18n="nexus.lead">Progettare, simulare e misurare un circuito di potenza su un portatile, senza cloud, con un assistente AI che conosce i datasheet.</p>
-      <p class="callout" data-i18n="nx.note">È un prototipo avanzato, non un prodotto finito. I casi in continua con resistenze e induttori coincidono con un calcolo indipendente; il transitorio non è ancora validato e i test coprono il 26 % del codice del cockpit.</p>
+      <p class="lead" data-i18n="nexus.lead">Disegni un convertitore, lo simuli e lo misuri con l’oscilloscopio, tutto sul portatile e senza cloud. Qui sotto un ponte trifase calcolato dal suo solutore.</p>
+      <p class="callout" data-i18n="nx.note">È un prototipo avanzato, non un prodotto finito. In continua, i casi con resistenze e induttori coincidono con un calcolo indipendente. Nel transitorio ho verificato il ponte a tiristori qui sotto: la tensione segue la teoria, ma alle commutazioni la corrente di sorgente ha ancora picchi non fisici, da correggere. I test coprono il 26% del codice del cockpit.</p>
       <details class="more"><summary data-i18n="s3.more">Come funziona</summary>
       <p data-i18n="nx.p1">Banco di lavoro per l’elettronica di potenza che gira tutto sul portatile: editor di circuiti, simulatore, oscilloscopio, laboratorio motori e un agente LLM locale che conosce i datasheet. Il solutore usa l’analisi nodale modificata con Newton-Raphson e modelli di diodo (Shockley), BJT (Ebers-Moll), MOSFET e JFET (Shichman-Hodges), IGBT e tiristori. Un nucleo in Rust, uno streaming in Go e un kernel in Julia affiancano Python.</p>
       <p data-i18n="nx.p2">Passare dall’eliminazione di Gauss densa in Python puro alla fattorizzazione sparsa ha portato una rete da 500 nodi da 378 secondi a 5 millisecondi, con la stessa soluzione entro 4 · 10⁻¹² V. Sui circuiti piccoli il conto si inverte: a 50 nodi, in AC e nel transitorio, il metodo denso resta più veloce.</p>
       </details>
     </div>
     <div class="case__figs">
-      <figure class="shot">
-        <img src="assets/img/nexus-home.webp" width="1200" height="809" loading="lazy" decoding="async" alt="Schermata iniziale di NEXUS Cockpit: titolo color ambra e un oscilloscopio con tre tracce." data-i18n-attr="alt:nx.i1_alt">
-        <figcaption><span data-i18n="nx.i1_s">La schermata iniziale di NEXUS Cockpit.</span></figcaption>
+      <figure class="chart chart--wide" id="b6">
+        <figcaption><b data-i18n="b6.t">Sei tiristori, un angolo da scegliere</b><span data-i18n="b6.s">Più ritardi l’accensione, meno tensione arriva al carico. La curva luminosa è l’uscita del solutore di NEXUS a sette angoli; i tiristori accesi seguono le fasi. Rete 100 V efficaci per fase, carico 100 Ω.</span></figcaption>
+        <div class="s3d s3d--b6" data-s3d="b6">
+        <canvas tabindex="0" role="img" aria-label="Ponte trifase a sei tiristori in 3D: si accendono a coppie, la corrente scorre fino al carico e sul fondo un oscilloscopio disegna le tre fasi e la tensione d’uscita." data-i18n-attr="aria-label:s3.a_b6"></canvas>
+        <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      </div>
+        <div class="b6" id="nx-b6">
+          <div>
+            <label class="b6__ctl"><span data-i18n="b6.a">Angolo di innesco</span><input type="range" min="0" max="6" step="1" value="2"><output></output></label>
+            <div class="b6__num" aria-live="polite"></div>
+          </div>
+          <div class="b6__plot"></div>
+        </div>
       </figure>
-      <figure class="shot">
-        <img src="assets/img/nexus-motorlab.webp" width="1200" height="510" loading="lazy" decoding="async" alt="Laboratorio motori di NEXUS: esagono dei vettori di spazio e tempi di commutazione." data-i18n-attr="alt:nx.i2_alt">
-        <figcaption><span data-i18n="nx.i2_s">Il laboratorio motori: modulazione a vettori di spazio.</span></figcaption>
-      </figure>
+      <div class="viewer">
+      <div class="viewer__main">
+        <figure><img src="assets/img/nexus-scope.webp" width="1600" height="1080" loading="lazy" decoding="async" alt="Lo stesso ponte nell’oscilloscopio di NEXUS: due periodi di rete, 22 tracce calcolate." data-i18n-attr="alt:nx.g1c"><figcaption data-i18n="nx.g1c">Lo stesso ponte nell’oscilloscopio di NEXUS: due periodi di rete, 22 tracce calcolate.</figcaption></figure>
+        <figure hidden><img src="assets/img/nexus-schema.webp" width="1600" height="896" loading="lazy" decoding="async" alt="L’editor di circuiti con una gamba di inverter NPC a tre livelli." data-i18n-attr="alt:nx.g2c"><figcaption data-i18n="nx.g2c">L’editor di circuiti con una gamba di inverter NPC a tre livelli.</figcaption></figure>
+        <figure hidden><img src="assets/img/nexus-svpwm.webp" width="1400" height="593" loading="lazy" decoding="async" alt="Il laboratorio motori: esagono dei vettori di spazio e tempi di commutazione." data-i18n-attr="alt:nx.g3c"><figcaption data-i18n="nx.g3c">Il laboratorio motori: esagono dei vettori di spazio e tempi di commutazione.</figcaption></figure>
+        <figure hidden><img src="assets/img/nexus-home.webp" width="1200" height="809" loading="lazy" decoding="async" alt="La schermata iniziale." data-i18n-attr="alt:nx.g4c"><figcaption data-i18n="nx.g4c">La schermata iniziale.</figcaption></figure>
+      </div>
+      <div class="viewer__nav" role="group" aria-label="Schermate">
+        <button type="button" aria-pressed="true"><img src="assets/img/nexus-scope.webp" width="1600" height="1080" loading="lazy" decoding="async" alt=""><span data-i18n="nx.g1">Oscilloscopio</span></button>
+        <button type="button" aria-pressed="false"><img src="assets/img/nexus-schema.webp" width="1600" height="896" loading="lazy" decoding="async" alt=""><span data-i18n="nx.g2">Schema</span></button>
+        <button type="button" aria-pressed="false"><img src="assets/img/nexus-svpwm.webp" width="1400" height="593" loading="lazy" decoding="async" alt=""><span data-i18n="nx.g3">Motori</span></button>
+        <button type="button" aria-pressed="false"><img src="assets/img/nexus-home.webp" width="1200" height="809" loading="lazy" decoding="async" alt=""><span data-i18n="nx.g4">Avvio</span></button>
+      </div>
+    </div>
       <figure class="chart chart--wide">
         <figcaption><b data-i18n="nx.b_t">Ponte di Wheatstone: la tensione è l’altezza</b><span data-i18n="nx.b_s">Uno dei circuiti di riferimento di NEXUS. Cambia le resistenze: la matrice MNA si risolve di nuovo e i nodi salgono o scendono. Trascina per ruotare.</span></figcaption>
         <div class="lab bridge" id="nx-bridge"></div>
@@ -597,20 +647,35 @@
     </div>
   </article>
   <article id="spazio" class="case case--3d case--flip case--last">
-    <div class="s3d" data-s3d="spazio">
-          <canvas tabindex="0" role="img" aria-label="Una stanza in miniatura misurata da un telefono: tre linee arancio ne quotano larghezza, profondità e altezza." data-i18n-attr="aria-label:s3.a_spazio"></canvas>
-          <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
-        </div>
+    <div>
+      <div class="s3d" data-s3d="spazio">
+        <canvas tabindex="0" role="img" aria-label="Un soggiorno in miniatura: prima le quote, poi i mobili che entrano uno alla volta, un divano che urta il tavolino e torna al suo posto, infine colori diversi per pavimento, pareti e divano." data-i18n-attr="aria-label:s3.a_spazio"></canvas>
+        <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      </div>
+      <div class="s3d__pick" role="group" aria-label="SPAZIO"><button type="button" data-sz="0" aria-pressed="false" data-i18n="sz.b0">Misura</button><button type="button" data-sz="1" aria-pressed="false" data-i18n="sz.b1">Arreda</button><button type="button" data-sz="2" aria-pressed="false" data-i18n="sz.b2">Prova</button><button type="button" data-sz="3" aria-pressed="false" data-i18n="sz.b3">Cambia stile</button></div>
+    </div>
     <div class="case__text">
     <div class="case__meta">
       <h3>SPAZIO</h3>
-      <p class="tags" data-i18n="spz.tags">Android · ARCore · offline · codice privato</p>
+      <p class="tags" data-i18n="spz.tags">Android · Kotlin · 3D · offline · codice privato</p>
     </div>
-      <p class="lead" data-i18n="spz.lead">Misuri la stanza con il telefono e il rilievo passa direttamente al CAD. Tutto resta sul dispositivo: l’app non chiede nemmeno l’accesso a Internet.</p>
+      <p class="lead" data-i18n="spz.lead">Vedi la casa arredata prima di comprare un solo mobile. Misuri la stanza, provi divani e cucine, cambi colori e ci cammini dentro: tutto dal telefono.</p>
+      <ul class="does">
+        <li data-i18n="sz.d1">Arreda con 132 mobili in misure reali: divani, letti, cucine, bagni, armadi.</li>
+        <li data-i18n="sz.d2">Prova prima di comprare: l’app avvisa se due mobili si toccano o bloccano una porta.</li>
+        <li data-i18n="sz.d3">Confronta più versioni della stessa stanza, con altri colori, pavimenti e finiture.</li>
+        <li data-i18n="sz.d4">Cammina dentro la stanza in 3D, sposta il sole e guarda dove cadono le ombre.</li>
+        <li data-i18n="sz.d5">Consegna PDF in scala, DXF per il CAD, computo dei materiali e preventivo.</li>
+      </ul>
       <details class="more"><summary data-i18n="s3.more">Come funziona</summary>
-      <p data-i18n="spz.p1">App Android per misurare e progettare ambienti: misura in realtà aumentata, livella, creazione di un oggetto da una foto, prezzi. Esporta in PDF, DXF, SVG e CSV, quindi il rilievo passa direttamente al CAD.</p>
+      <p data-i18n="spz.p1">App Android nativa in Kotlin e Compose, con motore 3D e catalogo miei. La grafica misura quanto costa ogni fotogramma e si alleggerisce da sola se il telefono è lento o caldo. La versione 1.2 ha superato 249 test automatici. Le misure prese con la fotocamera sono stime: prima di ordinare si ricontrolla con il metro.</p>
       <p data-i18n="spz.p2">Non chiede il permesso di accesso a Internet: progetti e foto restano sul telefono. Niente account, pubblicità o tracciamento. È scritto anche nella <a href="https://elmoutaouakiltarik-web.github.io/spazio-privacy/" rel="noopener">pagina sulla privacy ↗</a>.</p>
       </details>
+    </div>
+    <div class="phones">
+        <img src="assets/img/spazio-casa.webp" width="540" height="1080" loading="lazy" decoding="async" alt="Schermata iniziale di SPAZIO con i progetti." data-i18n-attr="alt:sz.i0">
+        <img src="assets/img/spazio-3d.webp" width="540" height="1080" loading="lazy" decoding="async" alt="La cucina arredata vista in 3D." data-i18n-attr="alt:sz.i1">
+        <img src="assets/img/spazio-pianta.webp" width="540" height="1080" loading="lazy" decoding="async" alt="La stessa cucina in pianta, con quote e mobili." data-i18n-attr="alt:sz.i2">
     </div>
   </article>
 
@@ -619,7 +684,7 @@
 <section id="engine" class="section wrap engine">
   <header class="section__head">
     <h2 data-i18n="eng.title">Il solver, in 3D</h2>
-    <p class="section__lead" data-i18n="eng.intro">Non sono render né illustrazioni: sono i campi calcolati dal mio solver CFDML, ricostruiti come superfici WebGL2 dentro il tuo browser. Altezza e colore rappresentano la stessa grandezza fisica.</p>
+    <p class="section__lead" data-i18n="eng.intro">Aria dietro un cilindro, un vortice in una scatola, una mensola che si alleggerisce da sola. Sono i campi calcolati dal mio solver CFDML, non render: l’altezza e il colore sono la grandezza fisica.</p>
   </header>
 
   <div class="engine__tools">
@@ -642,6 +707,9 @@
     <p class="field3d__hint" data-i18n="field.hint">Trascina per ruotare · frecce da tastiera · doppio clic per tornare alla vista iniziale</p>
   </div>
 
+  <div class="engine__gauge"><div><h3 class="engine__gt"></h3><p class="engine__gs"></p></div><canvas aria-hidden="true"></canvas></div>
+  <p class="engine__facts"><span data-i18n="eng.f_wake">Scia · St <b>0,230</b> · Cd <b>≈ 2,0</b> · bloccaggio <b>18,6%</b></span> <span data-i18n="eng.f_cav">Cavità · u al centro <b>−0,2061</b> contro <b>−0,2058</b> (Ghia et al., 1982)</span> <span data-i18n="eng.f_topo">Topologia · cedevolezza <b>103,4 → 87,5</b> · volume <b>0,40</b></span></p>
+  <details class="more"><summary data-i18n="eng.more">Condizioni di calcolo e limiti</summary>
   <div class="engine__caps">
     <p data-cap="wake" data-i18n="eng.c_wake">Scia di von Kármán dietro un cilindro, Re 100, lattice Boltzmann su 300 × 96 celle. L’altezza è la vorticità: i vortici si staccano alternati e sfilano a valle. È un solo periodo di distacco riprodotto in ciclo; l’ultimo fotogramma è raccordato al primo con una rampa lineare (scarto prima del raccordo 2,8%). Il bloccaggio del 18,6% sposta lo Strouhal rispetto al dominio libero.</p>
     <p data-cap="cav-psi" data-i18n="eng.c_cav-psi" hidden>Cavità con parete mobile, Re 100, 129 × 129 celle. Altezza e colore: funzione di corrente ψ; il minimo è il centro del vortice primario.</p>
@@ -649,9 +717,9 @@
     <p data-cap="cav-vort" data-i18n="eng.c_cav-vort" hidden>Cavità con parete mobile, Re 100. Altezza e colore: vorticità adimensionale ωL/U, saturata al 99° percentile perché gli spigoli del coperchio, dove è singolare, non dominino la scala.</p>
     <p data-cap="topo" data-i18n="eng.c_topo" hidden>Ottimizzazione topologica SIMP di una mensola 96 × 48 con il 40% di materiale; l’altezza è la densità. Incastro a sinistra, carico verticale a metà altezza all’estremo libero. La cedevolezza scende da 103,4 a 87,5 in 150 iterazioni (−15%) senza raggiungere la soglia di convergenza; il 98% delle celle è quasi pieno o quasi vuoto. Ho usato una copia di lavoro del modulo in cui ho corretto due difetti trovati leggendo il codice (quattro termini sbagliati nella matrice di rigidezza dell’elemento e un aggiornamento del moltiplicatore che si accumulava a ogni passo di bisezione); il sorgente non è ancora stato toccato.</p>
   </div>
-  <p class="engine__facts"><span data-i18n="eng.f_wake">Scia · St <b>0,230</b> · Cd <b>≈ 2,0</b> · bloccaggio <b>18,6%</b></span> <span data-i18n="eng.f_cav">Cavità · u al centro <b>−0,2061</b> contro <b>−0,2058</b> (Ghia et al., 1982)</span> <span data-i18n="eng.f_topo">Topologia · cedevolezza <b>103,4 → 87,5</b> · volume <b>0,40</b></span></p>
-  <p class="engine__fallback" data-i18n="eng.fallback">Il tuo browser non offre WebGL2, quindi la scena 3D non parte. Contenuto: scia di von Kármán a Re 100 (St 0,230), cavità con parete mobile a Re 100 (u al centro −0,2061 contro −0,2058 di Ghia) e una mensola ottimizzata in topologia (cedevolezza −15%).</p>
   <p class="engine__note" data-i18n="eng.note">I dati sono uscite reali del solver, quantizzate a 16 bit (scia e cavità) e a 8 bit (topologia) per stare in circa 1,5 MB. Il codice del solver è privato. Gli 0,230 di Strouhal valgono con il 18,6% di bloccaggio: non sono un valore di dominio libero.</p>
+  </details>
+  <p class="engine__fallback" data-i18n="eng.fallback">Il tuo browser non offre WebGL2, quindi la scena 3D non parte. Contenuto: scia di von Kármán a Re 100 (St 0,230), cavità con parete mobile a Re 100 (u al centro −0,2061 contro −0,2058 di Ghia) e una mensola ottimizzata in topologia (cedevolezza −15%).</p>
 </section>
 
 <section id="lab" class="section wrap">
@@ -682,6 +750,7 @@
         <div class="lab" id="lab-hc"></div>
         </div>
       </figure>
+        <figure class="shot proof"><img src="assets/img/charger-integrity.webp" width="1360" height="760" loading="lazy" decoding="async" alt="Pagina Integrity di charger_monitor: catena interrotta alla riga 41, con hash e spiegazione." data-i18n-attr="alt:hc.i_alt"><figcaption><b data-i18n="hc.i_t">Lo stesso controllo, nel programma vero</b><span data-i18n="hc.i_s">charger_monitor ha trovato una riga alterata, la 41: si ferma lì e non lascia fatturare il resto. Dati sintetici.</span></figcaption></figure>
     </div>
   </article>
 
@@ -697,7 +766,13 @@
     <div class="case__figs">
       <figure class="chart">
         <figcaption><b data-i18n="lab.dr_c_t">Errore accumulato dal double</b><span data-i18n="lab.dr_c_s">Differenza dal totale esatto, in milionesimi di unità. Gli interi restano sullo zero.</span></figcaption>
+        <div class="lab3">
+        <div class="s3d" data-s3d="drift">
+        <canvas tabindex="0" role="img" aria-label="Due file di blocchi: quella del contatore intero resta dritta, quella del double si allontana dalla linea quanto l’errore calcolato nella demo." data-i18n-attr="aria-label:s3.a_drift"></canvas>
+        <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      </div>
         <div class="lab" id="lab-dr"></div>
+        </div>
       </figure>
     </div>
   </article>

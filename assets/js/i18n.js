@@ -204,7 +204,21 @@ var DICT = window.__DICT = {
   "js.aud_next": "Successivo",
   "js.aud_all": "Vedi tutti",
   "js.bg_field": "Sfondo: migliaia di punti che ridisegnano, sezione per sezione, campo magnetico, circuiti, reti neurali e vortici",
-  "js.bg_flow": "Sfondo: fluido Lattice Boltzmann D2Q9 calcolato dal vivo sulla tua GPU, Re ≈ 100. Muovi il mouse per mescolarlo"
+  "js.bg_flow": "Sfondo: fluido Lattice Boltzmann D2Q9 calcolato dal vivo sulla tua GPU, Re ≈ 100. Muovi il mouse per mescolarlo",
+  "js.b6_nx": "NEXUS",
+  "js.b6_th": "Teoria",
+  "js.b6_er": "Differenza",
+  "js.b6_ax": "Tensione media in uscita, V (linea: teoria; punti: NEXUS)",
+  "js.s_int": "contatore intero",
+  "js.sz_hit": "Si toccano",
+  "js.sz_fit": "Ci sta",
+  "js.hc_hit": "Manometti una sessione",
+  "js.eg_w": "Una sonda nella scia",
+  "js.eg_wp": "Vorticità ω·D/U in un punto tre diametri dietro il cilindro. Ogni onda è una coppia di vortici che passa. In orizzontale il tempo t·U/D.",
+  "js.eg_c": "Il confronto con il 1982",
+  "js.eg_cp": "Velocità u lungo la mezzeria verticale. La linea è il mio solver, i punti sono la tabella di Ghia, il riferimento classico. Lontano dalle pareti lo scarto massimo è 0,006.",
+  "js.eg_t": "Pieno o vuoto, quasi niente in mezzo",
+  "js.eg_tp": "Quante celle hanno una certa densità. Le barre ai due estremi dicono che il pezzo si può costruire: il materiale c’è o non c’è."
  }
 };
 
@@ -269,7 +283,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = 'assets/js/lang/' + lang + '.js?v=20261222a';
+    s.src = 'assets/js/lang/' + lang + '.js?v=20261222b';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

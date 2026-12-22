@@ -6,7 +6,7 @@
   'use strict';
   var doc = document, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
-  var V = '?v=20261222a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
+  var V = '?v=20261222b', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
   function css(n) { return getComputedStyle(doc.documentElement).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -378,7 +378,7 @@
       var p = P(i), b = bad[i], ry = (i - 2.5) * -0.42, y = p[1] + b * 0.32, c = mix3(C.s1, C.s2, b);
       g.add('box', [p[0], y, p[2]], [0.82, 0.82, 0.82], c, { ry: ry + b * 0.35, rz: b * 0.16, m: 0.25, r: 0.32 });
       g.add('slab', [p[0] + sin(ry) * 0.42, y, p[2] + cos(ry) * 0.42], [0.5, 0.34, 0.03], C.black, { ry: ry + b * 0.35, r: 0.3 });
-      g.label([p[0], y + 0.68, p[2]], f1(d.kwh[i]) + ' kWh', b > 0.5);
+      if (s.w > 560 || b > 0.5) g.label([p[0], y + 0.68, p[2]], f1(d.kwh[i]) + ' kWh', b > 0.5);
       if (i) { var q = P(i - 1), br = d.st[i] === 'link' || d.st[i - 1] === 'hash' ? Math.max(b, bad[i - 1]) : 0; [0.3, 0.5, 0.7].forEach(function (u, j) { var m = mix3(q, p, u), o = (u - 0.5) * br; g.add('tor', [m[0] + o * 0.5, m[1] - (j === 1 ? br * 0.52 : 0), m[2]], [0.3, 0.3, 0.3], mix3(C.steel, C.s2, br), { ry: ry + 0.21, rx: j % 2 ? 0 : Math.PI / 2, rz: br * (u - 0.4) * 3, m: 0.9, r: 0.22 }); }); }
     }
     /* ancora esterna: un faro che confronta la testa della catena */
@@ -469,14 +469,75 @@
       if (foc < 0.4 && !nar) AU.fam.forEach(function (f) { g.label([f.x, 0.05, f.z + 0.14], t(f.k)); }); s.lt = T;
     } };
 
-  /* SPAZIO: una stanza misurata con il telefono */
-  S.spazio = { cam: [0.7, 0.55, 9.2], at: [0, 0.8, 0], hero: 2.6, draw: function (g, T) {
-    var wall = C.d ? [0.6, 0.62, 0.66] : [0.95, 0.94, 0.92], u = (T / 6) % 1, k1 = win(u, 0.05, 0.25), k2 = win(u, 0.28, 0.48), k3 = win(u, 0.5, 0.68), off = 1 - win(u, 0.93, 1);
-    g.add('box', [0, 0.05, 0], [4.2, 0.1, 3.2], [0.66, 0.49, 0.33], MAT); for (var i = 0; i < 7; i++) g.add('slab', [0, 0.103, -1.35 + i * 0.45], [4.15, 0.008, 0.014], [0.45, 0.32, 0.21], MAT);
-    g.add('box', [0, 1.05, -1.6], [4.2, 1.9, 0.1], wall, MAT); g.add('box', [-2.1, 1.05, 0], [0.1, 1.9, 3.2], wall, MAT); g.add('box', [0.7, 1.2, -1.55], [1.2, 0.85, 0.06], C.dark, SAT); g.add('slab', [0.7, 1.2, -1.515], [1.08, 0.73, 0.03], C.s1, { e: 0.35 });
-    g.add('box', [-1.35, 0.38, -0.95], [1.2, 0.36, 0.8], C.s1, MAT); g.add('box', [-1.35, 0.68, -1.28], [1.2, 0.5, 0.18], C.s1, MAT); g.add('box', [0.75, 0.48, 0.25], [1.0, 0.07, 0.65], C.pale, SAT); [[-0.42, -0.25], [0.42, -0.25], [-0.42, 0.25], [0.42, 0.25]].forEach(function (q) { g.add('box', [0.75 + q[0], 0.28, 0.25 + q[1]], [0.06, 0.36, 0.06], C.dark, SAT); });
-    var ph = [2.45, 1.3, 1.2]; g.add('box', ph, [0.52, 0.98, 0.07], C.black, { ry: 0.65, rx: -0.12, r: 0.25 }); g.add('slab', [ph[0] + 0.024, ph[1] + 0.005, ph[2] + 0.032], [0.46, 0.88, 0.02], C.s3, { ry: 0.65, rx: -0.12, e: 0.55 });
-    [[[-2.0, 0.16, 1.35], [2.0, 0.16, 1.35], k1, '4,20 m'], [[1.95, 0.16, -1.5], [1.95, 0.16, 1.3], k2, '3,20 m'], [[-1.98, 0.12, -1.48], [-1.98, 2.0, -1.48], k3, '1,90 m']].forEach(function (q) { var k = q[2] * off; if (k < 0.02) return; var e = mix3(q[0], q[1], k); g.rod(q[0], e, 0.022, C.s2, { e: 0.9 }); [q[0], e].forEach(function (w) { g.add('sph', w, [0.12, 0.12, 0.12], C.s2, { e: 0.8 }); }); g.rod(ph, e, 0.006, C.s2, { e: 0.8 }); if (k > 0.9) g.label(mix3(q[0], q[1], 0.5).map(function (v, j) { return v + (j === 1 ? 0.24 : 0); }), window.I18N && window.I18N.lang() === 'en' ? q[3].replace(',', '.') : q[3], 1); });
+  /* timbra un modellino (coordinate locali) nel mondo: posizione, scala, luminosità */
+  function stamp(g, fn, x, y, z, k, T, c, dim) {
+    var n = new Pen(); fn(n, function (a, b, d) { return [x + a * k, y + b * k, z + d * k]; }, T, c); dim = dim === undefined ? 1 : dim;
+    Object.keys(n.b).forEach(function (kk) { var a = n.b[kk], o = g.b[kk] || (g.b[kk] = []); for (var r = 0; r < a.length; r += 18) for (var q = 0; q < 18; q++) { var v = a[r + q]; if (q < 11 && q % 4 !== 3) v *= k; if (q >= 12 && q < 15) v = mix(C.d ? 0.2 : 0.82, v, dim); if (q === 15) v *= dim; o.push(v); } });
+  }
+  /* chi sono: quattro tappe, un solo cavo */
+  var STEP = [
+    function (g, p, T, c) { g.add('box', p(-0.28, 0.55, -0.15), [0.62, 1.1, 0.34], C.pale, SAT); g.add('box', p(-0.28, 0.55, 0.03), [0.52, 0.98, 0.02], C.dark, SAT); [0.82, 0.55, 0.28].forEach(function (y, r) { for (var i = 0; i < 5; i++) { g.add('box', p(-0.48 + i * 0.1, y, 0.07), [0.085, 0.18, 0.07], [C.steel, C.s1, C.steel, C.s3, C.steel][(i + r) % 5], SAT); g.add('sph', p(-0.48 + i * 0.1, y + 0.05, 0.11), [0.025, 0.025, 0.025], C.s3, { e: Math.sin(T * 5 + i * 2 + r * 3) > 0 ? 1 : 0.1 }); } }); g.add('box', p(0.42, 0.22, 0.28), [0.95, 0.07, 0.34], C.black, SAT); [0, 0.35, 0.8].forEach(function (x) { g.add('box', p(x + 0.02, 0.1, 0.28), [0.05, 0.2, 0.3], C.steel, MET); }); for (var i = 0; i < 3; i++) { var u = (T * 0.22 + i / 3) % 1, s = Math.min(1, u * 8, (1 - u) * 8); g.add('box', p(-0.02 + u * 0.88, 0.34, 0.28), [0.17 * s, 0.17 * s, 0.17 * s], c, SAT); } },
+    function (g, p, T, c) { var a = 0.5 * sin(T * 0.9), s = 1.05 + 0.18 * sin(T * 1.3), e = -1.35 + 0.3 * sin(T * 1.3 + 1), sh = [0, 0.42, 0], el = [sin(a) * cos(s) * 0.52, 0.42 + sin(s) * 0.52, cos(a) * cos(s) * 0.52], w = [el[0] + sin(a) * cos(s + e) * 0.46, el[1] + sin(s + e) * 0.46, el[2] + cos(a) * cos(s + e) * 0.46], P = function (q) { return p(q[0], q[1], q[2] - 0.2); }; g.add('cyl', p(0, 0.08, -0.2), [0.62, 0.16, 0.62], C.dark, MET); g.add('cyl', p(0, 0.27, -0.2), [0.36, 0.26, 0.36], c, SAT); g.add('sph', P(sh), [0.3, 0.3, 0.3], C.dark, SAT); g.rod(P(sh), P(el), 0.085, c, SAT); g.add('sph', P(el), [0.22, 0.22, 0.22], C.dark, SAT); g.rod(P(el), P(w), 0.06, c, SAT); g.add('sph', P(w), [0.14, 0.14, 0.14], C.steel, MET); [-0.05, 0.05].forEach(function (d) { g.add('box', p(w[0] + d, w[1] - 0.12, w[2] - 0.2), [0.025, 0.17, 0.05], C.steel, MET); }); g.add('box', p(0.55, 0.12, 0.35), [0.24, 0.24, 0.24], C.pale, SAT); },
+    function (g, p, T, c) { g.add('slab', p(-0.35, 0.07, 0.3), [0.72, 0.06, 0.6], [0.09, 0.3, 0.31], SAT); g.add('box', p(-0.35, 0.14, 0.3), [0.24, 0.08, 0.24], C.black, SAT); for (var i = 0; i < 6; i++) g.add('cyl', p(-0.62 + i * 0.1, 0.16, 0.06), [0.07, 0.13, 0.07], C.steel, MET); g.rod(p(-0.2, 0.55, -0.35), p(0.45, 0.55, -0.35), 0.38, C.steel, MET); for (i = 0; i < 12; i++) { var a = i * TAU / 12; g.add('box', p(0.12, 0.55 + 0.4 * sin(a), -0.35 + 0.4 * cos(a)), [0.58, 0.05, 0.09], C.dark, { rx: -a, m: 0.7, r: 0.4 }); } g.add('tor', p(0.47, 0.55, -0.35), [0.62, 0.9, 0.62], [0.8, 0.48, 0.25], { rz: Math.PI / 2, m: 0.7, r: 0.35 }); g.rod(p(0.4, 0.55, -0.35), p(0.78, 0.55, -0.35), 0.07, C.pale, MET); for (i = 0; i < 3; i++) { a = T * 3 + i * TAU / 3; g.add('box', p(0.8, 0.55 + 0.13 * sin(a), -0.35 + 0.13 * cos(a)), [0.05, 0.07, 0.07], c, { rx: -a, e: 0.3 }); } },
+    function (g, p, T, c) { g.add('cyl', p(0, 0.08, 0), [1.15, 0.12, 1.15], C.dark, SAT); g.add('sph', p(0, 0.62, 0), [0.4, 0.4, 0.4], C.white, { m: 0.2, r: 0.15 }); g.add('tor', p(0, 0.62, 0), [0.62, 0.5, 0.62], c, { rx: 0.4, rz: T * 0.6, e: 0.4 }); for (var i = 0; i < 6; i++) { var a = i * TAU / 6 + T * 0.35, q = p(cos(a) * 0.6, 0.55 + 0.16 * sin(a * 2 + T), sin(a) * 0.6); g.add('box', q, [0.2, 0.2, 0.2], [C.s1, C.s3, C.g3][i % 3], { ry: -a, m: 0.2, r: 0.3 }); g.rod(p(0, 0.62, 0), q, 0.012, C.steel, MET); var u = (T * 0.7 + i / 6) % 1; g.add('sph', mix3(p(0, 0.62, 0), q, i % 2 ? u : 1 - u), [0.07, 0.07, 0.07], C.s2, { e: 0.9 }); } }
+  ];
+  S.path = { asp: 2.5, cam: [0.1, 0.34, 7.3], at: [0, 0.62, 0.1], hero: 1, hot: 0.09, view: function (s) { return s.w < 560 ? { at: [0, 0.35, 0], k: 0.6 } : { at: [0, 0.62, 0.1], k: 1 }; }, tap: function (s, i) { doc.dispatchEvent(new CustomEvent('pathpick', { detail: i })); }, draw: function (g, T, s) {
+    var sel = LS('path', -1), nar = s.w < 560, X = nar ? [[-1.15, -1.3], [1.15, -1.3], [-1.15, 1.25], [1.15, 1.25]] : [[-3.55, 0.25], [-1.2, -0.25], [1.2, 0.25], [3.55, -0.25]], up = lerpTo(s, 'up', X.map(function (q, i) { return i === sel ? 1 : s.hv === i ? 0.5 : 0; })), i, k; s.hit = [];
+    var way = function (u) { var f = Math.max(0, Math.min(2.999, u * 3)), j = Math.floor(f), w = f - j, a = X[j], b = X[j + 1]; w = w * w * (3 - 2 * w); return [mix(a[0], b[0], f - j), 0.05, mix(a[1], b[1], w) + 0.72]; };
+    for (i = 0; i < 48; i++) g.rod(way(i / 48), way((i + 1) / 48), 0.035, C.dark, SAT); for (i = 0; i < 14; i++) { k = (i / 14 + T * 0.07) % 1; var q = way(k); g.add('sph', [q[0], 0.09, q[2]], [0.11, 0.11, 0.11], C.s2, { e: 0.9 }); }
+    X.forEach(function (q, j) { var u = up[j], y = 0.1 + u * 0.22; g.add('cyl', [q[0], y - 0.06, q[1]], [1.95, 0.12, 1.95], mix3(C.floor, C.d ? C.white : C.dark, 0.1), { r: 0.5 }); g.add('tor', [q[0], y, q[1]], [1.98, 0.6, 1.98], mix3(C.steel, C.s2, u), { e: u * 0.6 }); stamp(g, STEP[j], q[0], y, q[1], 1.02, T + j, [C.s1, C.s2, C.s2, C.s3][j], 1); s.hit.push([q[0], y + 0.6, q[1]]); });
+  } };
+
+  /* ponte trifase a tiristori: la tensione d'uscita è quella calcolata da NEXUS (assets/data/nexus-b6.json) */
+  S.b6 = { asp: 1.9, cam: [0.3, 0.42, 11.6], at: [0, 1.15, -0.4], hero: 2.2, view: function (s) { return { at: [0, 1.15, -0.4], k: s.w < 560 ? 0.8 : 1 }; }, draw: function (g, T, s) {
+    var d = LS('b6', null); if (!d) return; var N = d.vd.length, per = 7, u = (T / per) % 1, ix = Math.floor(u * N) % N, vd = d.vd[ix], al = d.a / 360, i, k, PH = [-Math.PI, Math.PI / 3, -Math.PI / 3], pc = [C.s1, C.s2, C.s3], cu = [0.78, 0.5, 0.28];
+    var ph = function (k, x) { return Math.sin(TAU * x + PH[k]); }, best = function (x, sg) { var b = 0, m = -9; for (var k = 0; k < 3; k++) { var v = sg * ph(k, x); if (v > m) { m = v; b = k; } } return b; }, on = vd > 4, up = best(u - al, 1), lo = best(u - al, -1), X = [-1.25, 0, 1.25];
+    g.add('slab', [0.2, 0.05, 0], [7.8, 0.08, 3.7], C.d ? [0.06, 0.16, 0.15] : [0.16, 0.36, 0.33], SAT);
+    /* sorgenti, sbarre, tiristori */
+    X.forEach(function (x, k) { var z = (k - 1) * 1.05, yb = 1.02 + k * 0.17, xs = -2.55 + k * 0.17, act = on && (up === k || lo === k), w = { m: 0.8, r: 0.3, e: act ? 0.12 : 0 }; for (i = 0; i < 6; i++) g.add('tor', [-3.2, 0.2 + i * 0.095, z], [0.62, 1.1, 0.62], mix3(pc[k], C.dark, 0.12), { m: 0.4, r: 0.35, e: 0.1 + 0.25 * Math.max(0, ph(k, u)) }); g.rod([-3.2, 0.1, z], [-3.2, yb, z], 0.07, C.steel, MET);
+      [[[-3.2, yb, z], [xs, yb, z]], [[xs, yb, z], [xs, yb, 0]], [[xs, yb, 0], [x, yb, 0]], [[x, yb, 0], [x, 0.16, 0]], [[x, 0.16, -1.5], [x, 0.16, 1.5]]].forEach(function (q) { g.rod(q[0], q[1], 0.034, cu, w); });
+      [[-0.78, up], [0.78, lo]].forEach(function (q) { var a = on && q[1] === k; g.add('cyl', [x, 0.3, q[0]], [0.66, 0.16, 0.66], C.dark, MET); g.add('cyl', [x, 0.41, q[0]], [0.52, 0.1, 0.52], a ? pc[k] : C.steel, a ? { e: 0.85 } : MET); g.add('cyl', [x, 0.5, q[0]], [0.62, 0.09, 0.62], C.steel, MET); if (a) g.add('tor', [x, 0.42, q[0]], [0.86, 0.5, 0.86], pc[k], { e: 0.9 }); });
+      g.label([-3.2, yb + 0.28, z], ['A', 'B', 'C'][k], act); });
+    g.rod([-1.5, 0.16, -1.5], [3.2, 0.16, -1.5], 0.05, cu, MET); g.rod([-1.5, 0.16, 1.5], [3.2, 0.16, 1.5], 0.05, cu, MET); g.rod([3.2, 0.16, -1.5], [3.2, 0.16, -0.6], 0.05, cu, MET); g.rod([3.2, 0.16, 0.6], [3.2, 0.16, 1.5], 0.05, cu, MET); g.label([2.1, 0.42, -1.5], '+'); g.label([2.1, 0.42, 1.5], '−');
+    var h = Math.pow(vd / 245, 2); g.rod([3.2, 0.42, -0.6], [3.2, 0.42, 0.6], 0.2, mix3(C.pale, [1, 0.45, 0.15], h * 0.8), { e: h * 0.75 }); for (i = 0; i < 5; i++) g.add('tor', [3.2, 0.42, -0.46 + i * 0.23], [0.52, 0.52, 0.52], C.steel, { rx: Math.PI / 2, m: 0.9, r: 0.3 });
+    /* corrente: solo lungo la strada che conduce davvero */
+    if (on) { var side = function (k, sg) { var x = X[k], z = (k - 1) * 1.05, yb = 1.02 + k * 0.17, xs = -2.55 + k * 0.17; return [[-3.2, yb, z], [xs, yb, z], [xs, yb, 0], [x, yb, 0], [x, 0.24, 0], [x, 0.58, sg * 0.78], [x, 0.24, sg * 1.5], [3.2, 0.24, sg * 1.5], [3.2, 0.42, 0]]; }, L = side(up, -1).concat(side(lo, 1).reverse().slice(1)), D = [0]; for (i = 1; i < L.length; i++) D.push(D[i - 1] + Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1], L[i][2] - L[i - 1][2])); var tot = D[D.length - 1]; for (k = 0; k < 34; k++) { var w = ((k / 34 + T * 0.09) % 1) * tot, j = 0; while (D[j + 1] < w) j++; var p = mix3(L[j], L[j + 1], (w - D[j]) / (D[j + 1] - D[j])), r = 0.08 + 0.05 * vd / 245; g.add('sph', [p[0], p[1] + 0.05, p[2]], [r, r, r], [1, 0.86, 0.5], { e: 1 }); } }
+    /* oscilloscopio sul fondo */
+    var Wx = function (q) { return -3.35 + q * 6.9; }, Wy = function (v) { return 1.72 + v / 245 * 0.92; }, zw = -2.32; g.add('slab', [0.1, 1.95, zw - 0.09], [7.3, 2.2, 0.08], C.black, { r: 0.25 }); g.add('slab', [0.1, Wy(0), zw - 0.035], [6.9, 0.012, 0.01], C.steel, { e: 0.25 });
+    for (k = 0; k < 3; k++) for (i = 0; i < 70; i++) { var a0 = i / 70, a1 = (i + 1) / 70; g.rod([Wx(a0), Wy(141.4 * ph(k, a0)), zw], [Wx(a1), Wy(141.4 * ph(k, a1)), zw], 0.011, pc[k], { e: 0.6 }, 'box'); }
+    for (i = 0; i < 199; i++) { var b0 = d.vd[Math.floor(i / 200 * N)], b1 = d.vd[Math.floor((i + 1) / 200 * N)], past = i / 200 < u; g.rod([Wx(i / 200), Wy(b0), zw + 0.03], [Wx((i + 1) / 200), Wy(b1), zw + 0.03], past ? 0.024 : 0.012, past ? [1, 0.86, 0.5] : C.steel, { e: past ? 1 : 0.35 }, 'box'); }
+    g.add('sph', [Wx(u), Wy(vd), zw + 0.06], [0.13, 0.13, 0.13], C.white, { e: 1 }); g.label([Wx(u), Wy(vd) + 0.24, zw], (window.I18N ? window.I18N.fmt(vd, 0) : vd) + ' V', 1);
+  } };
+
+  /* deriva: la fila blu è il contatore intero, quella arancio il double con lo scarto calcolato nella demo */
+  S.drift = { asp: 1.5, cam: [-0.5, 0.36, 9.8], at: [0, 0.6, 0], hero: 1, draw: function (g, T, s) {
+    var d = LS('drift', null); if (!d) return; var n = 30, e = lerpTo(s, 'e', Array.apply(null, Array(n)).map(function (_, i) { return d.e[Math.round(i / (n - 1) * (d.e.length - 1))]; })), run = (T * 0.22) % 1.25, i;
+    g.add('slab', [0, 0.03, 0], [7.2, 0.05, 2.9], C.dark, SAT); for (i = 0; i <= 10; i++) g.add('slab', [-3.4 + i * 0.68, 0.06, 0], [0.015, 0.012, 2.7], C.steel, { e: 0.15 });
+    for (i = 0; i < n; i++) { var x = -3.35 + i * 0.231, q = i / (n - 1), li = Math.max(0, 1 - Math.abs(q - run) * 14), dv = e[i], y = 0.62; g.add('box', [x, y, -0.62], [0.19, 0.19, 0.42], C.s1, { m: 0.3, r: 0.3, e: li * 0.7 }); g.add('box', [x, y + dv * 0.95, 0.62], [0.19, 0.19, 0.42], mix3(C.s1, C.s2, Math.min(1, Math.abs(dv) * 2)), { m: 0.3, r: 0.3, e: li * 0.7, rz: i ? (dv - e[i - 1]) * 2 : 0 }); g.add('slab', [x, y, 0.62], [0.19, 0.012, 0.42], C.steel, { e: 0.2 }); if (Math.abs(dv) > 0.02) g.rod([x, y, 0.86], [x, y + dv * 0.95, 0.86], 0.012, C.s2, { e: 0.6 }); }
+    g.label([-3.2, 1.05, -0.62], t('js.s_int')); g.label([-3.2, 1.05, 0.62], 'double'); g.label([3.5, 0.62 + e[n - 1] * 0.95 + (e[n - 1] < 0 ? -0.34 : 0.34), 0.62], d.lab, 1); s.lt = T;
+  } };
+
+  /* SPAZIO: misura, arreda, prova, cambia stile */
+  var PAL = [[[0.66, 0.49, 0.33], [0.2, 0.42, 0.46], [0.94, 0.92, 0.88]], [[0.82, 0.72, 0.58], [0.72, 0.36, 0.24], [0.86, 0.9, 0.84]], [[0.5, 0.52, 0.54], [0.84, 0.62, 0.2], [0.93, 0.88, 0.83]], [[0.34, 0.25, 0.2], [0.33, 0.45, 0.34], [0.78, 0.83, 0.88]]];
+  S.spazio = { cam: [0.72, 0.6, 9.4], at: [0, 0.65, 0], hero: 8.5, draw: function (g, T, s) {
+    var o = LS('spazio', null), st, tt; if (o && o.step >= 0) { if (s.stN !== o.n) { s.stN = o.n; s.st0 = T; } st = o.step; tt = T - s.st0; } else { st = Math.floor(T / 6) % 4; tt = T % 6; }
+    if (!s.play) tt = [3, 5, 1.9, 1][st]; if (s.shown !== st) { s.shown = st; doc.dispatchEvent(new CustomEvent('spaziostep', { detail: st })); }
+    var fp = st === 3 ? tt / 1.5 : 0, a = PAL[Math.floor(fp) % 4], b = PAL[(Math.floor(fp) + 1) % 4], f = win(fp % 1, 0.7, 1), fl = mix3(a[0], b[0], f), so = mix3(a[1], b[1], f), wa = mix3(a[2], b[2], f); if (C.d) wa = mix3(wa, [0, 0, 0], 0.22);
+    g.add('box', [0, 0.05, 0], [4.4, 0.1, 3.4], fl, MAT); for (var i = 0; i < 8; i++) g.add('slab', [0, 0.103, -1.5 + i * 0.43], [4.35, 0.008, 0.012], mix3(fl, [0, 0, 0], 0.3), MAT);
+    g.add('box', [0, 1.05, -1.7], [4.4, 1.9, 0.1], wa, MAT); g.add('box', [-2.2, 1.05, 0], [0.1, 1.9, 3.4], wa, MAT); g.add('box', [0.9, 1.25, -1.64], [1.3, 0.9, 0.06], C.dark, SAT); g.add('slab', [0.9, 1.25, -1.605], [1.18, 0.78, 0.03], [0.62, 0.8, 0.95], { e: 0.45 }); g.add('box', [0.9, 1.25, -1.58], [0.04, 0.8, 0.03], C.dark, SAT);
+    var drop = function (j) { return st === 0 ? -1 : st === 1 ? win(tt, 0.3 + j * 0.5, 0.95 + j * 0.5) : 1; }, put = function (j, fn) { var k = drop(j); if (k <= 0.01) return; fn((1 - k) * (1 - k) * 2.4, k); };
+    put(0, function (y) { g.add('slab', [0.35, 0.115 + y, 0.35], [2.0, 0.02, 1.35], mix3(so, C.white, 0.55), MAT); });
+    /* prova: il divano scorre, tocca il tavolino, torna dove ci sta */
+    var sx = 0.35, sz = -0.85, hit = 0; if (st === 2) { var m = tt % 5, go = win(m, 0.4, 1.5) * (1 - win(m, 2.7, 3.7)); sz = -0.85 + go * 0.72; hit = sz > -0.42 ? 1 : 0; }
+    var sc = hit ? mix3(so, C.s2, 0.85) : so, se = hit ? { m: 0, r: 0.7, e: 0.25 } : MAT;
+    put(1, function (y) { g.add('box', [sx, 0.32 + y, sz], [1.7, 0.28, 0.78], sc, se); g.add('box', [sx, 0.58 + y, sz - 0.32], [1.7, 0.5, 0.18], sc, se); [-0.8, 0.8].forEach(function (d) { g.add('box', [sx + d, 0.45 + y, sz], [0.16, 0.42, 0.78], sc, se); }); [-0.38, 0.38].forEach(function (d) { g.add('box', [sx + d, 0.5 + y, sz + 0.05], [0.7, 0.13, 0.6], mix3(sc, C.white, 0.14), se); }); });
+    put(2, function (y) { g.add('box', [0.35, 0.4 + y, 0.4], [0.95, 0.06, 0.55], [0.55, 0.38, 0.25], SAT); [[-0.4, -0.2], [0.4, -0.2], [-0.4, 0.2], [0.4, 0.2]].forEach(function (q) { g.add('box', [0.35 + q[0], 0.24 + y, 0.4 + q[1]], [0.05, 0.28, 0.05], C.dark, SAT); }); g.add('cyl', [0.5, 0.49 + y, 0.4], [0.16, 0.12, 0.16], C.white, SAT); });
+    put(3, function (y) { g.add('box', [-1.85, 0.62 + y, 0.2], [0.42, 1.04, 1.3], [0.62, 0.46, 0.32], SAT); [0.35, 0.68, 1.0].forEach(function (h) { g.add('box', [-1.66, h + y, 0.2], [0.1, 0.24, 1.18], C.dark, MAT); for (var i = 0; i < 8; i++) g.add('box', [-1.65, h - 0.02 + y, -0.3 + i * 0.13], [0.13, 0.16 + 0.05 * rnd(i + h * 9), 0.07], [so, C.pale, C.s2, C.s3][Math.floor(rnd(i * 3 + h) * 4)], MAT); }); });
+    put(4, function (y) { g.add('cyl', [1.75, 0.13 + y, -1.2], [0.34, 0.05, 0.34], C.dark, MET); g.rod([1.75, 0.13 + y, -1.2], [1.75, 1.25 + y, -1.2], 0.022, C.steel, MET); g.add('cone', [1.75, 1.35 + y, -1.2], [0.46, 0.34, 0.46], [1, 0.88, 0.64], { e: 0.75 }); });
+    put(5, function (y) { g.add('cyl', [1.75, 0.22 + y, 1.15], [0.34, 0.26, 0.34], C.pale, SAT); for (var i = 0; i < 9; i++) { var a = i * 2.4, r = 0.13 + 0.12 * rnd(i); g.add('sph', [1.75 + cos(a) * r, 0.55 + y + 0.32 * rnd(i + 4), 1.15 + sin(a) * r], [0.24, 0.2, 0.24], mix3([0.2, 0.45, 0.25], [0.45, 0.65, 0.3], rnd(i + 8)), MAT); } });
+    if (st === 2) { var lb = hit ? 1 : 0; g.add('slab', [sx, 0.13, sz], [1.86, 0.015, 0.94], hit ? C.s2 : C.s3, { e: 0.8 }); g.label([sx, 1.15, sz], t(lb ? 'js.sz_hit' : 'js.sz_fit'), lb); }
+    if (st === 0) { var ph = [2.3, 1.25, 1.55]; g.add('box', ph, [0.5, 0.96, 0.07], C.black, { ry: 0.72, rx: -0.12, r: 0.25 }); g.add('slab', [ph[0] + 0.027, ph[1] + 0.005, ph[2] + 0.03], [0.44, 0.86, 0.02], C.s3, { ry: 0.72, rx: -0.12, e: 0.55 });
+      [[[-2.1, 0.16, 1.5], [2.1, 0.16, 1.5], 0.3, 4.2], [[2.05, 0.16, -1.6], [2.05, 0.16, 1.4], 1.4, 3.2], [[-2.08, 0.12, -1.58], [-2.08, 1.98, -1.58], 2.5, 1.9]].forEach(function (q) { var k = win(tt, q[2], q[2] + 0.9); if (k < 0.02) return; var e = mix3(q[0], q[1], k); g.rod(q[0], e, 0.022, C.s2, { e: 0.9 }); [q[0], e].forEach(function (w) { g.add('sph', w, [0.12, 0.12, 0.12], C.s2, { e: 0.8 }); }); g.rod(ph, e, 0.006, C.s2, { e: 0.8 }); if (k > 0.8) g.label(mix3(q[0], q[1], 0.5).map(function (v, j) { return v + (j === 1 ? 0.24 : 0); }), (window.I18N ? window.I18N.fmt(q[3], 2) : q[3]) + ' m', 1); }); }
   } };
 
   /* ---- disegno ---------------------------------------------------------------------------------- */

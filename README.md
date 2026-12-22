@@ -18,6 +18,7 @@ assets/js/i18n.js            motore delle traduzioni + stringhe italiane usate d
 assets/js/lang/en.js, fr.js  dizionari EN/FR
 assets/js/charts.js          grafici e schema del banco HIL
 assets/js/motor3d.js         motore IPM in WebGL2, punto di lavoro FOC e mappa di efficienza
+assets/js/nexus.js          ponte a tiristori (dati in assets/data/nexus-b6.json), galleria NEXUS, tappe, passi di SPAZIO
 assets/js/field.js          sfondo «campo»: una nuvola di punti che cambia forma con la sezione; gestisce anche la scelta dello sfondo
 assets/js/purdue.js         scena OT sui livelli Purdue con decoder Modbus/TCP (stesse regole di Cybersecurity-AEGIS)
 assets/js/pinn.js           PINN addestrata dal vivo nel browser
@@ -56,6 +57,10 @@ node tools/check-theme.js
 - Un tema è un blocco `:root[data-skin="…"]` in `main.css`, una voce in `SKIN` (script in testa a `index.html`) e un pulsante `[data-look]`. Poi: `node tools/check-theme.js`.
 - Le demo del laboratorio pubblicano il loro stato con `pub()` (`lab.js`); la scena 3D gemella lo legge da `window.__labS`.
 - I 31 modellini di CFDML sono in `MOD` (`scenes3d.js`): uno per ogni `id` dell’inventario in `lab.js`.
+
+## Dati di NEXUS
+
+`assets/data/nexus-b6.json` viene dal transitorio di NEXUS Cockpit (backend Python, trapezi, dt 10 µs, 40 ms) sul ponte B6 a tiristori con α da 0° a 90°: si tiene il secondo periodo, 400 campioni per angolo. `mean` è la media su 1.000 campioni, `th` la formula per carico resistivo. Lo scarto massimo è 0,39% (α = 90°). Alle commutazioni la corrente di sorgente ha picchi non fisici, quindi non è pubblicata.
 
 ## Licenze
 
