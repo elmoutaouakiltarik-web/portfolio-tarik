@@ -1,6 +1,6 @@
 /* Traductions françaises (chargées à la demande par i18n.js) */
 window.__DICT.fr = {
- "meta.description": "Ingénieur IA industrielle et systèmes agentiques à Reggio Emilia (Italie) : agents LLM local-first, substituts physiques (PINN, FNO) et logiciel de contrôle validé en hardware-in-the-loop.",
+ "meta.description": "Ingénieur IA industrielle et systèmes agentiques à Reggio Emilia (Italie) : agents LLM local-first, substituts physiques (PINN, FNO) et logiciel de contrôle pour l’électronique de puissance.",
  "a11y.skip": "Aller au contenu",
  "a11y.nav": "Sections",
  "a11y.lang": "Langue du site",
@@ -37,7 +37,7 @@ window.__DICT.fr = {
  "fig.rag": "RAG hybride sur 28 requêtes ; 0,96 avec les vecteurs seuls",
  "fig.suites_n": "126 suites de tests",
  "fig.suites": "plateforme agentique DevForge, plus de 100 modules",
- "fig.hil": "traction électrique : modèle et firmware FOC validés en HIL",
+ "fig.hil": "traction électrique : modèle et firmware FOC, avec banc HIL",
  "work.title": "Projets choisis",
  "work.intro": "Dépôts publics avec benchmarks reproductibles. Les graphiques sont tracés à partir des fichiers de résultats versionnés dans chaque dépôt.",
  "psb.tests": "84 tests",

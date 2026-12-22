@@ -97,7 +97,7 @@
     }
     function ask() { if (!tm) tm = requestAnimationFrame(function () { tm = 0; draw(); }); }
     inp.forEach(function (i) { i.addEventListener('input', ask); }); doc.addEventListener('langchange', draw);
-    function go() { if (seen) return; seen = true; fetch('assets/data/wing-net.bin?v=20261224a').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { load(b); draw(); }).catch(function () { host.closest('figure').hidden = true; }); }
+    function go() { if (seen) return; seen = true; fetch('assets/data/wing-net.bin?v=20261225a').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { load(b); draw(); }).catch(function () { host.closest('figure').hidden = true; }); }
     if ('IntersectionObserver' in root) new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '900px' }).observe(host); else go();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();

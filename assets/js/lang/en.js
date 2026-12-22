@@ -1,6 +1,6 @@
 /* English translations (loaded on demand by i18n.js) */
 window.__DICT.en = {
- "meta.description": "Industrial AI and agentic systems engineer in Reggio Emilia, Italy: local-first LLM agents, physics-ML surrogates (PINN, FNO) and control software validated in hardware-in-the-loop.",
+ "meta.description": "Industrial AI and agentic systems engineer in Reggio Emilia, Italy: local-first LLM agents, physics-ML surrogates (PINN, FNO) and control software for power electronics.",
  "a11y.skip": "Skip to content",
  "a11y.nav": "Sections",
  "a11y.lang": "Site language",
@@ -37,7 +37,7 @@ window.__DICT.en = {
  "fig.rag": "hybrid RAG on 28 queries; 0.96 with vectors alone",
  "fig.suites_n": "126 test suites",
  "fig.suites": "DevForge agentic platform, over 100 modules",
- "fig.hil": "electric traction: model and FOC firmware validated in HIL",
+ "fig.hil": "electric traction: model and FOC firmware, with a HIL bench",
  "work.title": "Selected work",
  "work.intro": "Public repositories with reproducible benchmarks. The charts are drawn from the result files committed in each repository.",
  "psb.tests": "84 tests",

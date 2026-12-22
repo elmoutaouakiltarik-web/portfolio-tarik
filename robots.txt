@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://elmoutaouakiltarik-web.github.io/portfolio-tarik/sitemap.xml
