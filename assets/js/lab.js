@@ -704,7 +704,8 @@
 
   window.__lab = renderAll;
   function start() {
-    renderAll();
+    /* al primo giro un grafico alla volta, nei momenti liberi */
+    window.__u.slices(Object.keys(MOUNTS).map(function (id) { return function () { var host = document.getElementById(id); if (host) MOUNTS[id](host); }; }));
     document.addEventListener('langchange', renderAll);
     var lastW = window.innerWidth, timer = 0;
     window.addEventListener('resize', function () {

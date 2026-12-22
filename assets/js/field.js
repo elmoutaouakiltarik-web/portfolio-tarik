@@ -2,17 +2,12 @@
    Le forme sono calcolate qui, non sono immagini: linee di flusso di una macchina a 8 poli, piste di un
    circuito stampato, rete neurale, avvolgimento toroidale, scia di von Kármán (linee di corrente della
    doppia fila di vortici), equazione del calore, tre fasi nello spazio, coppia di ingranaggi, rete di agenti.
-   Una chiamata di disegno per fotogramma: il movimento sta nello shader. */
-(function () {
+   Una chiamata di disegno per fotogramma: il movimento sta nello shader. Questo file gira due volte: nella pagina
+   (scelta dello sfondo, eventi) e in un worker, che calcola le forme e disegna senza fermare lo scorrimento. */
+(function (self) {
   'use strict';
-  var doc = document, root = doc.documentElement, cv = doc.querySelector('.bgfield'), K = 'bg';
-  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var badge = doc.querySelector('.bgflow-badge'), btns = [].slice.call(doc.querySelectorAll('.bgflow-badge__btn, .look__pause')), txt = badge && badge.querySelector('.bgflow-badge__name');
-  var t = function (k) { return window.I18N ? window.I18N.t(k) : k; }, TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
+  var TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
   var seed = 7; function R() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  function css(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
-  function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
-
   /* ---- forme: ogni linea è un elenco di punti; col = indice del colore ------------------------------ */
   function pack(lines, N) {           /* distribuisce N punti in proporzione alla lunghezza delle linee */
     var tot = 0, i, o = new Float32Array(N * 4), n = 0;
@@ -124,34 +119,71 @@
     ' float dep=clamp((4.7-z)/2.2,.22,1.);vC=vec4(col,(.5+.5*g+.25*mid)*dep);gl_PointSize=uSize*(.8+1.5*g+.5*mid)*(2.6/z);}'].join('\n');
   var FS = '#version 300 es\nprecision mediump float;in vec4 vC;uniform float uA;out vec4 o;void main(){vec2 d=gl_PointCoord*2.-1.;float r=dot(d,d);if(r>1.)discard;float a=vC.a*uA*(1.-r*r);o=vec4(vC.rgb*a,a);}';
 
-  var gl, pr, U = {}, N = 0, vao, bA, bB, buf = {}, from = 'main', to = 'main', want = 'main', k = 1, T = 14, raf = 0, last = 0, on = false, paused = false, W = 0, H = 0, dpr = 1, col = [], px = 0, py = 0, sx = 0, sy = 0, Q = 1, slow = 0, kick2 = 0;
-  function init() {
-    if (gl) return true; gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power' }); if (!gl) return false;
+  /* ---- disegno: riceve messaggi, tiene il proprio ciclo --------------------------------------------- */
+  function Core(cv, small, frame, lost) {
+    var gl, pr, U = {}, N = 0, vao, bA, bB, buf = {}, from = 'main', to = 'main', want = 'main', k = 1, T = 14, raf = 0, last = 0, on = false, paused = false, still = false, W = 0, H = 0, iw = 1, ih = 1, dr = 1, dpr = 1, col = [], dark = false, px = 0, py = 0, sx = 0, sy = 0, Q = 1, slow = 0, kick2 = 0, odd = 0;
+    gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+    var soft = !gl; if (soft) gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) throw new Error('webgl2');
+    if (soft) Q = 0.5;
     pr = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (s) { var x = gl.createShader(s[0]); gl.shaderSource(x, s[1]); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(pr, x); });
     gl.linkProgram(pr); ['uT', 'uMix', 'uAsp', 'uSize', 'uMotion', 'uK', 'uPtr', 'uPA', 'uPB', 'uRA', 'uRB', 'uC', 'uSc', 'uA'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
-    N = innerWidth < 760 ? 16000 : 44000; vao = gl.createVertexArray(); gl.bindVertexArray(vao); bA = gl.createBuffer(); bB = gl.createBuffer();
+    N = small ? 16000 : soft ? 14000 : 44000; vao = gl.createVertexArray(); gl.bindVertexArray(vao); bA = gl.createBuffer(); bB = gl.createBuffer();
     [bA, bB].forEach(function (b, i) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, N * 16, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 0, 0); });
-    load(bA, 'main'); load(bB, 'main'); return true;
+    load(bA, 'main'); load(bB, 'main'); cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); on = false; lost(); });
+    function load(b, s) { var f = SEC[s][0]; if (!buf[f]) { seed = 7; buf[f] = pack(FORM[f](), N); } gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf[f]); }
+    function size() { dpr = Math.min(dr, 1.5) * Q; W = Math.round(iw * dpr); H = Math.round(ih * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } }
+    function place(s) { var c = SEC[s], a = W / H, wide = a > 1.05; return [wide ? c[2][0] * Math.min(1, a / 1.6) : 0, wide ? c[2][1] : c[2][1] + 0.1, c[3] * (wide ? Math.max(0.82, Math.min(1.25, a / 1.6)) : 0.72), 0]; }
+    function draw() {
+      if (!W || !col.length) return; gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(pr); gl.bindVertexArray(vao); gl.uniform1f(U.uT, T); gl.uniform1f(U.uMix, k); gl.uniform1f(U.uAsp, W / H); gl.uniform1f(U.uSize, dpr * (iw < 760 ? 2.1 : 2.7)); gl.uniform1f(U.uMotion, 1); gl.uniform1f(U.uSc, 1.72); gl.uniform1f(U.uA, dark ? 0.92 : 0.78);
+      gl.uniform2f(U.uK, SEC[from][1], SEC[to][1]); gl.uniform2f(U.uPtr, sx, sy); gl.uniform4fv(U.uPA, place(from)); gl.uniform4fv(U.uPB, place(to)); gl.uniform2fv(U.uRA, SEC[from][4]); gl.uniform2fv(U.uRB, SEC[to][4]); gl.uniform3fv(U.uC, col); gl.drawArrays(gl.POINTS, 0, N);
+    }
+    function go(s) { want = s; if (!on || k < 1 || s === to) return; from = to; to = s; var b = bA; bA = bB; bB = b; gl.bindVertexArray(vao); [bA, bB].forEach(function (q, i) { gl.bindBuffer(gl.ARRAY_BUFFER, q); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 0, 0); }); load(bB, s); k = 0; if (still || paused) { k = 1; draw(); } }
+    function tick(now) {
+      raf = 0; if (!on || paused) { last = 0; return; } raf = frame(tick);
+      /* a riposo basta un fotogramma su due: il moto è lento. Nei passaggi di forma tutti */
+      if (k === 1 && kick2 < 0.05 && odd++ % 2) return; if (soft && (kick2 > 0.05 || odd++ % 3)) { kick2 *= 0.94; return; }
+      var ms = last ? now - last : 16, dt = Math.min(0.06, ms / 1000); last = now;
+      if (ms > 60 && ms < 500) { if (++slow > 24) { slow = 0; if (Q > 0.55) { Q -= 0.15; size(); } else if (N > 9000) N = Math.round(N * 0.8); } } else if (slow) slow--;
+      T += dt * (1 + kick2 * 5); kick2 *= 0.94; if (k < 1) { k = Math.min(1, k + dt / 1.9); if (k === 1 && want !== to) go(want); } sx += (px - sx) * 0.08; sy += (py - sy) * 0.08; draw();
+    }
+    function run() { if (!raf && on && !paused && !still) raf = frame(tick); else if (on) draw(); }
+    return function (m) {
+      if (m.t === 'ptr') { px = m.x; py = m.y; } else if (m.t === 'kick') kick2 = Math.min(1, kick2 + m.v);
+      else if (m.t === 'size') { dr = m.dpr; iw = m.w; ih = m.h; size(); if (on) draw(); } else if (m.t === 'col') { col = m.c; dark = m.dark; if (on) draw(); }
+      else if (m.t === 'go') go(m.s); else if (m.t === 'run') { on = m.on; paused = m.paused; still = m.still; last = 0; if (on && want !== to) go(want); run(); }
+    };
   }
-  function load(b, s) { var f = SEC[s][0]; if (!buf[f]) { seed = 7; buf[f] = pack(FORM[f](), N); } gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf[f]); }
-  function colors() { col = [].concat(rgb(css('--s1')), rgb(css('--s2')), rgb(css('--s3')), rgb(css('--ink'))); }
-  function size() { dpr = Math.min(window.devicePixelRatio || 1, 1.5) * Q; W = Math.round(innerWidth * dpr); H = Math.round(innerHeight * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } }
-  function place(s) { var c = SEC[s], a = W / H, wide = a > 1.05; return [wide ? c[2][0] * Math.min(1, a / 1.6) : 0, wide ? c[2][1] : c[2][1] + 0.1, c[3] * (wide ? Math.max(0.82, Math.min(1.25, a / 1.6)) : 0.72), 0]; }
-  function draw() {
-    if (!gl || !W) return; var d = window.isDark && window.isDark(); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.useProgram(pr); gl.bindVertexArray(vao); gl.uniform1f(U.uT, T); gl.uniform1f(U.uMix, k); gl.uniform1f(U.uAsp, W / H); gl.uniform1f(U.uSize, dpr * (innerWidth < 760 ? 2.1 : 2.7)); gl.uniform1f(U.uMotion, 1); gl.uniform1f(U.uSc, 1.72); gl.uniform1f(U.uA, d ? 0.92 : 0.78);
-    gl.uniform2f(U.uK, SEC[from][1], SEC[to][1]); gl.uniform2f(U.uPtr, sx, sy); gl.uniform4fv(U.uPA, place(from)); gl.uniform4fv(U.uPB, place(to)); gl.uniform2fv(U.uRA, SEC[from][4]); gl.uniform2fv(U.uRB, SEC[to][4]); gl.uniform3fv(U.uC, col); gl.drawArrays(gl.POINTS, 0, N);
-  }
-  function go(s) { want = s; if (!on || k < 1 || s === to) return; from = to; to = s; var b = bA; bA = bB; bB = b; gl.bindVertexArray(vao); [bA, bB].forEach(function (q, i) { gl.bindBuffer(gl.ARRAY_BUFFER, q); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 0, 0); }); load(bB, s); k = 0; if (reduced || paused) { k = 1; draw(); } }
-  function tick(now) {
-    raf = 0; if (!on || paused || doc.hidden) { last = 0; return; } var ms = last ? now - last : 16, dt = Math.min(0.05, ms / 1000); last = now;
-    if (ms > 30 && ms < 400) { if (++slow > 30) { slow = 0; if (Q > 0.55) { Q -= 0.15; size(); } else if (N > 9000) N = Math.round(N * 0.8); } } else if (slow) slow--;
-    T += dt * (1 + kick2 * 5); kick2 *= 0.94; if (k < 1) { k = Math.min(1, k + dt / 1.9); if (k === 1 && want !== to) go(want); } sx += (px - sx) * 0.05; sy += (py - sy) * 0.05; draw(); raf = requestAnimationFrame(tick);
-  }
-  function run() { if (!raf && on && !paused && !reduced) raf = requestAnimationFrame(tick); else if (on) draw(); }
 
-  /* ---- scelta dello sfondo: campo, galleria del vento (bg-flow.js), nessuno ---------------------------- */
-  var mode = 'field';
+  if (!self.document) {                                                  /* nel worker */
+    var C = null; self.onmessage = function (e) {
+      var m = e.data; if (m.t !== 'init') { if (C) C(m); return; }
+      try { C = Core(m.cv, m.small, self.requestAnimationFrame ? function (f) { return self.requestAnimationFrame(f); } : function (f) { return setTimeout(function () { f(performance.now()); }, 16); }, function () { self.postMessage('lost'); }); self.postMessage('ok'); } catch (x) { self.postMessage('no'); }
+    }; return;
+  }
+
+  /* ---- pagina: scelta dello sfondo (campo, galleria del vento, nessuno) ed eventi --------------------- */
+  var doc = self.document, root = doc.documentElement, cv = doc.querySelector('.bgfield'), K = 'bg', reduced = self.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var badge = doc.querySelector('.bgflow-badge'), btns = [].slice.call(doc.querySelectorAll('.bgflow-badge__btn, .look__pause')), txt = badge && badge.querySelector('.bgflow-badge__name'), t = function (k) { return self.I18N ? self.I18N.t(k) : k; };
+  function css(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
+  function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
+  var mode = 'field', on = false, paused = false, send = null, sec = 'main', SRC = (self.ROOT || '') + 'assets/js/field.js?v=20261231a', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20261231a';
+  function dead() { on = false; send = null; cv.hidden = true; root.classList.add('no-bgflow'); if (badge) badge.hidden = true; }
+  function local() { try { var n = cv.cloneNode(false); cv.replaceWith(n); cv = n; send = Core(cv, innerWidth < 760, function (f) { return doc.hidden ? 0 : requestAnimationFrame(f); }, dead); all(); } catch (e) { dead(); } }
+  function init() {
+    if (send) return; send = function () {};
+    if (!self.Worker || !cv.transferControlToOffscreen) return local();
+    try {
+      var w = new Worker(SRC), ok = false, bad = function () { if (ok) return; ok = true; w.terminate(); local(); }, late = setTimeout(bad, 6000);
+      w.onerror = function (e) { if (e.preventDefault) e.preventDefault(); bad(); };
+      w.onmessage = function (e) { clearTimeout(late); if (e.data === 'ok') { ok = true; send = function (m) { w.postMessage(m); }; all(); } else if (e.data === 'no') bad(); else dead(); };
+      var o = cv.transferControlToOffscreen(); w.postMessage({ t: 'init', cv: o, small: innerWidth < 760 }, [o]);
+    } catch (e) { local(); }
+  }
+  function colors() { if (send) send({ t: 'col', c: [].concat(rgb(css('--s1')), rgb(css('--s2')), rgb(css('--s3')), rgb(css('--ink'))), dark: !!(self.isDark && self.isDark()) }); }
+  function size() { if (send) send({ t: 'size', w: innerWidth, h: innerHeight, dpr: self.devicePixelRatio || 1 }); }
+  function run() { if (send) send({ t: 'run', on: on && !doc.hidden, paused: paused, still: !!reduced }); }
+  function all() { colors(); size(); send({ t: 'go', s: sec }); run(); }
   function sync() {
     if (badge) { badge.hidden = mode === 'off'; if (txt) txt.textContent = t(mode === 'flow' ? 'js.bg_flow' : 'js.bg_field'); }
     btns.forEach(function (b) { b.hidden = reduced || mode === 'off'; b.textContent = t(paused ? 'js.bg_play' : 'js.bg_pause'); b.setAttribute('aria-pressed', String(paused)); });
@@ -159,24 +191,24 @@
   }
   function set(m, save) {
     mode = m; paused = false; if (save) try { localStorage.setItem(K, m); } catch (e) { /* vale solo per questa visita */ }
-    var F = window.__flow; if (m === 'flow' && F) F.on(); else if (F) F.off();
-    on = m === 'field'; cv.hidden = !on; root.setAttribute('data-bgmode', m); root.classList.toggle('no-bgflow', m === 'off');
-    if (on) { try { if (!init()) throw 0; colors(); size(); if (want !== to) go(want); run(); } catch (e) { on = false; cv.hidden = true; root.classList.add('no-bgflow'); if (badge) badge.hidden = true; if (e && window.console) console.error(e); return; } }
-    sync();
+    /* la galleria del vento si scarica solo se qualcuno la sceglie */
+    if (m === 'flow' && !self.__flow) { var x = doc.createElement('script'); x.src = FLOW; x.onload = function () { if (mode === 'flow' && self.__flow) self.__flow.on(); }; doc.head.appendChild(x); }
+    var F = self.__flow; if (m === 'flow' && F) F.on(); else if (F) F.off();
+    on = m === 'field'; cv.hidden = !on; root.setAttribute('data-bgmode', m); root.classList.toggle('no-bgflow', m === 'off'); if (on) init(); run(); sync();
   }
-  window.__bg = { set: set, state: function () { return { mode: mode, to: to, k: k, N: N, on: on, Q: Q }; }, draw: draw, jump: function (s) { go(s); k = 1; draw(); } };
+  self.__bg = { set: set, state: function () { return { mode: mode, on: on, sec: sec, worker: !!(send && self.Worker) }; } };
   function start() {
     if (!cv) return; var s = null; try { s = localStorage.getItem(K); } catch (e) { /* niente memoria */ }
     set(s === 'flow' || s === 'off' ? s : 'field');
-    btns.forEach(function (b) { b.addEventListener('click', function () { paused = !paused; if (mode === 'flow' && window.__flow) window.__flow.pause(paused); last = 0; run(); sync(); }); });
+    btns.forEach(function (b) { b.addEventListener('click', function () { paused = !paused; if (mode === 'flow' && self.__flow) self.__flow.pause(paused); run(); sync(); }); });
     doc.querySelectorAll('[data-bg]').forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-bg'), true); }); });
-    window.addEventListener('themechange', function () { colors(); if (on) draw(); }); doc.addEventListener('langchange', sync); doc.addEventListener('visibilitychange', run);
-    window.addEventListener('resize', function () { size(); if (on) draw(); });
-    window.addEventListener('pointermove', function (e) { px = e.clientX / innerWidth * 2 - 1; py = 1 - e.clientY / innerHeight * 2; }, { passive: true });
-    var y0 = scrollY; window.addEventListener('scroll', function () { kick2 = Math.min(1, kick2 + Math.abs(scrollY - y0) / 2600); y0 = scrollY; }, { passive: true });
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); on = false; cv.hidden = true; root.classList.add('no-bgflow'); });
-    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(e.target.getAttribute('data-f')); }); }, { rootMargin: '-48% 0px -50% 0px' });
+    self.addEventListener('themechange', colors); doc.addEventListener('langchange', sync); doc.addEventListener('visibilitychange', run); self.addEventListener('resize', size);
+    /* puntatore e scorrimento: al massimo un messaggio per fotogramma */
+    var q = 0, e0 = null, y0 = scrollY, dy = 0; function flush() { q = 0; if (!on || !send) { dy = 0; return; } if (e0) send({ t: 'ptr', x: e0.clientX / innerWidth * 2 - 1, y: 1 - e0.clientY / innerHeight * 2 }); if (dy) send({ t: 'kick', v: dy / 2600 }); e0 = null; dy = 0; }
+    function later() { if (!q) q = requestAnimationFrame(flush); }
+    self.addEventListener('pointermove', function (e) { e0 = e; later(); }, { passive: true }); self.addEventListener('scroll', function () { dy += Math.abs(scrollY - y0); y0 = scrollY; later(); }, { passive: true });
+    if ('IntersectionObserver' in self) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { sec = e.target.getAttribute('data-f'); if (send) send({ t: 'go', s: sec }); } }); }, { rootMargin: '-48% 0px -50% 0px' });
       Object.keys(SEC).forEach(function (k) { var el = k === 'main' ? doc.querySelector('.hero') : doc.getElementById(k); if (el) { el.setAttribute('data-f', k); io.observe(el); } }); var be = doc.querySelector('.bench'); if (be) { be.setAttribute('data-f', 'main'); io.observe(be); } }
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
-})();
+})(typeof window !== 'undefined' ? window : self);

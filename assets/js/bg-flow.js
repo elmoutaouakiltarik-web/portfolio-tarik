@@ -655,34 +655,3 @@ window.__flow = {
   off: function () { if (FLOW) FLOW.off(); },
   pause: function (p) { if (FLOW) FLOW.pause(p); }
 };
-
-/* Pointer tilt for the hero photo and the solver figures: a few degrees of 3D
-   rotation plus a soft light spot that follows the cursor. Fine pointers only,
-   off with reduced motion. */
-(function () {
-  'use strict';
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var MAX = 6; // degrees
-  document.querySelectorAll('.hero__photo, .shot picture').forEach(function (el) {
-    el.classList.add('tilt');
-    var raf = 0, px = .5, py = .5;
-    function paint() {
-      raf = 0;
-      el.style.setProperty('--rx', ((.5 - py) * MAX).toFixed(2) + 'deg');
-      el.style.setProperty('--ry', ((px - .5) * MAX).toFixed(2) + 'deg');
-      el.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
-      el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
-    }
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height;
-      el.classList.add('is-tilting');
-      if (!raf) raf = requestAnimationFrame(paint);
-    });
-    el.addEventListener('pointerleave', function () {
-      px = py = .5; el.classList.remove('is-tilting');
-      if (!raf) raf = requestAnimationFrame(paint);
-    });
-  });
-})();

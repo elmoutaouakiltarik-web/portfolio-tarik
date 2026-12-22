@@ -336,7 +336,8 @@
 
   window.__charts = renderAll;
   function start() {
-    renderAll();
+    /* al primo giro un grafico alla volta, nei momenti liberi */
+    window.__u.slices(Object.keys(CHARTS).map(function (id) { return function () { var host = document.getElementById(id); if (host) CHARTS[id](host); }; }));
     document.addEventListener('langchange', renderAll);
     var lastW = window.innerWidth, timer = 0;
     window.addEventListener('resize', function () {

@@ -1,12 +1,12 @@
-/* Le scene 3D delle schede, senza librerie. Un solo contesto WebGL2 disegna tutte le scene visibili e le copia
-   nelle loro tele 2D: così la pagina non supera il limite di contesti dei telefoni.
+/* Le scene 3D delle schede, senza librerie. Qui si decide che cosa c'è in ogni fotogramma; lo disegna gl.js, in un
+   processo separato e con un solo contesto WebGL2, e l'immagine finita viene copiata nella tela della scheda.
    Primitive istanziate, materiali metallo/ruvidità, una luce con mappa d'ombra, pavimento che sfuma.
    Le scene sono illustrazioni animate, tranne i motori: quelli sono i CAD generati dalla suite (assets/data/cad-*.bin). */
 (function () {
   'use strict';
   var doc = document, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
-  var V = '?v=20261230a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
+  var V = '?v=20261231a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
   function css(n) { return getComputedStyle(doc.documentElement).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -23,96 +23,28 @@
   function persp(fy, a, n, f) { var q = 1 / Math.tan(fy / 2), d = 1 / (n - f); return [q / a, 0, 0, 0, 0, q, 0, 0, 0, 0, (f + n) * d, -1, 0, 0, 2 * f * n * d, 0]; }
   function look(e, c) { var z = norm(sub(e, c)), x = norm(cross([0, 1, 0], z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]; }
 
-  /* ---- shader -------------------------------------------------------------------------------- */
-  var ATT = 'layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aK;layout(location=3) in vec4 iA;layout(location=4) in vec4 iB;layout(location=5) in vec4 iC;layout(location=6) in vec4 iK;layout(location=7) in vec2 iM;';
-  var VS = '#version 300 es\n' + ATT + 'uniform mat4 uM,uL;uniform vec2 uSpin;out vec3 vN,vP;out vec4 vK;out vec2 vM;out vec4 vS;' +
-    'void main(){vec3 q=aP,m=aN;if(aK.a>.5){q.xy=mat2(uSpin.x,uSpin.y,-uSpin.y,uSpin.x)*q.xy;m.xy=mat2(uSpin.x,uSpin.y,-uSpin.y,uSpin.x)*m.xy;}vec4 p=vec4(q,1.);vP=vec3(dot(iA,p),dot(iB,p),dot(iC,p));' +
-    'mat3 r=mat3(iA.x,iB.x,iC.x,iA.y,iB.y,iC.y,iA.z,iB.z,iC.z);vec3 s=vec3(dot(r[0],r[0]),dot(r[1],r[1]),dot(r[2],r[2]));vN=r*(m/s);' +
-    'vK=vec4(aK.rgb*iK.rgb,iK.a);vM=iM;vS=uL*vec4(vP,1.);gl_Position=uM*vec4(vP,1.);}';
-  var FS = ['#version 300 es', 'precision highp float;precision highp sampler2DShadow;', 'in vec3 vN,vP;in vec4 vK;in vec2 vM;in vec4 vS;out vec4 o;',
-    'uniform vec3 uE,uF;uniform float uD,uR;uniform sampler2DShadow uS;',
-    'const vec3 L=vec3(-.46,.78,.42);',
-    'float sh(){vec3 p=vS.xyz/vS.w*.5+.5;if(p.x<0.||p.x>1.||p.y<0.||p.y>1.)return 1.;float s=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=texture(uS,vec3(p.xy+vec2(i,j)*1.4/1024.,p.z-.0022));return s/9.;}',
-    'float bx(vec3 r,vec3 d,float w,float s){return smoothstep(w-s,w+s,dot(r,normalize(d)));}',
-    'vec3 env(vec3 r,float ro){float s=.03+ro*.42,k=1./(1.+ro*1.7);',
-    ' vec3 c=mix(mix(vec3(.40,.39,.38),vec3(.06,.07,.085),uD),mix(vec3(.70,.74,.80),vec3(.30,.36,.44),uD),smoothstep(-.35-ro*.3,.55+ro*.3,r.y));',
-    ' c+=vec3(1.,.97,.93)*2.4*k*bx(r,vec3(-.55,.75,.6),.86,s*.5)+vec3(.75,.86,1.)*1.3*k*bx(r,vec3(.95,.2,.25),.90,s*.5);return c;}',
-    'void main(){',
-    /* pavimento: colore della superficie, ombra, dissolvenza radiale */
-    ' if(vM.x<-.5){float d=length(vP.xz)/uR,a=1.-smoothstep(.45,1.,d),s=sh();vec3 c=uF*mix(mix(.72,.42,uD),1.,s);a*=mix(1.,.9,uD);o=vec4(c*a,a);return;}',
-    ' vec3 n=normalize(vN),v=normalize(uE-vP);if(dot(n,v)<0.)n=-n;float nv=max(dot(n,v),0.),d=max(dot(n,L),0.)*sh(),me=vM.x,ro=vM.y;',
-    ' vec3 b=vK.rgb,am=mix(vec3(.56,.57,.59),vec3(.30,.33,.37),uD)*(.68+.32*n.y);',
-    ' vec3 F0=mix(vec3(.04),b*1.2,me),F=F0+(1.-F0)*pow(1.-nv,5.)*(1.-ro*.7);',
-    ' vec3 c=b*(am+d*mix(.72,.92,uD))*(1.-me*.55)+env(reflect(-v,n),ro)*F*mix(.55,1.,d);',
-    ' c=mix(c,b*1.25,vK.a);c=c/(1.+max(max(c.r,c.g),c.b)*.24);o=vec4(pow(c,vec3(.88)),1.);}'].join('\n');
-  var VD = '#version 300 es\n' + ATT + 'uniform mat4 uL;uniform vec2 uSpin;void main(){vec3 q=aP;if(aK.a>.5)q.xy=mat2(uSpin.x,uSpin.y,-uSpin.y,uSpin.x)*q.xy;vec4 p=vec4(q,1.);gl_Position=uL*vec4(dot(iA,p),dot(iB,p),dot(iC,p),1.);}';
-  var FD = '#version 300 es\nprecision mediump float;void main(){}';
 
-  /* ---- primitive ----------------------------------------------------------------------------- */
-  function Mesh() { this.v = []; this.i = []; }
-  Mesh.prototype.p = function (x, y, z, a, b, c) { this.v.push(x, y, z, a, b, c); return this.v.length / 6 - 1; };
-  function rbox(b) {                                                  /* cubo unitario con spigoli smussati */
-    var m = new Mesh(), h = 0.5, k = h - b;
-    [[0, 1, 2], [1, 2, 0], [2, 0, 1]].forEach(function (ax) {
-      [-1, 1].forEach(function (s) {
-        var U = [-h, -k, k, h], base = m.v.length / 6;
-        for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) {
-          var p = [0, 0, 0]; p[ax[0]] = s * h; p[ax[1]] = U[i]; p[ax[2]] = U[j];
-          var c = p.map(function (q) { return clamp(q, -k, k); }), n = norm(sub(p, c));
-          m.p(c[0] + n[0] * b, c[1] + n[1] * b, c[2] + n[2] * b, n[0], n[1], n[2]);
-        }
-        for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) { var a = base + i * 4 + j; m.i.push(a, a + 1, a + 5, a, a + 5, a + 4); }
-      });
-    });
-    return m;
+  var C = {}, live = [], FL = 18;
+  /* ---- motore grafico: in un worker se si può, altrimenti qui ------------------------------------- */
+  var wk = null, GR0 = null, glc = null, up = false, soft = false, have = {}, pool = [], fly = 0, rt = 0, wait = [];
+  function ready() { up = true; wait.splice(0).forEach(function (f) { f(); }); live.forEach(function (s) { s.busy = false; s.dirty = true; }); fly = 0; if (soft) { Q = QM = 0.6; } kick(); }
+  function fail(e) { doc.documentElement.classList.add('no-s3d'); up = false; live.forEach(function (s) { s.on = false; }); if (e && window.console) console.error(e); }
+  function local() {                                                     /* ripiego: stesso codice, nella pagina */
+    if (GR0 || up) return; if (wk) { wk.terminate(); wk = null; }
+    var go = function () { try { glc = doc.createElement('canvas'); GR0 = window.GLR(glc, true); soft = GR0.soft; glc.addEventListener('webglcontextlost', function (e) { e.preventDefault(); fail(); }); ready(); } catch (e) { fail(e); } };
+    if (window.GLR) return go(); var x = doc.createElement('script'); x.src = SRC; x.onload = go; x.onerror = function () { fail(); }; doc.head.appendChild(x);
   }
-  function lathe(pr, S) {
-    var m = new Mesh();
-    for (var q = 0; q < pr.length - 1; q++) {
-      var a = pr[q], b = pr[q + 1], d = norm([b[1] - a[1], a[0] - b[0], 0]), B = m.v.length / 6;
-      for (var k = 0; k <= S; k++) { var g = k / S * TAU, c = cos(g), s = sin(g); m.p(a[0] * c, a[1], a[0] * s, d[0] * c, d[1], d[0] * s); m.p(b[0] * c, b[1], b[0] * s, d[0] * c, d[1], d[0] * s); }
-      for (k = 0; k < S; k++) { var i = B + k * 2; m.i.push(i, i + 1, i + 3, i, i + 3, i + 2); }
-    }
-    return m;
-  }
-  function param(U, W, f) {
-    var m = new Mesh();
-    for (var i = 0; i <= U; i++) for (var j = 0; j <= W; j++) { var q = f(i / U * TAU, j / W); m.p.apply(m, q); }
-    for (i = 0; i < U; i++) for (j = 0; j < W; j++) { var a = i * (W + 1) + j; m.i.push(a, a + 1, a + W + 2, a, a + W + 2, a + W + 1); }
-    return m;
-  }
-  var GEO = {
-    box: function () { return rbox(0.045); }, slab: function () { return rbox(0.015); },
-    cyl: function () { return lathe([[0.0001, -0.5], [0.47, -0.5], [0.5, -0.47], [0.5, 0.47], [0.47, 0.5], [0.0001, 0.5]], 40); },
-    cone: function () { return lathe([[0.0001, -0.5], [0.5, -0.5], [0.0001, 0.5]], 32); },
-    sph: function () { return param(28, 16, function (u, w) { var h = w * Math.PI, x = sin(h) * cos(u), y = cos(h), z = sin(h) * sin(u); return [x / 2, y / 2, z / 2, x, y, z]; }); },
-    tor: function () { return param(44, 14, function (u, w) { var g = w * TAU, c = cos(g), s = sin(g), r = 0.42 + 0.08 * c; return [r * cos(u), 0.08 * s, r * sin(u), c * cos(u), s, c * sin(u)]; }); },
-    dot: function () { return param(12, 8, function (u, w) { var h = w * Math.PI, x = sin(h) * cos(u), y = cos(h), z = sin(h) * sin(u); return [x / 2, y / 2, z / 2, x, y, z]; }); },
-    wire: function () { return lathe([[0.5, -0.5], [0.5, 0.5]], 4); },
-    floor: function () { var m = new Mesh(); m.p(-1, 0, -1, 0, 1, 0); m.p(1, 0, -1, 0, 1, 0); m.p(1, 0, 1, 0, 1, 0); m.p(-1, 0, 1, 0, 1, 0); m.i = [0, 1, 2, 0, 2, 3]; return m; }
-  };
-
-  var gl, glc, P1, P2, U1 = {}, U2 = {}, mesh = {}, inst, sm, smT, C = {}, live = [], FL = 18;
-  function prog(vs, fs, u, names) {
-    var p = gl.createProgram();
-    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (s) { var x = gl.createShader(s[0]); gl.shaderSource(x, s[1]); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); });
-    gl.linkProgram(p); names.forEach(function (n) { u[n] = gl.getUniformLocation(p, n); }); return p;
-  }
-  function bindInst() { gl.bindBuffer(gl.ARRAY_BUFFER, inst); for (var k = 0; k < 5; k++) { gl.enableVertexAttribArray(3 + k); gl.vertexAttribDivisor(3 + k, 1); } }
-  function upMesh(name, m) {
-    var o = { n: m.i.length, vao: gl.createVertexArray(), t: gl.UNSIGNED_SHORT }; gl.bindVertexArray(o.vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m.v), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(m.i), gl.STATIC_DRAW); bindInst(); mesh[name] = o;
-  }
+  var SRC = (window.ROOT || '') + 'assets/js/gl.js' + V;
   function setup() {
-    glc = doc.createElement('canvas'); gl = glc.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true }); if (!gl) return false;
-    P1 = prog(VS, FS, U1, ['uM', 'uL', 'uE', 'uF', 'uD', 'uR', 'uS', 'uSpin']); P2 = prog(VD, FD, U2, ['uL', 'uSpin']);
-    inst = gl.createBuffer(); Object.keys(GEO).forEach(function (k) { upMesh(k, GEO[k]()); });
-    smT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, smT); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 1024, 1024);
-    [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
-    sm = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, sm); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, smT, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    return true;
+    if (!window.Worker || !window.OffscreenCanvas || !OffscreenCanvas.prototype.transferToImageBitmap) return local();
+    try { wk = new Worker(SRC); } catch (e) { wk = null; return local(); }
+    var late = setTimeout(local, 6000);
+    wk.onerror = function (e) { clearTimeout(late); if (e.preventDefault) e.preventDefault(); up = false; local(); };
+    wk.onmessage = function (e) {
+      var m = e.data; if (m.t === 'ok') { clearTimeout(late); soft = m.soft; ready(); } else if (m.t === 'no') { clearTimeout(late); local(); } else if (m.t === 'lost') fail();
+      else if (m.t === 'f') { var s = live[m.id]; fly--; s.busy = false; if (pool.length < 4) pool.push(m.buf); var d = performance.now() - s.sent; rt += (d - rt) * 0.2; paint(s, m.bmp, 0); m.bmp.close(); kick(); }
+    };
+    wk.postMessage({ t: 'init' });
   }
   function theme() {
     var d = window.isDark && window.isDark();
@@ -231,20 +163,17 @@
   /* CAD generato dalla suite motori */
   var MATS = [[0.42, 0.46, 0.52, 0.9, 0.35], [0.38, 0.41, 0.46, 0.9, 0.4], [0.46, 0.49, 0.55, 0.85, 0.45], [0.62, 0.64, 0.67, 0.7, 0.55], [0.45, 0.47, 0.5, 0.8, 0.5], [0.8, 0.18, 0.18, 0.3, 0.6], [0.18, 0.34, 0.8, 0.3, 0.6], [0.75, 0.76, 0.78, 0.95, 0.25], [0.12, 0.13, 0.15, 0.4, 0.6], [0.36, 0.38, 0.42, 0.85, 0.45], [0.78, 0.46, 0.2, 0.6, 0.45], [0.8, 0.82, 0.85, 0.95, 0.15]];
   function loadCad(n, cb) {
-    if (mesh['cad-' + n]) { cb(); return; }
+    if (have['cad-' + n]) { cb(); return; }
     fetch((window.ROOT || '') + 'assets/data/cad-' + n + '.bin' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) {
       var h = new Uint32Array(b, 0, 2), nv = h[0], ni = h[1], dv = new DataView(b), K = new Uint8Array(nv * 4), i;
       for (i = 0; i < nv; i++) { var m = dv.getUint8(8 + i * 12 + 9), q = MATS[(m & 31) % 12]; K[i * 4] = q[0] * 255; K[i * 4 + 1] = q[1] * 255; K[i * 4 + 2] = q[2] * 255; K[i * 4 + 3] = m & 32 ? 255 : 0; }
-      var o = { n: ni, vao: gl.createVertexArray(), t: gl.UNSIGNED_SHORT }; gl.bindVertexArray(o.vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, 8, nv * 12), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, true, 12, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 12, 6);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, K, gl.STATIC_DRAW); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 4, 0);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(b.slice(8 + nv * 12)), gl.STATIC_DRAW); bindInst(); mesh['cad-' + n] = o; cb();
+      var m2 = { t: 'cad', name: 'cad-' + n, v: new Uint8Array(b.slice(8, 8 + nv * 12)), k: K, i: new Uint16Array(b.slice(8 + nv * 12)) };
+      var send = function () { if (wk) wk.postMessage(m2, [m2.v.buffer, m2.k.buffer, m2.i.buffer]); else GR0.cad(m2); have[m2.name] = 1; cb(); }; if (up) send(); else wait.push(send);
     }).catch(function () { cb(); });
   }
   S.motorlab = { cam: [1.05, 0.38, 5.2], at: [0, 1.0, 0], hero: 1, auto: 0.18, draw: function (g, T, st) {
     var n = 'cad-' + (st.sel || 'traction'); g.spin = T * 1.6; g.add('cyl', [0, 0.05, 0], [2.9, 0.1, 2.9], C.dark, MET); g.add('tor', [0, 0.09, 0], [2.95, 0.5, 2.95], C.steel, MET);
-    if (!mesh[n]) return; var k = st.st === undefined ? 1 : ease((T - st.st) / 0.5); if (reduced) k = 1; g.add(n, [0, 1.12, 0], [k * 0.98, k * 0.98, k * 0.98], [1.45, 1.45, 1.45], { m: 0.5, r: 0.36 });
+    if (!have[n]) return; var k = st.st === undefined ? 1 : ease((T - st.st) / 0.5); if (reduced) k = 1; g.add(n, [0, 1.12, 0], [k * 0.98, k * 0.98, k * 0.98], [1.45, 1.45, 1.45], { m: 0.5, r: 0.36 });
   } };
 
   /* dal file YAML al firmware: gli strati si posano sulla scheda */
@@ -662,42 +591,48 @@
   function render(s) {
     var w = s.w, h = s.h; if (!w || !h) return; var dpr = s.dpr * (s.play ? Q : 1), W = Math.round(w * dpr), H = Math.round(h * dpr), sc = S[s.key], g = new Pen(); s.fdt = s.ft === undefined ? 1 : Math.min(0.1, Math.abs(s.T - s.ft)); s.ft = s.T; sc.draw(g, s.T, s);
     g.add('floor', [0, 0, 0], [FL / 2, 1, FL / 2], [1, 1, 1], { m: -1 });
-    if (glc.width < W || glc.height < H) { glc.width = Math.max(glc.width, W); glc.height = Math.max(glc.height, H); }
     var asp = w / h, fov = 0.5, vw = sc.view ? sc.view(s) : null, dist = (vw ? vw.k : 1) * sc.cam[2] * Math.max(1, (sc.asp || 1.36) / asp), yw = s.yaw, c = vw ? vw.at : sc.at, e = [c[0] + dist * cos(s.pitch) * sin(yw), c[1] + dist * sin(s.pitch), c[2] + dist * cos(s.pitch) * cos(yw)];
     var M = mul(persp(fov, asp, 0.3, 60), look(e, c)), R = 4.9, lp = [-0.46 * 12, 0.78 * 12, 0.42 * 12], ort = [1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -2 / 23, 0, 0, 0, -25 / 23, 1], Lm = mul(ort, look(lp, [0, 0.6, 0]));
-    var keys = Object.keys(g.b).filter(function (k) { return mesh[k]; }), n = 0, off = {}; keys.forEach(function (k) { off[k] = n; n += g.b[k].length; }); var buf = new Float32Array(n); keys.forEach(function (k) { buf.set(g.b[k], off[k]); });
-    gl.bindBuffer(gl.ARRAY_BUFFER, inst); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.DYNAMIC_DRAW);
-    var go = function (skipFloor) { keys.forEach(function (k) {
-      if (skipFloor && k === 'floor') return; var m = mesh[k], b = off[k] * 4; gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, inst);
-      [4, 4, 4, 4, 2].forEach(function (z, i) { gl.vertexAttribPointer(3 + i, z, gl.FLOAT, false, 72, b + i * 16); }); if (k.indexOf('cad-')) gl.vertexAttrib4f(2, 1, 1, 1, 0); gl.drawElementsInstanced(gl.TRIANGLES, m.n, m.t, 0, g.b[k].length / 18);
-    }); };
-    var sp = [cos(g.spin), sin(g.spin)];
-    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, sm); gl.viewport(0, 0, 1024, 1024); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(P2); gl.uniformMatrix4fv(U2.uL, false, Lm); gl.uniform2fv(U2.uSpin, sp); go(true);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P1); gl.bindTexture(gl.TEXTURE_2D, smT);
-    gl.uniformMatrix4fv(U1.uM, false, M); gl.uniformMatrix4fv(U1.uL, false, Lm); gl.uniform3fv(U1.uE, e); gl.uniform3fv(U1.uF, C.floor); gl.uniform1f(U1.uD, C.d); gl.uniform1f(U1.uR, 4.7); gl.uniform1i(U1.uS, 0); gl.uniform2fv(U1.uSpin, sp); go(false);
-    var x = s.ctx; if (s.cv.width !== W || s.cv.height !== H) { s.cv.width = W; s.cv.height = H; } x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.drawImage(glc, 0, glc.height - H, W, H, 0, 0, W, H);
-    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+    var keys = Object.keys(g.b), n = 0, i, k, buf = null, cnt = keys.map(function (k) { n += g.b[k].length; return g.b[k].length / 18; });
+    for (i = 0; i < pool.length; i++) if (pool[i].length >= n) { buf = pool.splice(i, 1)[0]; break; } if (!buf) { pool.shift(); buf = new Float32Array(Math.ceil(n * 1.25)); }
+    for (i = 0, n = 0; i < keys.length; i++) { k = g.b[keys[i]]; buf.set(k, n); n += k.length; }
     var pj = function (p) { var q = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / q * 0.5 + 0.5) * w, (0.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / q * 0.5) * h]; };
-    g.l.forEach(function (l) { var q = pj(l[0]); x.font = (l[2] ? '650 ' : '550 ') + (w < 460 ? 12.5 : 14.5) + 'px "Hanken Grotesk", sans-serif'; var hw = x.measureText(l[1]).width / 2 + w * 0.06, X = clamp(q[0], hw, w - hw); x.lineWidth = 4; x.strokeStyle = C.bg; x.strokeText(l[1], X, q[1]); x.fillStyle = C.ink; x.fillText(l[1], X, q[1]); });
-    if (s.hit) s.hitP = s.hit.map(pj);
+    s.out = { W: W, H: H, w: w, dpr: dpr, l: g.l.map(function (l) { return [pj(l[0]), l[1], l[2]]; }), hit: s.hit ? s.hit.map(pj) : null };
+    var m = { t: 'f', id: live.indexOf(s), W: W, H: H, keys: keys, cnt: cnt, buf: buf, n: n, M: M, Lm: Lm, e: e, floor: C.floor, d: C.d, sp: [cos(g.spin), sin(g.spin)] };
+    if (wk) { s.busy = true; fly++; s.sent = performance.now(); wk.postMessage(m, [buf.buffer]); } else { GR0.frame(m); pool.push(buf); paint(s, glc, glc.height - H); }
+  }
+  function paint(s, img, y0) {
+    var o = s.out, W = o.W, H = o.H, w = o.w, x = s.ctx || (s.ctx = s.cv.getContext('2d')); if (s.cv.width !== W || s.cv.height !== H) { s.cv.width = W; s.cv.height = H; }
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'copy'; x.drawImage(img, 0, y0, W, H, 0, 0, W, H); x.globalCompositeOperation = 'source-over';
+    if (o.l.length) {
+      x.setTransform(o.dpr, 0, 0, o.dpr, 0, 0); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+      o.l.forEach(function (l) { x.font = (l[2] ? '650 ' : '550 ') + (w < 460 ? 12.5 : 14.5) + 'px "Hanken Grotesk", sans-serif'; var hw = x.measureText(l[1]).width / 2 + w * 0.06, X = clamp(l[0][0], hw, w - hw); x.lineWidth = 4; x.strokeStyle = C.bg; x.strokeText(l[1], X, l[0][1]); x.fillStyle = C.ink; x.fillText(l[1], X, l[0][1]); });
+    }
+    if (o.hit) s.hitP = o.hit; if (!s.shown) { s.shown = true; s.el.classList.add('is-drawn'); }
   }
 
-  var raf = 0, last = 0, Q = 1, slow = 0, fast = 0;
+  var raf = 0, last = 0, Q = 1, QM = 1, slow = 0, fast = 0, turn = 0, moved = -1e4;
   function tick(now) {
-    raf = 0; var ms = last ? now - last : 0, dt = Math.min(0.05, ms / 1000); last = now;
-    /* qualità automatica: se i fotogrammi arrivano in ritardo scende la risoluzione, se avanzano risale */
-    if (ms > 30 && ms < 400) { fast = 0; if (++slow > 24 && Q > 0.5) { Q = Math.max(0.5, Q - 0.17); slow = 0; } } else if (ms && ms < 19) { slow = Math.max(0, slow - 1); if (++fast > 480 && Q < 1) { Q = Math.min(1, Q + 0.17); fast = 0; } }
-    if (doc.hidden) { last = 0; return; }
-    /* al massimo due scene per fotogramma: quelle più vicine al centro dello schermo */
-    var run = live.filter(function (s) { return s.on; }).sort(function (a, b) { return b.ratio - a.ratio; }), more = false;
-    run.forEach(function (s, i) { if (s.play) { s.T += dt; if (S[s.key].auto && !s.drag && !s.touched) s.yaw += dt * S[s.key].auto; more = true; } if ((s.play && i < 2) || s.dirty) { s.dirty = false; render(s); } });
-    if (more) kick(); else last = 0;
+    raf = 0; var ms = last ? now - last : 0, dt = Math.min(0.05, ms / 1000), heavy = rt > 26 || soft; last = now;
+    if (doc.hidden || !up) { last = 0; return; }
+    /* qualità automatica: se la grafica resta indietro scende la risoluzione, se avanza risale */
+    if ((ms > 30 && ms < 400) || rt > 34) { fast = 0; if (++slow > 24 && Q > 0.5) { Q = Math.max(0.5, Q - 0.17); slow = 0; } } else if (ms && ms < 19) { slow = Math.max(0, slow - 1); if (++fast > 480 && Q < QM) { Q = Math.min(QM, Q + 0.17); fast = 0; } }
+    var more = false, busy = false, room = (wk ? (heavy ? 1 : 2) : 1) - fly, go = function (s) { s.dirty = false; room--; render(s); };
+    var on = live.filter(function (s) { return s.on; }).sort(function (a, b) { return b.ratio - a.ratio; });
+    on.forEach(function (s) { if (s.play) { s.T += dt; if (S[s.key].auto && !s.drag && !s.touched) s.yaw += dt * S[s.key].auto; more = true; } });
+    /* prima le tele ancora vuote o da aggiornare, poi quelle appena fuori schermo, poi le animazioni (al massimo due) */
+    on.forEach(function (s) { if (s.dirty && !s.busy && room > 0) go(s); });
+    if (room > 0) live.some(function (s) { if (s.near && !s.on && s.dirty && !s.busy) { go(s); return true; } return false; });
+    /* su macchine lente, mentre si scorre le animazioni aspettano: la precedenza è alla pagina */
+    if (room > 0 && !(heavy && now - moved < 160)) { var pl = on.filter(function (s) { return s.play; }).slice(0, 2); if (pl.length > 1 && room < 2 && turn++ % 2) pl.reverse(); pl.forEach(function (s) { if (!s.busy && room > 0) go(s); }); }
+    live.forEach(function (s) { if (s.dirty && (s.on || s.near)) busy = true; });
+    if (more || (busy && !fly)) kick(); else last = 0;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
 
   function mount(el) {
-    var key = el.getAttribute('data-s3d'), sc = S[key], cv = el.querySelector('canvas'), btn = el.querySelector('.s3d__btn'), s = { key: key, cv: cv, ctx: cv.getContext('2d'), T: sc.hero, yaw: sc.cam[0], pitch: sc.cam[1], play: !reduced, on: false, ratio: 0, dirty: true, dpr: 1 };
-    function size() { s.dpr = Math.min(window.devicePixelRatio || 1, 1.75); s.w = cv.clientWidth; s.h = cv.clientHeight; s.dirty = true; kick(); }
+    var key = el.getAttribute('data-s3d'), sc = S[key], cv = el.querySelector('canvas'), btn = el.querySelector('.s3d__btn'), s = { key: key, el: el, cv: cv, ctx: null, busy: false, near: false, T: sc.hero, yaw: sc.cam[0], pitch: sc.cam[1], play: !reduced, on: false, ratio: 0, dirty: true, dpr: 1 };
+    function size(w, h) { s.dpr = Math.min(window.devicePixelRatio || 1, 1.75); if (w === s.w && h === s.h) return; s.w = w; s.h = h; s.dirty = true; kick(); }
     function lab() { btn.setAttribute('aria-pressed', String(!s.play)); btn.setAttribute('aria-label', t(s.play ? 'js.pause' : 'js.play')); btn.classList.toggle('is-off', !s.play); }
     btn.addEventListener('click', function () { s.play = !s.play; lab(); kick(); });
     cv.addEventListener('pointerdown', function (e) { s.drag = [e.clientX, e.clientY, s.yaw, s.pitch]; cv.setPointerCapture(e.pointerId); });
@@ -716,18 +651,17 @@
     cv.addEventListener('dblclick', function () { s.yaw = sc.cam[0]; s.pitch = sc.cam[1]; s.touched = false; s.dirty = true; kick(); });
     cv.addEventListener('keydown', function (e) { var k = { ArrowLeft: [-0.14, 0], ArrowRight: [0.14, 0], ArrowUp: [0, 0.09], ArrowDown: [0, -0.09] }[e.key]; if (!k) return; e.preventDefault(); s.touched = true; s.yaw += k[0]; s.pitch = clamp(s.pitch + k[1], 0.04, 1.4); s.dirty = true; kick(); });
     el.querySelectorAll('[data-cad]').forEach(function (b, i, all) { b.addEventListener('click', function () { all.forEach(function (q) { q.setAttribute('aria-pressed', String(q === b)); }); var n = b.getAttribute('data-cad'); loadCad(n, function () { s.sel = n; s.st = s.T; s.dirty = true; kick(); }); }); });
-    s.redo = function () { if (s.redoNames) s.redoNames(); lab(); size(); }; live.push(s); lab(); el.classList.add('is-ready'); size();
-    if ('ResizeObserver' in window) new ResizeObserver(size).observe(cv);
+    s.redo = function () { if (s.redoNames) s.redoNames(); lab(); s.dirty = true; kick(); }; live.push(s); lab();
+    new ResizeObserver(function (q) { var r = q[q.length - 1].contentRect; size(Math.round(r.width), Math.round(r.height)); }).observe(cv);
     new IntersectionObserver(function (es) { var e = es[es.length - 1]; s.on = e.isIntersecting; s.ratio = e.intersectionRatio; if (s.on) { if (key === 'motorlab' && !s.asked) { s.asked = 1; loadCad('traction', function () { s.dirty = true; kick(); }); } s.dirty = true; kick(); } }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(el);
+    new IntersectionObserver(function (es) { s.near = es[es.length - 1].isIntersecting; if (s.near && !s.shown) { s.dirty = true; kick(); } }, { rootMargin: '900px 0px' }).observe(el);
     return s;
   }
   function start() {
     var els = doc.querySelectorAll('[data-s3d]'); if (!els.length) return;
-    try { if (!setup()) throw 0; } catch (e) { doc.documentElement.classList.add('no-s3d'); if (e && window.console) console.error(e); return; }
-    theme(); [].forEach.call(els, mount); var again = function () { theme(); live.forEach(function (s) { s.redo(); }); };
+    setup(); theme(); window.addEventListener('scroll', function () { moved = performance.now(); }, { passive: true }); [].forEach.call(els, mount); var again = function () { theme(); live.forEach(function (s) { s.redo(); }); };
     window.addEventListener('themechange', again); doc.addEventListener('lab3d', function (e) { live.forEach(function (s) { if (s.key === e.detail) { s.dirty = true; kick(); } }); }); doc.addEventListener('langchange', again); doc.addEventListener('visibilitychange', kick); if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(again);
-    glc.addEventListener('webglcontextlost', function (e) { e.preventDefault(); doc.documentElement.classList.add('no-s3d'); live.forEach(function (s) { s.on = false; }); });
-    window.__s3d = { live: live, render: render };
+    window.__s3d = { live: live, render: render, stat: function () { return { worker: !!wk, soft: soft, rt: Math.round(rt), Q: Q, fly: fly }; } };
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })();

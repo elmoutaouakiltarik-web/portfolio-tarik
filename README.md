@@ -24,7 +24,10 @@ assets/js/nexus.js          ponte a tiristori (dati in assets/data/nexus-b6.json
 assets/js/field.js          sfondo «campo»: una nuvola di punti che cambia forma con la sezione; gestisce anche la scelta dello sfondo
 assets/js/purdue.js         scena OT sui livelli Purdue con decoder Modbus/TCP (stesse regole di Cybersecurity-AEGIS)
 assets/js/pinn.js           PINN addestrata dal vivo nel browser
-assets/js/scenes3d.js        scene 3D delle schede: un solo contesto WebGL2 per tutte
+assets/js/boot.js            avvio a pezzi: un file alla volta nei momenti liberi; attrezzi comuni (window.__u)
+assets/js/scenes3d.js        scene 3D delle schede: che cosa c'è in ogni fotogramma
+assets/js/gl.js              motore grafico delle scene, in un worker (o nella pagina, se il browser non lo consente)
+assets/js/glr.js             WebGL a distanza per i visori di campo (engine3d.js, three-d.js), in un worker
 assets/data/cad-*.bin        CAD dei motori generati dalla suite, compattati
 assets/js/wing.js            galleria del vento di CFDML: solutore a pannelli e rete surrogata
 assets/js/bench.js           mappe di rendimento, MeCAI-Forge (verdetto e gemello digitale), programma del robot, ruoli
@@ -70,6 +73,15 @@ node tools/check-plc.js
 - Un tema è un blocco `:root[data-skin="…"]` in `main.css`, una voce in `SKIN` (script in testa a `index.html`) e un pulsante `[data-look]`. Poi: `node tools/check-theme.js`.
 - Le demo del laboratorio pubblicano il loro stato con `pub()` (`lab.js`); la scena 3D gemella lo legge da `window.__labS`.
 - I 31 modellini di CFDML sono in `MOD` (`scenes3d.js`): uno per ogni `id` dell’inventario in `lab.js`.
+
+## Fluidità
+
+La pagina non disegna mai il 3D da sola: motore dell'intestazione, sfondo, scene, visori di campo e galleria del vento girano in worker. Le regole da rispettare quando si aggiunge qualcosa:
+
+- niente calcoli lunghi nel thread della pagina: `window.__u.slices([...])` li spezza, un worker li toglie;
+- un visore nuovo parte con `window.__u.soon(elemento, funzione)`, non al caricamento;
+- un nuovo file JavaScript va aggiunto a `LIST` in `boot.js`, non all'HTML;
+- ogni worker ha un ripiego nella pagina e, senza WebGL2, un contenuto leggibile.
 
 ## Dati di NEXUS
 

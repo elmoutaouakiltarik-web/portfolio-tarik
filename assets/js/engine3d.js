@@ -9,7 +9,7 @@
    // in un altro file, spostarli in un modulo condiviso. */
 (function () {
   'use strict';
-  var BASE = (window.ROOT || '') + 'assets/data/', V = '?v=20261230a';
+  var BASE = (window.ROOT || '') + 'assets/data/', V = '?v=20261231a';
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* page theme (head script in index.html): same shape as a MediaQueryList, follows the manual toggle too */
   var darkMQ = {
@@ -90,8 +90,7 @@
     var slider = root.querySelector('.field3d__range'), out = root.querySelector('.field3d__out');
     var ctl = root.querySelector('.field3d__ctl');
     var caps = root.querySelectorAll('[data-cap]');
-    var gl = glc.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
-    if (!gl) { root.classList.add('no-3d'); return; }
+    var gl = null; if (!window.WebGL2RenderingContext) { root.classList.add('no-3d'); return; }
 
     var meta = null, cur = null, col = {}, prog, loc = {};
     var view = { yaw: -0.4, pitch: 0.6, min: 0.1, max: 1.45, dist: 4.3 };
@@ -108,20 +107,12 @@
       };
     }
 
-    function shader(type, src) {
-      var s = gl.createShader(type);
-      gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-      return s;
-    }
-    function setupProgram() {
-      prog = gl.createProgram();
-      gl.attachShader(prog, shader(gl.VERTEX_SHADER, [
+    function setupProgram(done, bad) {
+      window.__u.program(gl, [
         '#version 300 es',
         'in vec3 aP; in vec3 aN; in float aU; uniform mat4 uM;',
         'out vec3 vN; out float vU; out vec3 vP;',
-        'void main(){ vN=aN; vU=aU; vP=aP; gl_Position=uM*vec4(aP,1.0); }'].join('\n')));
-      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, [
+        'void main(){ vN=aN; vU=aU; vP=aP; gl_Position=uM*vec4(aP,1.0); }'].join('\n'), [
         '#version 300 es',
         'precision highp float;',
         'in vec3 vN; in float vU; in vec3 vP; out vec4 o;',
@@ -146,9 +137,8 @@
         '    c=mix(c,uLine,a);',
         '  }',
         '  o=vec4(c,1.0);',
-        '}'].join('\n')));
-      gl.linkProgram(prog);
-      ['uM', 'uNeg', 'uMid', 'uPos', 'uLine', 'uBody', 'uAmb', 'uIso', 'uE', 'uSpec'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+        '}'].join('\n'), function (p) { prog = p;
+      ['uM', 'uNeg', 'uMid', 'uPos', 'uLine', 'uBody', 'uAmb', 'uIso', 'uE', 'uSpec'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); }); done(); }, bad);
     }
 
     /* griglia nx × ny: righe j crescenti = verso il fondo (z negativo), così il coperchio della cavità sta in fondo */
@@ -164,12 +154,12 @@
         k = j * nx + i;
         Pf[k * 3] = (i / (nx - 1) - 0.5) * sc.Lx; Pf[k * 3 + 2] = (0.5 - j / (ny - 1)) * sc.Lz;
       }
-      var ids = [];
+      var ids = new Uint32Array((ny - 1) * (nx - 1) * 6 + segs * 9), ni = 0, add = function () { for (var z = 0; z < arguments.length; z++) ids[ni++] = arguments[z]; };
       for (j = 0; j < ny - 1; j++) for (i = 0; i < nx - 1; i++) {
         var a = j * nx + i, b = a + 1, c = a + nx, d = c + 1;
-        ids.push(a, b, c, b, d, c);
+        ids[ni++] = a; ids[ni++] = b; ids[ni++] = c; ids[ni++] = b; ids[ni++] = d; ids[ni++] = c;
       }
-      sc.nSurf = ids.length;
+      sc.nSurf = ni;
       if (body) {
         var cx = (body.cx / (nx - 1) - 0.5) * sc.Lx, cz = (0.5 - body.cy / (ny - 1)) * sc.Lz;
         var rr = body.r * sc.Lx / (nx - 1), y0 = -0.06, y1 = sc.H * 1.15, base = nv;
@@ -182,7 +172,7 @@
         }
         for (k = 0; k < segs; k++) {
           var q = base + k * 2;
-          ids.push(q, q + 2, q + 1, q + 1, q + 2, q + 3);
+          add(q, q + 2, q + 1, q + 1, q + 2, q + 3);
         }
         var cap = base + (segs + 1) * 2;
         Pf[cap * 3] = cx; Pf[cap * 3 + 1] = y1; Pf[cap * 3 + 2] = cz; Nf[cap * 3 + 1] = 1; Af[cap] = 2;
@@ -191,7 +181,7 @@
           Pf[p2 * 3] = cx + rr * Math.cos(an2); Pf[p2 * 3 + 1] = y1; Pf[p2 * 3 + 2] = cz + rr * Math.sin(an2);
           Nf[p2 * 3 + 1] = 1; Af[p2] = 2;
         }
-        for (k = 0; k < segs; k++) ids.push(cap, cap + 2 + k, cap + 1 + k);
+        for (k = 0; k < segs; k++) add(cap, cap + 2 + k, cap + 1 + k);
         sc.body = { cx: cx, cz: cz, r: rr, top: y1 };
       }
       sc.nIdx = ids.length;
@@ -207,7 +197,7 @@
       });
       var ib = gl.createBuffer();
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, nv + extra > 65535 ? new Uint32Array(ids) : new Uint16Array(ids), gl.STATIC_DRAW);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, nv + extra > 65535 ? ids : new Uint16Array(ids), gl.STATIC_DRAW);
       sc.idxType = nv + extra > 65535 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
       sc.idxSize = nv + extra > 65535 ? 4 : 2;
     }
@@ -435,12 +425,13 @@
     function draw() {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(function () { queued = false; render(); gauge(); });
+      requestAnimationFrame(function () { queued = false; if (gl && gl.busy && gl.busy()) return draw(); render(); gauge(); });
     }
 
     /* ---- animazione della scia ---------------------------------------------------------------- */
     function tick(now) {
       if (!playing || !onScreen || document.hidden || !cur || !cur.ready) { last = 0; return; }
+      if ((last && now - last < 24) || (gl.busy && gl.busy())) { requestAnimationFrame(tick); return; }                  /* 30 fotogrammi al secondo bastano */
       var dtm = last ? Math.min(100, now - last) : 0, dt = dtm / 1000, was = cur.grow;
       last = now; time += dt;
       if (cur.key === 'wake') { cur.phase = (cur.phase + dt * 6) % cur.meta.T; slider.value = cur.phase; cur.dirty = true; }     /* 6 fotogrammi del solver al secondo */
@@ -556,13 +547,18 @@
     document.addEventListener('visibilitychange', function () { if (playing && !document.hidden) requestAnimationFrame(tick); });
 
     /* ---- avvio ------------------------------------------------------------------------------------- */
+    root.classList.add('is-3d'); setPlaying(false);
+    window.__u.soon(stage, function () {
+    window.__u.gl(glc, { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' }, function (g) {
+    gl = g; if (!gl) { root.classList.add('no-3d'); return; } glc = gl.canvas;
     fetch(BASE + 'engine-meta.json' + V).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (m) {
-      meta = m;
-      root.classList.add('is-3d');
-      colors(); setupProgram(); size();
+      meta = m; colors(); return new Promise(setupProgram);
+    }).then(function () {
+      size();
+      load((SCENES.wake.key = 'wake', SCENES.wake)).catch(function () { SCENES.wake.promise = null; });
       setPlaying(false);    /* etichetta e aria-pressed coerenti con lo stato reale (con movimento ridotto resta «Riproduci») */
       if (darkMQ) darkMQ.addEventListener('change', function () { colors(); if (cur) { cur.dirty = true; draw(); } });
       if ('ResizeObserver' in window) new ResizeObserver(function () { size(); render(); gauge(); }).observe(stage);
@@ -576,6 +572,8 @@
       /* niente riavvio automatico dopo una pausa dell'utente */
       playBtn.addEventListener('click', function () { stopped = !playing; if (cur && cur.key === 'topo' && stopped) { cur.grow = 1; cur.dirty = true; draw(); } });
     }).catch(function () { root.classList.add('no-3d'); });
+    });
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

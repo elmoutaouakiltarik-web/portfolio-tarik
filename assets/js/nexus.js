@@ -21,7 +21,7 @@
     }
     function set(i) { cur = i; inp.value = i; draw(); }
     inp.addEventListener('input', function () { set(+inp.value); }); doc.addEventListener('langchange', draw);
-    fetch((window.ROOT || '') + 'assets/data/nexus-b6.json?v=20261230a').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { D = j; set(2); }).catch(function () { host.closest('figure').hidden = true; });
+    fetch((window.ROOT || '') + 'assets/data/nexus-b6.json?v=20261231a').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { D = j; set(2); }).catch(function () { host.closest('figure').hidden = true; });
   }
 
   function viewers() {

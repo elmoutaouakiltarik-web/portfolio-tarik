@@ -85,7 +85,7 @@
     var front = root.querySelector('.field3d__front'), slider = root.querySelector('.field3d__range');
     var out = root.querySelector('.field3d__out'), map = root.querySelector('.field__grid');
     var cut = root.querySelector('.field__cut'), cutLbl = root.querySelector('.field__x-cut');
-    var gl = glc.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
+    var gl = !!window.WebGL2RenderingContext;
 
     var ti = +slider.value;
     function setT(i) {
@@ -121,20 +121,12 @@
       };
     }
 
-    function shader(type, src) {
-      var s = gl.createShader(type);
-      gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-      return s;
-    }
-    function setup() {
-      prog = gl.createProgram();
-      gl.attachShader(prog, shader(gl.VERTEX_SHADER, [
+    function setup(done, bad) {
+      window.__u.program(gl, [
         '#version 300 es',
         'in vec3 aP; in vec3 aN; in float aU; uniform mat4 uM;',
         'out vec3 vN; out float vU; out vec3 vP;',
-        'void main(){ vN=aN; vU=aU; vP=aP; gl_Position=uM*vec4(aP,1.0); }'].join('\n')));
-      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, [
+        'void main(){ vN=aN; vU=aU; vP=aP; gl_Position=uM*vec4(aP,1.0); }'].join('\n'), [
         '#version 300 es',
         'precision highp float;',
         'in vec3 vN; in float vU; in vec3 vP; out vec4 o;',
@@ -152,11 +144,12 @@
         '  float v=vU*4.0, w=fwidth(v);',
         '  float a=(1.0-clamp(abs(fract(v+0.5)-0.5)/max(w,1e-4)-0.5,0.0,1.0))*step(w,0.35)*step(0.12,abs(vU))*0.55;',
         '  c=mix(c,uLine,a);',
-        '  float d=abs(vP.x-uX)/max(fwidth(vP.x),1e-4);',
-        '  c=mix(c,uCut,(1.0-clamp(d-0.8,0.0,1.0))*0.95);',
+        '  float q=abs(vP.x-uX)/max(fwidth(vP.x),1e-4);',
+        '  c=mix(c,uCut,(1.0-clamp(q-0.8,0.0,1.0))*0.95);',
         '  o=vec4(c,1.0);',
-        '}'].join('\n')));
-      gl.linkProgram(prog);
+        '}'].join('\n'), function (p) { prog = p; mesh(); done(); }, bad);
+    }
+    function mesh() {
       ['uM', 'uNeg', 'uMid', 'uPos', 'uLine', 'uCut', 'uX', 'uAmb', 'uE', 'uSpec'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
 
       var P = new Float32Array(NT * NX * 3), N = new Float32Array(NT * NX * 3), A = new Float32Array(NT * NX);
@@ -278,7 +271,7 @@
     draw = function () {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(function () { queued = false; render(); });
+      requestAnimationFrame(function () { queued = false; if (gl && gl.busy && gl.busy()) return draw(); render(); });
     };
 
     orbit(stage, view, draw, function (e) {
@@ -314,7 +307,11 @@
       e.preventDefault(); root.classList.add('no-3d'); stage.hidden = true; map.hidden = false;
     });
 
-    fetch((window.ROOT || '') + 'assets/data/burgers-u.bin?v=20261121a').then(function (r) {
+    root.classList.add('is-3d'); map.hidden = true; stage.hidden = false;
+    window.__u.soon(stage, function () {
+    window.__u.gl(glc, { antialias: true, alpha: true, premultipliedAlpha: true }, function (g) {
+    gl = g; if (!gl) { root.classList.add('no-3d'); stage.hidden = true; map.hidden = false; return; } glc = gl.canvas;
+    fetch((window.ROOT || '') + 'assets/data/burgers-u.bin?v=20261231a').then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.arrayBuffer();
     }).then(function (buf) {
@@ -322,8 +319,8 @@
       if (q.length !== NT * NX) throw new Error('size');
       U = new Float32Array(q.length);
       for (var i = 0; i < q.length; i++) U[i] = q[i] / 32767;
-      colors(); setup(); size();
-      root.classList.add('is-3d'); map.hidden = true; stage.hidden = false;
+      colors(); return new Promise(setup);
+    }).then(function () {
       size(); setT(ti);
       if (darkMQ) darkMQ.addEventListener('change', function () { colors(); draw(); });
       if ('ResizeObserver' in window) new ResizeObserver(function () { size(); render(); }).observe(stage);
@@ -336,13 +333,15 @@
           var y0 = view.yaw - 0.9, p0 = 0.95, t0 = performance.now();
           (function step(now) {
             var k = Math.min(1, (now - t0) / 1600), e = ease(k);
-            view.yaw = y0 + 0.9 * e; view.pitch = p0 + (0.5 - p0) * e; render();
+            view.yaw = y0 + 0.9 * e; view.pitch = p0 + (0.5 - p0) * e; if (k === 1) draw(); else if (!(gl.busy && gl.busy())) render();
             if (k < 1) requestAnimationFrame(step);
           })(t0);
         });
       }
-    }).catch(function () {
+    }).catch(function (e) { if (window.console) console.error(e);
       root.classList.add('no-3d'); stage.hidden = true; map.hidden = false; setT(ti);
+    });
+    });
     });
   }
 
