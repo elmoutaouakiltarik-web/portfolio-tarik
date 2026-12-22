@@ -261,11 +261,11 @@ var DICT = window.__DICT = {
   "js.eg_c": "Il confronto con il 1982",
   "js.eg_cp": "Velocità u lungo la mezzeria verticale. La linea è il mio solver, i punti sono la tabella di Ghia, il riferimento classico. Lontano dalle pareti lo scarto massimo è 0,006.",
   "js.eg_t": "Pieno o vuoto, quasi niente in mezzo",
-  "js.w_sol": "Cl del solutore",
+  "js.w_sol": "Cl del solver",
   "js.w_net": "Cl della rete",
   "js.w_err": "Differenza",
   "js.w_fast": "Rete più veloce",
-  "js.w_ax": "Portanza Cl e angolo (linea: rete; punti: solutore)",
+  "js.w_ax": "Portanza Cl e angolo (linea: rete; punti: solver)",
   "js.h_ial": "Automazione",
   "js.h_robb": "Robot, base",
   "js.h_plc": "PLC",
@@ -364,7 +364,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = (window.ROOT || '') + 'assets/js/lang/' + lang + '.js?v=20270101a';
+    s.src = (window.ROOT || '') + 'assets/js/lang/' + lang + '.js?v=20270102a';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

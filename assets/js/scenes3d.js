@@ -6,7 +6,7 @@
   'use strict';
   var doc = document, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
-  var V = '?v=20270101a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
+  var V = '?v=20270102a', TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
   function css(n) { return getComputedStyle(doc.documentElement).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -169,7 +169,7 @@
       var send = function () { if (wk) wk.postMessage(m2, [m2.v.buffer, m2.k.buffer, m2.i.buffer]); else GR0.cad(m2); have[m2.name] = 1; cb(); }; if (up) send(); else wait.push(send);
     }).catch(function () { cb(); });
   }
-  S.motorlab = { cam: [1.05, 0.38, 5.2], at: [0, 1.0, 0], hero: 1, auto: 0.18, draw: function (g, T, st) {
+  S.motorlab = { cam: [1.05, 0.34, 6.3], at: [0, 0.98, 0], hero: 1, auto: 0.18, draw: function (g, T, st) {
     var n = 'cad-' + (st.sel || 'traction'); g.spin = T * 1.6; g.add('cyl', [0, 0.05, 0], [2.9, 0.1, 2.9], C.dark, MET); g.add('tor', [0, 0.09, 0], [2.95, 0.5, 2.95], C.steel, MET);
     if (!have[n]) return; var k = st.st === undefined ? 1 : ease((T - st.st) / 0.5); if (reduced) k = 1; g.add(n, [0, 1.12, 0], [k * 0.98, k * 0.98, k * 0.98], [1.45, 1.45, 1.45], { m: 0.5, r: 0.36 });
   } };
@@ -212,7 +212,7 @@
   } };
 
   /* cella frigo: esce prima il lotto che scade prima */
-  S.macelleria = { cam: [0.4, 0.3, 9.2], at: [0.35, 1.1, 0], hero: 2.2, draw: function (g, T) {
+  S.macelleria = { cam: [0.3, 0.3, 10.4], at: [0.55, 0.98, 0.25], hero: 2.2, draw: function (g, T) {
     var n = Math.floor(T / 3.6), u = T / 3.6 - n, slots = [], i; for (i = 0; i < 8; i++) slots.push([i % 4 * 1.02 - 1.53, 0.62 + Math.floor(i / 4) * 1.02, 0]);
     [-2.12, 2.12].forEach(function (x) { [-0.45, 0.45].forEach(function (z) { g.add('box', [x, 1.2, z], [0.1, 2.4, 0.1], C.steel, MET); }); }); [0.24, 1.26, 2.28].forEach(function (y) { g.add('box', [0, y, 0], [4.4, 0.07, 1.05], C.steel, MET); });
     /* ogni lotto resta 8 turni: i giorni residui scendono e quello a zero esce */
@@ -221,7 +221,7 @@
       if (left === 1) { z = win(u, 0.15, 0.45) * 1.35; x = mix(x, 3.1, win(u, 0.45, 0.85)); y = mix(y, 0.32, win(u, 0.45, 0.85)); s = 1 - win(u, 0.92, 1); } else if (i === 0) { z = -1.3 * (1 - win(u, 0.55, 0.95)); s = win(u, 0.5, 0.65); } if (s < 0.01) continue;
       var c = left <= 2 ? C.s2 : left <= 4 ? mix3(C.s2, C.s3, 0.5) : C.s3; g.add('box', [x, y, z], [0.8 * s, 0.6 * s, 0.76 * s], C.pale, { r: 0.6 }); g.add('box', [x, y + 0.24 * s, z], [0.83 * s, 0.13 * s, 0.79 * s], c, { r: 0.45, e: left === 1 ? 0.35 : 0 }); g.add('slab', [x, y - 0.06, z + 0.385 * s], [0.44 * s, 0.24 * s, 0.015], C.white, MAT);
       for (var b = 0; b < 7; b++) g.add('slab', [x + (b - 3) * 0.05 * s, y - 0.05, z + 0.395 * s], [(b * 3 + born * 5) % 3 * 0.008 * s + 0.01, 0.14 * s, 0.012], C.black, MAT);
-      if (left === 1 && u > 0.12) g.label([x, y + 0.55, z], t('js.s_fefo'), 1); else if (left > 1 && i > 0) g.label([x, y - 0.18, 0.42], (left - 1) * 2 + ' ' + t('js.s_days'));
+      if (left === 1 && u > 0.12) g.label([x, y + 0.55, z], t('js.s_fefo'), 1); else if (left > 1 && i > 0) g.label([x, y + 0.24, 0.44], (left - 1) * 2 + ' ' + t('js.s_days'));
     }
     g.add('box', [3.1, 0.06, 1.35], [1.2, 0.12, 1.1], C.dark, SAT);
   } };
@@ -273,7 +273,7 @@
     spazio: function (g, p, T, c) { g.add('box', p(0, 0.04, 0), [1.05, 0.08, 0.9], [0.66, 0.49, 0.33], MAT); g.add('box', p(0, 0.34, -0.43), [1.05, 0.6, 0.05], C.pale, MAT); g.add('box', p(-0.5, 0.34, 0), [0.05, 0.6, 0.9], C.pale, MAT); g.add('box', p(-0.2, 0.16, -0.22), [0.42, 0.18, 0.28], C.s1, MAT); g.rod(p(-0.45, 0.12, 0.38), p(0.5, 0.12, 0.38), 0.025, c, { e: 0.8 }); g.add('box', p(0.42, 0.42, 0.16), [0.2, 0.38, 0.04], C.black, { ry: 0.5, r: 0.25 }); g.add('slab', p(0.43, 0.42, 0.185), [0.16, 0.32, 0.01], C.s3, { ry: 0.5, e: 0.6 }); },
     fashion: function (g, p, T, c) { for (var i = 0; i < 5; i++) for (var j = 0; j < 4; j++) { var h = 0.12 + 0.55 * Math.max(0, sin(i * 0.9 + T * 0.5) * cos(j * 0.9 - T * 0.3)); g.add('box', p((i - 2) * 0.22, h / 2, (j - 1.5) * 0.22), [0.18, h, 0.18], mix3(C.s1, C.s2, h * 1.4), SAT); } }
   };
-  S.island = { cam: [0.3, 0.74, 14.6], at: [0.05, 0.3, 0.3], asp: 1.36, hero: 2, hover: true, draw: function (g, T, s) {
+  S.island = { cam: [0.3, 0.74, 13.7], at: [0.05, 0.25, 0.3], asp: 1.36, hero: 2, hover: true, draw: function (g, T, s) {
     s.up = s.up || IS.map(function () { return 0; }); s.hit = []; var on = s.ids || [], any = on.length > 0, dt = s.lt === undefined ? 1 : Math.min(0.1, Math.abs(T - s.lt)); s.lt = T;
     IS.forEach(function (id, i) {
       var want = on.indexOf(id) >= 0 ? 1 : 0; s.up[i] = !s.play ? want : s.up[i] + (want - s.up[i]) * Math.min(1, dt * 7); var u = s.up[i], hv = s.hv === i ? 1 : 0, y = 0.14 + u * 0.55 + hv * 0.1, q = POS[i], n = new Pen(), z = 0.92;
@@ -443,7 +443,7 @@
   } };
 
   /* deriva: la fila blu è il contatore intero, quella arancio il double con lo scarto calcolato nella demo */
-  S.drift = { asp: 1.5, cam: [-0.5, 0.36, 9.8], at: [0, 0.6, 0], hero: 1, draw: function (g, T, s) {
+  S.drift = { asp: 1.5, cam: [-0.42, 0.36, 11.2], at: [0.1, 0.72, 0], hero: 1, draw: function (g, T, s) {
     var d = LS('drift', null); if (!d) return; var n = 30, e = lerpTo(s, 'e', Array.apply(null, Array(n)).map(function (_, i) { return d.e[Math.round(i / (n - 1) * (d.e.length - 1))]; })), run = (T * 0.22) % 1.25, i;
     g.add('slab', [0, 0.03, 0], [7.2, 0.05, 2.9], C.dark, SAT); for (i = 0; i <= 10; i++) g.add('slab', [-3.4 + i * 0.68, 0.06, 0], [0.015, 0.012, 2.7], C.steel, { e: 0.15 });
     for (i = 0; i < n; i++) { var x = -3.35 + i * 0.231, q = i / (n - 1), li = Math.max(0, 1 - Math.abs(q - run) * 14), dv = e[i], y = 0.62; g.add('box', [x, y, -0.62], [0.19, 0.19, 0.42], C.s1, { m: 0.3, r: 0.3, e: li * 0.7 }); g.add('box', [x, y + dv * 0.95, 0.62], [0.19, 0.19, 0.42], mix3(C.s1, C.s2, Math.min(1, Math.abs(dv) * 2)), { m: 0.3, r: 0.3, e: li * 0.7, rz: i ? (dv - e[i - 1]) * 2 : 0 }); g.add('slab', [x, y, 0.62], [0.19, 0.012, 0.42], C.steel, { e: 0.2 }); if (Math.abs(dv) > 0.02) g.rod([x, y, 0.86], [x, y + dv * 0.95, 0.86], 0.012, C.s2, { e: 0.6 }); }
@@ -452,7 +452,7 @@
 
   /* SPAZIO: misura, arreda, prova, cambia stile */
   var PAL = [[[0.66, 0.49, 0.33], [0.2, 0.42, 0.46], [0.94, 0.92, 0.88]], [[0.82, 0.72, 0.58], [0.72, 0.36, 0.24], [0.86, 0.9, 0.84]], [[0.5, 0.52, 0.54], [0.84, 0.62, 0.2], [0.93, 0.88, 0.83]], [[0.34, 0.25, 0.2], [0.33, 0.45, 0.34], [0.78, 0.83, 0.88]]];
-  S.spazio = { cam: [0.72, 0.6, 9.4], at: [0, 0.65, 0], hero: 8.5, draw: function (g, T, s) {
+  S.spazio = { cam: [0.72, 0.6, 10.3], at: [0, 0.65, 0], hero: 8.5, draw: function (g, T, s) {
     var o = LS('spazio', null), st, tt; if (o && o.step >= 0) { if (s.stN !== o.n) { s.stN = o.n; s.st0 = T; } st = o.step; tt = T - s.st0; } else { st = Math.floor(T / 6) % 4; tt = T % 6; }
     if (!s.play) tt = [3, 5, 1.9, 1][st]; if (s.shown !== st) { s.shown = st; doc.dispatchEvent(new CustomEvent('spaziostep', { detail: st })); }
     var fp = st === 3 ? tt / 1.5 : 0, a = PAL[Math.floor(fp) % 4], b = PAL[(Math.floor(fp) + 1) % 4], f = win(fp % 1, 0.7, 1), fl = mix3(a[0], b[0], f), so = mix3(a[1], b[1], f), wa = mix3(a[2], b[2], f); if (C.d) wa = mix3(wa, [0, 0, 0], 0.22);
@@ -495,7 +495,7 @@
 
   /* ore di formazione: ogni piastra vale dieci ore */
   var HRS = [['ial', 122, 0], ['robb', 40, 1], ['plc', 168, 0], ['data', 200, 2], ['cad', 24, 3], ['i40', 24, 2], ['ener', 24, 3], ['robr', 40, 1], ['eqf6', 500, 0], ['caio', 10, 2]];
-  S.hours = { asp: 2.3, cam: [0.16, 0.3, 11.2], at: [0, 1.15, 0], hero: 9, hot: 0.05, tap: function (s, i) { doc.dispatchEvent(new CustomEvent('certpick', { detail: HRS[i][0] })); }, view: function (s) { return s.w < 560 ? { at: [0, 1.15, 0], k: 0.52 } : { at: [0, 1.15, 0], k: 1 }; }, draw: function (g, T, s) {
+  S.hours = { asp: 2.3, cam: [0.16, 0.3, 11.2], at: [0, 1.15, 0], hero: 9, hot: 0.05, tap: function (s, i) { doc.dispatchEvent(new CustomEvent('certpick', { detail: HRS[i][0] })); }, view: function (s) { return s.w < 560 ? { at: [0, 1.15, 0], k: 0.52 } : { at: [0, 1.05, 0.1], k: 0.86 }; }, draw: function (g, T, s) {
     var col = [C.s1, C.s2, C.s3, C.g3], nar = s.w < 560; s.hit = []; HRS.forEach(function (h, i) {
       var x = nar ? (i % 5 - 2) * 0.98 : (i - 4.5) * 1.04, z = nar ? (i < 5 ? 1.2 : -1.1) : 0.5 * cos((i - 4.5) * 0.5) - 0.3, n = h[1] / 10, k = s.play ? clamp((T - 0.15 * i) * 1.1, 0, 1) : 1, hv = s.hv === i ? 1 : 0, c = col[h[2]], p = 0.052, up = 0;
       g.add('cyl', [x, 0.05, z], [0.86, 0.1, 0.86], C.dark, SAT);
@@ -521,7 +521,7 @@
     var ring = function (key) { var m = {}; S0.forEach(function (q, i) { q[key].forEach(function (id) { (m[id] = m[id] || []).push(i); }); }); return Object.keys(m).map(function (id) { var x = 0, y = 0; m[id].forEach(function (i) { x += cos(S0[i].a); y += sin(S0[i].a); }); return { id: id, s: m[id], a: Math.atan2(y, x) }; }).sort(function (u, v) { return u.a - v.a; }).map(function (o, i, all) { o.a = -Math.PI + (i + 0.5) / all.length * TAU; return o; }); };
     return { s: S0, p: ring('p'), c: ring('c') };
   }
-  S.graph = { asp: 1.15, cam: [0.3, 0.5, 11.2], at: [0, 1.0, 0], hero: 1, auto: 0.05, hot: 0.06, tap: function (s, i) { doc.dispatchEvent(new CustomEvent('skillpick', { detail: i })); }, draw: function (g, T, s) {
+  S.graph = { asp: 1.15, cam: [0.3, 0.5, 12.4], at: [0, 0.85, 0], hero: 1, auto: 0.05, hot: 0.06, tap: function (s, i) { doc.dispatchEvent(new CustomEvent('skillpick', { detail: i })); }, draw: function (g, T, s) {
     GR = GR || graph(); if (!GR) return; var on = LS('graph', 0), up = lerpTo(s, 'up', GR.s.map(function (q, i) { return i === on ? 1 : s.hv === i ? 0.4 : 0; })), hue = [C.s1, C.s2, C.s3, C.g3]; s.hit = [];
     var A = function (q, r, y) { return [cos(q.a) * r, y, sin(q.a) * r]; };
     g.add('cyl', [0, 0.05, 0], [6.6, 0.06, 6.6], mix3(C.floor, C.steel, 0.16), { r: 0.6 }); g.add('tor', [0, 0.1, 0], [3.4, 0.25, 3.4], C.steel, MET);
@@ -561,7 +561,7 @@
   } };
 
   /* dati: righe sparse che si ordinano in colonne; i valori anomali restano fuori */
-  S.dataforge = { asp: 1.45, cam: [-0.4, 0.34, 9.6], at: [0, 1.0, 0], hero: 5.4, draw: function (g, T) {
+  S.dataforge = { asp: 1.45, cam: [-0.4, 0.34, 9.0], at: [0, 1.0, 0], hero: 5.4, draw: function (g, T) {
     var N = 7, H = [4, 8, 12, 14, 10, 6, 3], cy = T % 10, k = 0, c, h; g.add('box', [0, 0.05, 0], [5.4, 0.1, 1.7], C.dark, SAT);
     for (c = 0; c < N; c++) for (h = 0, lv = 0; h < H[c]; h++, k++) {
       var out = k % 19 === 7, lv, u = win(cy, 1 + k * 0.045, 1.9 + k * 0.045) * (1 - win(cy, 8.6 + rnd(k) * 0.4, 9.4 + rnd(k) * 0.4)), a = rnd(k) * TAU + T * 0.12, r = 0.6 + 2.1 * rnd(k + 50), A = [cos(a) * r, 0.5 + 2.1 * rnd(k + 90) + 0.08 * sin(T * 1.4 + k), sin(a) * r * 0.75], B = out ? [2.2 + 0.55 * rnd(k), 0.13, 1.35 + 0.5 * rnd(k + 5)] : [(c - 3) * 0.72, 0.2 + (out ? lv : lv++) * 0.172, 0];
@@ -570,7 +570,7 @@
   } };
 
   /* impianto comandato dal programma Ladder di plc.js */
-  S.plc = { asp: 1.9, cam: [0.42, 0.42, 9.2], at: [-0.1, 0.75, 0.25], hero: 1, view: function (s) { return s.w < 560 ? { at: [0, 0.65, 0.45], k: 0.86 } : { at: [-0.1, 0.62, 0.5], k: 1.06 }; }, draw: function (g, T, s) {
+  S.plc = { asp: 1.9, cam: [0.42, 0.42, 9.2], at: [-0.1, 0.75, 0.25], hero: 1, view: function (s) { return s.w < 560 ? { at: [0, 0.65, 0.45], k: 0.86 } : { at: [-0.3, 0.62, 0.35], k: 0.9 }; }, draw: function (g, T, s) {
     var o = LS('plc', { box: -2.4, off: 0, id: 0, k1: 0, y1: 0, b1: 0, h1: 0, run: 0, term: 1, cv: 0 }), i, k = s.play ? Math.min(1, s.fdt * 16) : 1;
     if (s.bid !== o.id || s.bx === undefined) { s.bid = o.id; s.bx = o.box; s.bz = o.off; } s.bx += (o.box - s.bx) * k; s.bz += (o.off - s.bz) * k; s.pu = (s.pu || 0) + ((o.y1 ? 1 : 0) - (s.pu || 0)) * k; s.rl = (s.rl || 0) + (o.k1 ? s.fdt * 3.6 : 0);
     g.add('box', [-0.4, 0.5, 0], [5.2, 0.1, 0.9], C.black, { r: 0.85 }); [-0.5, 0.5].forEach(function (z) { g.add('box', [-0.4, 0.5, z], [5.3, 0.2, 0.06], C.steel, MET); }); [-2.7, -0.4, 1.9].forEach(function (x) { [-0.4, 0.4].forEach(function (z) { g.add('box', [x, 0.2, z], [0.09, 0.4, 0.09], C.steel, MET); }); });
@@ -589,7 +589,7 @@
   function render(s) {
     var w = s.w, h = s.h; if (!w || !h) return; var dpr = s.dpr * (s.play ? Q : 1), W = Math.round(w * dpr), H = Math.round(h * dpr), sc = S[s.key], g = new Pen(); s.fdt = s.ft === undefined ? 1 : Math.min(0.1, Math.abs(s.T - s.ft)); s.ft = s.T; sc.draw(g, s.T, s);
     g.add('floor', [0, 0, 0], [FL / 2, 1, FL / 2], [1, 1, 1], { m: -1 });
-    var asp = w / h, fov = 0.5, vw = sc.view ? sc.view(s) : null, dist = (vw ? vw.k : 1) * sc.cam[2] * Math.max(1, (sc.asp || 1.36) / asp), yw = s.yaw, c = vw ? vw.at : sc.at, e = [c[0] + dist * cos(s.pitch) * sin(yw), c[1] + dist * sin(s.pitch), c[2] + dist * cos(s.pitch) * cos(yw)];
+    var asp = w / h, fov = 0.5, vw = sc.view ? sc.view(s) : null, dist = (vw ? vw.k : 1) * sc.cam[2] * Math.max(1, (sc.asp || 1.36) / asp), en = s.play && !reduced && !s.touched ? 1 - ease(s.in0 === undefined ? 0 : clamp((performance.now() - s.in0) / 1500, 0, 1)) : 0, yw = s.yaw - 0.42 * en, pt = s.pitch + 0.12 * en, c = vw ? vw.at : sc.at, e; dist *= 1 + 0.16 * en; e = [c[0] + dist * cos(pt) * sin(yw), c[1] + dist * sin(pt), c[2] + dist * cos(pt) * cos(yw)];
     var M = mul(persp(fov, asp, 0.3, 60), look(e, c)), R = 4.9, lp = [-0.46 * 12, 0.78 * 12, 0.42 * 12], ort = [1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -2 / 23, 0, 0, 0, -25 / 23, 1], Lm = mul(ort, look(lp, [0, 0.6, 0]));
     var keys = Object.keys(g.b), n = 0, i, k, buf = null, cnt = keys.map(function (k) { n += g.b[k].length; return g.b[k].length / 18; });
     for (i = 0; i < pool.length; i++) if (pool[i].length >= n) { buf = pool.splice(i, 1)[0]; break; } if (!buf) { pool.shift(); buf = new Float32Array(Math.ceil(n * 1.25)); }
@@ -604,9 +604,15 @@
     x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'copy'; x.drawImage(img, 0, y0, W, H, 0, 0, W, H); x.globalCompositeOperation = 'source-over';
     if (o.l.length) {
       x.setTransform(o.dpr, 0, 0, o.dpr, 0, 0); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
-      o.l.forEach(function (l) { x.font = (l[2] ? '650 ' : '550 ') + (w < 460 ? 12.5 : 14.5) + 'px "Hanken Grotesk", sans-serif'; var hw = x.measureText(l[1]).width / 2 + w * 0.06, X = clamp(l[0][0], hw, w - hw); x.lineWidth = 4; x.strokeStyle = C.bg; x.strokeText(l[1], X, l[0][1]); x.fillStyle = C.ink; x.fillText(l[1], X, l[0][1]); });
+      /* prima le etichette in evidenza; se due si toccano la seconda si sposta, e se non c'è posto non si scrive */
+      var fs = w < 460 ? 12.5 : 14.5, lh = fs * 1.25, box = [], hh = H / o.dpr;
+      o.l.slice().sort(function (a, b) { return (b[2] ? 1 : 0) - (a[2] ? 1 : 0); }).forEach(function (l) {
+        x.font = (l[2] ? '650 ' : '550 ') + fs + 'px "Hanken Grotesk", sans-serif'; var tw = x.measureText(l[1]).width / 2, hw = tw + w * 0.045, X = clamp(l[0][0], hw, w - hw), Y = clamp(l[0][1], lh * 0.8, hh - lh * 0.8), y = null;
+        [0, -1, 1, -2, 2].some(function (k) { var v = Y + k * lh; if (v < lh * 0.6 || v > hh - lh * 0.6 || box.some(function (b) { return Math.abs(b[0] - X) < b[2] + tw + 5 && Math.abs(b[1] - v) < lh * 0.96; })) return false; y = v; return true; });
+        if (y === null) { if (!l[2]) return; y = Y; } box.push([X, y, tw]); x.lineWidth = 4; x.strokeStyle = C.bg; x.strokeText(l[1], X, y); x.fillStyle = C.ink; x.fillText(l[1], X, y);
+      });
     }
-    if (o.hit) s.hitP = o.hit; if (!s.shown) { s.shown = true; s.el.classList.add('is-drawn'); }
+    if (o.hit) s.hitP = o.hit; if (!s.vis) { s.vis = true; s.el.classList.add('is-drawn'); }
   }
 
   var raf = 0, last = 0, Q = 1, QM = 1, slow = 0, fast = 0, turn = 0, moved = -1e4;
@@ -617,7 +623,8 @@
     if ((ms > 30 && ms < 400) || rt > 34) { fast = 0; if (++slow > 24 && Q > 0.5) { Q = Math.max(0.5, Q - 0.17); slow = 0; } } else if (ms && ms < 19) { slow = Math.max(0, slow - 1); if (++fast > 480 && Q < QM) { Q = Math.min(QM, Q + 0.17); fast = 0; } }
     var more = false, busy = false, room = (wk ? (heavy ? 1 : 2) : 1) - fly, go = function (s) { s.dirty = false; room--; render(s); };
     var on = live.filter(function (s) { return s.on; }).sort(function (a, b) { return b.ratio - a.ratio; });
-    on.forEach(function (s) { if (s.play) { s.T += dt; if (S[s.key].auto && !s.drag && !s.touched) s.yaw += dt * S[s.key].auto; more = true; } });
+    /* la camera entra quando la scena è davvero in vista */
+    on.forEach(function (s) { if (s.in0 === undefined && s.ratio >= 0.25 && s.vis) s.in0 = performance.now(); if (s.play) { s.T += dt; if (S[s.key].auto && !s.drag && !s.touched) s.yaw += dt * S[s.key].auto; more = true; } });
     /* prima le tele ancora vuote o da aggiornare, poi quelle appena fuori schermo, poi le animazioni (al massimo due) */
     on.forEach(function (s) { if (s.dirty && !s.busy && room > 0) go(s); });
     if (room > 0) live.some(function (s) { if (s.near && !s.on && s.dirty && !s.busy) { go(s); return true; } return false; });
@@ -652,7 +659,7 @@
     s.redo = function () { if (s.redoNames) s.redoNames(); lab(); s.dirty = true; kick(); }; live.push(s); lab();
     new ResizeObserver(function (q) { var r = q[q.length - 1].contentRect; size(Math.round(r.width), Math.round(r.height)); }).observe(cv);
     new IntersectionObserver(function (es) { var e = es[es.length - 1]; s.on = e.isIntersecting; s.ratio = e.intersectionRatio; if (s.on) { if (key === 'motorlab' && !s.asked) { s.asked = 1; loadCad('traction', function () { s.dirty = true; kick(); }); } s.dirty = true; kick(); } }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(el);
-    new IntersectionObserver(function (es) { s.near = es[es.length - 1].isIntersecting; if (s.near && !s.shown) { s.dirty = true; kick(); } }, { rootMargin: '900px 0px' }).observe(el);
+    new IntersectionObserver(function (es) { s.near = es[es.length - 1].isIntersecting; if (s.near && !s.vis) { s.dirty = true; kick(); } }, { rootMargin: '900px 0px' }).observe(el);
     return s;
   }
   function start() {

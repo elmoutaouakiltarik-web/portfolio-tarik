@@ -83,6 +83,12 @@ La pagina non disegna mai il 3D da sola: motore dell'intestazione, sfondo, scene
 - un nuovo file JavaScript va aggiunto a `LIST` in `boot.js`, non all'HTML;
 - ogni worker ha un ripiego nella pagina e, senza WebGL2, un contenuto leggibile.
 
+## Testi e scene
+
+- Ogni scheda ha la stessa struttura: una frase, poi `Che cosa fa`, `La prova`, `Il limite` (`<dl class="facts">`, chiavi `<progetto>.a/.b/.c`).
+- Ogni scena ha una didascalia (`.s3d__cap`, chiavi `cp.*`) che dice che cosa si vede; i pallini danno il significato dei colori.
+- Camera d'ingresso e posizione delle etichette sono comuni a tutte le scene (`render` e `paint` in `scenes3d.js`).
+
 ## Dati di NEXUS
 
 `assets/data/nexus-b6.json` viene dal transitorio di NEXUS Cockpit (backend Python, trapezi, dt 10 µs, 40 ms) sul ponte B6 a tiristori con α da 0° a 90°: si tiene il secondo periodo, 400 campioni per angolo. `mean` è la media su 1.000 campioni, `th` la formula per carico resistivo. Lo scarto massimo è 0,39% (α = 90°). Alle commutazioni la corrente di sorgente ha picchi non fisici, quindi non è pubblicata.

@@ -65,15 +65,15 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="../assets/css/main.css?v=20270101a">
+<link rel="stylesheet" href="../assets/css/main.css?v=20270102a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tarik El Moutaouakil","jobTitle":"Agentic AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Reggio Emilia","addressCountry":"IT"},"url":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/","image":"https://elmoutaouakiltarik-web.github.io/portfolio-tarik/assets/img/tarik-ufficio-640.webp","sameAs":["https://github.com/elmoutaouakiltarik-web","https://www.linkedin.com/in/tarik-el-moutaouakil-a832123b3"],"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Tecnico di automazione e robotica industriale","educationalLevel":"EQF 6","recognizedBy":{"@type":"Organization","name":"Regione Emilia-Romagna"}},"knowsAbout":["Agentic AI","LLM agents","Retrieval-augmented generation","Model Context Protocol","Physical AI","Physics-informed neural networks","Computational fluid dynamics","Field-oriented control","Power electronics","PLC","Industrial robotics","OT security"],"knowsLanguage":["it","ar","en","fr"]}
 </script>
 <script>window.ROOT = '../';</script>
-<script src="../assets/js/i18n.js?v=20270101a" defer></script>
-<script src="../assets/js/boot.js?v=20270101a" defer></script>
-<script src="../assets/js/motor3d.js?v=20270101a" defer></script>
-<script src="../assets/js/field.js?v=20270101a" defer></script>
+<script src="../assets/js/i18n.js?v=20270102a" defer></script>
+<script src="../assets/js/boot.js?v=20270102a" defer></script>
+<script src="../assets/js/motor3d.js?v=20270102a" defer></script>
+<script src="../assets/js/field.js?v=20270102a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -86,7 +86,7 @@
     <nav class="nav" id="menu" aria-label="Sections" data-i18n-attr="aria-label:a11y.nav">
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#map" data-i18n="nav.map">Skills</a>
-      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#work" data-i18n="nav.work">Projects</a>
       <a href="#systems" data-i18n="nav.systems">Systems</a>
       <a href="#engine" data-i18n="nav.engine">Solver</a>
       <a href="#lab" data-i18n="nav.lab">Lab</a>
@@ -141,7 +141,7 @@
     </div>
     <h1><span class="h1__a" data-i18n="hero.title">Agentic AI Engineer</span> <span class="h1__b" data-i18n="hero.for">for industry and physical AI</span></h1>
     <p class="lede" data-i18n="hero.lede">I build AI agents that work beside real machines: they find the sources, run the calculations, write code and accept being checked. I know PLCs, robots and power electronics, so I know what a wrong number costs.</p>
-    <p class="note" data-i18n="hero.note">Every number on this page comes from a test I ran. Where the code is public, the link goes to the repository that reproduces it.</p>
+    <p class="note" data-i18n="hero.note">The results on this page come from tests I ran, with their limit written beside them. Where the code is public, the link takes you to the repository to repeat them.</p>
     <div class="actions">
       <a class="btn btn--solid" href="../assets/cv/Tarik_El_Moutaouakil_CV_EN.pdf" download data-i18n="hero.cv_en">CV in English (PDF)</a>
       <a class="btn" href="../assets/cv/Tarik_El_Moutaouakil_CV_FR.pdf" download data-i18n="hero.cv_fr">CV in French (PDF)</a>
@@ -230,11 +230,11 @@
 
 <section id="about" class="section wrap">
   <header class="about__head">
-    <h2 data-i18n="me.t">I come from machines, not only from code</h2>
+    <h2 data-i18n="me.t">I come from machines</h2>
     <div class="about__txt">
       <p data-i18n="me.p1">I started with PLCs, robots and electrical cabinets. So when I write an algorithm I immediately ask what happens if a sensor lies, a cable comes loose or the motor heats up.</p>
       <p data-i18n="me.p2">I take ideas all the way on my own: maths, code, interface, tests. That is how a circuit simulator, a fluid solver, a ledger for charging stations and a home-furnishing app came to life.</p>
-      <p data-i18n="me.p3">To me a result counts when someone else can reproduce it. I check my models against exact solutions, and I also write down what does not work yet.</p>
+      <p data-i18n="me.p3">A result counts when someone else can reproduce it. So I check my models against exact solutions, and I also write down what does not work yet.</p>
     </div>
   </header>
   <div class="s3d s3d--path" data-s3d="path">
@@ -290,7 +290,7 @@
 
 <section id="map" class="section wrap">
   <header class="section__head">
-    <h2 data-i18n="cap.title">What I can do, and where</h2>
+    <h2 data-i18n="cap.title">What I can do, and where I used it</h2>
     <p data-i18n="cap.intro">Pick a capability: the projects where I used it rise. Tap an object to open its entry.</p>
   </header>
   <div class="capmap">
@@ -332,8 +332,8 @@
 
 <section id="work" class="section wrap">
   <header class="section__head">
-    <h2 data-i18n="work.title">Selected work</h2>
-    <p data-i18n="work.intro">Public repositories with reproducible benchmarks. The charts are drawn from the result files committed in each repository.</p>
+    <h2 data-i18n="work.title">Projects with measured results</h2>
+    <p data-i18n="work.intro">Five projects with public code and one private platform. The charts of the public projects are drawn from the result files you will find in the repositories.</p>
   </header>
 
   <div class="ev">
@@ -357,6 +357,7 @@
     <div class="s3d" data-s3d="rag">
       <canvas tabindex="0" role="img" aria-label="Document cards floating in 3D; a query sphere links to three documents in blue and three in orange, then the shared one rises and turns green." data-i18n-attr="aria-label:s3.a_rag"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.rag">One question, two rankings, one winning document.</span> <span class="s3d__key"><i class="dot dot--1"></i><span data-i18n="cp.rag0">by meaning</span></span> <span class="s3d__key"><i class="dot dot--2"></i><span data-i18n="cp.rag1">by words</span></span> <span class="s3d__key"><i class="dot dot--3"></i><span data-i18n="cp.rag2">in both lists</span></span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
@@ -364,9 +365,12 @@
       <p class="tags">Python · LanceDB · BM25 · RRF · MCP · <span data-i18n="rag.tests">35 tests</span></p>
     </div>
       <p class="lead" data-i18n="rag.lead">Two search engines look at the same documents differently. Once their rankings are fused, the right document is always in the top three.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="rag.p1">Hybrid retrieval for agents: LanceDB vectors and BM25 merged with Reciprocal Rank Fusion, embeddings computed locally (all-MiniLM-L6-v2) and exposed as MCP tools. On 28 queries and 14 documents, fusion brings Recall@3 to 1.00, against 0.96 for vectors alone and 0.93 for BM25 alone.</p>
-      <p data-i18n="rag.p2">The gain comes from the 14 queries worded differently from the document, where BM25 stops at 0.86. The cost is latency: 98 ms median against 69 ms. The corpus is small: it compares methods, it does not promise production numbers.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="rag.a">Gives agents reliable search over documents. It searches by meaning (LanceDB vectors) and by words (BM25), then merges the two rankings with Reciprocal Rank Fusion. Embeddings are computed locally with all-MiniLM-L6-v2 and everything is exposed as an MCP tool.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="rag.b">On 28 questions and 14 documents the right text is always in the top three: Recall@3 1.00, against 0.96 for vectors alone and 0.93 for BM25 alone. The gain comes from the 14 questions worded differently from the document, where BM25 stops at 0.86.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="rag.c">It costs time: a median of 98 ms instead of 69. The collection is small, so the comparison between methods holds, while production performance is still to be measured.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="case__figs">
@@ -382,6 +386,7 @@
     <div class="s3d" data-s3d="finops">
       <canvas tabindex="0" role="img" aria-label="Spheres leave a source and cross a junction towards three towers of different cost; when the first fails, traffic moves to the others." data-i18n-attr="aria-label:s3.a_finops"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.finops">When the cheapest provider fails, requests move to the next one by themselves.</span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
@@ -389,9 +394,12 @@
       <p class="tags">Python · LLM routing · circuit breaker · <span data-i18n="fin.tests">43 tests</span></p>
     </div>
       <p class="lead" data-i18n="finops.lead">Every request goes to the cheapest model, and when a provider fails the traffic reroutes by itself.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="fin.p1">Router for LLM calls with three strategies (priority, cost, latency), a circuit breaker per provider, a quality gate on responses and a ledger that also counts failed attempts, because those are paid for too.</p>
-      <p data-i18n="fin.p2">On 1,000 simulated requests (seed 42) the cost-first strategy spends $0.71 against $21.47 for the priority one, with the same success rate. The price is in wasted attempts: 149 against 5. The providers are simulated, so the result measures the routing logic, not answer quality.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="finops.a">Decides which model each request goes to, by priority, cost or latency. If a provider fails it is taken out and tried again later (circuit breaker); the router checks answer quality and logs failed attempts too, because those are billed as well.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="finops.b">On 1,000 simulated requests the lowest-cost strategy spends $0.71 against $21.47 for the priority one, with the same success rate.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="finops.c">The saving is paid for in wasted attempts: 149 against 5. Providers are simulated, so the test measures the routing logic and not the quality of the answers.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="case__figs">
@@ -409,10 +417,12 @@
     </div>
     <div class="case__body">
       <p class="lead" data-i18n="psb.lead">A network that learns the physics without seeing any simulation data, measured against the exact solution. The error is published, including where it is largest.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="psb.p1">A PINN solves the 1D Burgers equation (ν = 0.01/π) without simulation data: it learns only from the equation residual and the initial and boundary conditions. Against the exact Cole-Hopf solution it reaches R² 0.9994 and a relative L2 error of 2.5 %. The maximum error, 0.17, sits on the shock front at x = 0, where the gradient is steepest. Network 2-64×4-1 tanh, 10,000 Adam epochs and 3,000 L-BFGS, 26 minutes on CPU.</p>
-      <p data-i18n="psb.p2">The Fourier Neural Operator is written from scratch and learns the operator of the periodic heat equation, which has an exact solution in Fourier space, so the measured error is the model’s alone. Trained on a 64-point grid, it keeps the same error on 128 and 256 points without retraining.</p>
-      <p data-i18n="psb.p3">The next step is a nonlinear problem, the viscous Burgers operator, with an awkward question: is the surrogate really worth it? On a single CPU thread the FNO is 4 to 6 times faster per query, in batches of 200, but the cheapest stable solver step is already 260 to 1,150 times more accurate. Training pays back only after 71,000-312,000 queries.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="psb.a">Puts two families of physics networks to the test. A PINN solves the Burgers equation knowing only the equation and the boundary conditions. A Fourier Neural Operator, written from scratch, learns instead to predict how an unseen initial state evolves.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="psb.b">Against the exact Cole-Hopf solution the PINN reaches R² 0.9994 and a 2.5% L2 error, after 26 minutes of training on a CPU. The FNO, trained on 64 points, keeps the same error on 128 and 256 without retraining.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="psb.c">At the shock front the PINN’s error rises to 0.17. And on non-linear Burgers the FNO is 4 to 6 times faster than the solver, but the solver stays 260 to 1,150 times more accurate: the network pays off only after 71,000–312,000 runs.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="pinn" id="pinn-live">
@@ -446,18 +456,21 @@
     <div class="s3d" data-s3d="charger">
       <canvas tabindex="0" role="img" aria-label="A charging station and six blocks joined by links; a tampered block turns orange and the links beside it break." data-i18n-attr="aria-label:s3.a_charger"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.charger">A retouched block no longer fits the ones that follow. Tap one to tamper with it.</span> <span class="s3d__key"><i class="dot dot--1"></i><span data-i18n="cp.charger0">intact</span></span> <span class="s3d__key"><i class="dot dot--2"></i><span data-i18n="cp.charger1">tampered</span></span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
       <h3><a href="https://github.com/elmoutaouakiltarik-web/charger_monitor" rel="noopener">charger_monitor ↗</a></h3>
       <p class="tags" data-i18n="chg.tags">C++17 · zero dependencies · 16k+ lines · 11 test suites</p>
     </div>
-      <p class="lead" data-i18n="charger.lead">Each charging session is tied to the previous one by a cryptographic fingerprint. Tap a block: change one and the chain visibly breaks.</p>
+      <p class="lead" data-i18n="charger.lead">Each charging session is tied to the previous one by a cryptographic fingerprint: if someone retouches a value, it shows.</p>
       <p class="callout" data-i18n="chg.xerj">XERJ, an AI search engine and MCP server in Rust with over 19,000 GitHub stars, chose charger_monitor as a reference corpus for coding agents and credits me on its hub: <a href="https://hub.xerj.org/contributors/elmoutaouakiltarik-web" rel="noopener">hub.xerj.org ↗</a></p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="chg.p1">Exact charging-session ledger for industrial DC stations: it rebuilds sessions from the CAN bus and writes them to a hash-chained journal (SHA-256, HMAC, RFC 3161 timestamp) that makes any tampering visible. Exports to OCPP 2.0.1 and OCPI, with fleet KPIs. Tested with ASan/UBSan and fuzzing.</p>
-      <p data-i18n="chg.p2">It sits in the cabinet next to the charger, listens and never commands the power stage. Energy is counted in 128-bit integer micro-watt-hours: a floating-point accumulator adding a million 0.1 Wh readings is already off by 1 µWh. If the bus goes silent, the gap is not interpolated: it becomes a logged event and the session is held for review.</p>
-      <p data-i18n="chg.p3">The Control Room is a single HTML file that works offline: it opens the journal, recomputes the SHA-256 chain in the browser and says how much is billable, how much is held and why.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="charger.a">Records charging sessions at industrial DC stations exactly as they happened. It sits in the cabinet next to the charger, reads the CAN bus and writes each session into a hash chain (SHA-256, HMAC, RFC 3161 timestamp). It only listens: it never drives the power stage. It exports to OCPP 2.0.1 and OCPI.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="charger.b">Energy is counted in whole 128-bit micro-watt-hours, because in floating point a million readings of 0.1 Wh are already off by 1 µWh. The code is checked with ASan, UBSan and fuzzing. The Control Room, a single HTML file, recomputes the chain even offline.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="charger.c">If the bus goes silent the gap is not filled with an estimate: it becomes a recorded event and the session stays under review. The sessions shown here are synthetic.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="case__figs case__figs--one">
@@ -474,12 +487,14 @@
       <p class="tags" data-i18n="cfdml.tags">Python · FastAPI · PyTorch · Julia · OpenFOAM · WSL2 · private code</p>
     </div>
     <div class="case__body">
-      <p class="lead" data-i18n="cfdml.lead">Fifty-four physics solvers and the models that learn from them, from laptop to cluster, in one platform.</p>
-      <p class="callout" data-i18n="cfdml.note">The validation report states what it proves: the micro-runs show that the solvers execute, not yet industrial-grade accuracy, and the HPC scripts have not yet been run on a real cluster. That is the next step.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="cfdml.p1">CFD and machine-learning platform that runs entirely on Linux under WSL2: a FastAPI service with 173 routes and JWT authentication, a Streamlit dashboard and a local LLM assistant through Ollama. Its registry holds 54 solvers I wrote (2D and 3D incompressible, spectral, compressible HLLC finite volume, VOF multiphase, Lattice Boltzmann, SPH, fluid-structure interaction, combustion, porous media, aeroacoustics, turbomachinery, structural FEA and more), alongside PINN surrogates, bridges to OpenFOAM and Julia, and MLflow tracking of training runs.</p>
-      <p data-i18n="cfdml.p2">The same code runs from a laptop to a cluster: it detects the machine’s CPU, RAM, GPU and WSL environment, picks the compute backend, and can dispatch jobs to Slurm, PBS, LSF or Kubernetes, with ready-made scripts for multi-GPU nodes, or to cloud GPUs. Latest validation on an Intel i7-1065G7 laptop with no GPU: 5 of 5 cases passed and 18 of 18 solvers executed.</p>
-      <p data-i18n="cfdml.p3">The machine-learning side is my own code: neural operators (FNO, DeepONet, U-FNO with an SDF channel for arbitrary geometries, Geo-FNO), MeshGraphNet graph networks for unstructured meshes, uncertainty quantification (MC Dropout, ensembles, conformal prediction) with an out-of-distribution check, an AutoML loop that retrains the model on new solver results, reinforcement learning (PPO) for shape optimisation and export to NVIDIA Modulus. Hardware adaptation is in the code: a detector measures CPU, RAM, GPU, CUDA, OpenCL and power profile and derives cores, memory and parallel simulations from them; solvers use NumPy on CPU or CuPy on GPU with the same code. In total about 100,000 lines of Python and 43 test files, plus experimental variants (generative, piping, physics database) archived separately.</p>
+      <p class="lead" data-i18n="cfdml.lead">Fifty-four physics solvers and the neural networks that learn from them, in one platform.</p>
+      <p class="callout" data-i18n="cfdml.note">All 18 solvers in the latest validation run; industrial-grade accuracy is still to be proven, case by case.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="cfdml.a">Brings simulation and machine learning together in one Linux (WSL2) platform: 54 solvers I wrote, from incompressible fluids to multiphase flow, from combustion to structures, with a FastAPI API, a Streamlit dashboard and a local LLM assistant. Beside the solvers work networks that learn from their results: PINN, FNO, DeepONet, MeshGraphNet, with uncertainty estimates and automatic retraining.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="cfdml.b">Latest validation on a laptop without a GPU: 5 cases out of 5 passed and 18 solvers out of 18 executed. The cavity vortex on the same node as Ghia et al. (1982), the von Kármán wake and the optimised bracket are in the figures below, drawn from the output files.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="cfdml.c">Short runs show that the solvers execute, not that they already have industrial accuracy. The scripts for Slurm, PBS, LSF and Kubernetes are ready but have never run on a real cluster: that is the next step.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="case__figs case__figs--img">
@@ -544,6 +559,7 @@
     <div class="s3d" data-s3d="aegis">
       <canvas tabindex="0" role="img" aria-label="Five tools around a central core and a ring of machines; an orange alarm reaches the centre and a response wave spreads." data-i18n-attr="aria-label:s3.a_aegis"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.aegis">Five tools report to one console. The machines around it are listened to, never driven.</span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
@@ -551,10 +567,12 @@
       <p class="tags" data-i18n="aegis.tags">Go · Python · Wazuh · Suricata · MISP · Sigma · 19 Go tests, 73 Python</p>
     </div>
       <p class="lead" data-i18n="aegis.lead">One console for five open-source defence tools, with an eye on factory machines that watches and never touches.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="aegis.p1">Control plane for defensive security: a Go API with a dashboard that coordinates widely used open-source tools (Wazuh, Suricata, CrowdSec, MISP, Sigma rules) instead of replacing them. Event correlation, response playbooks and passive, read-only visibility on OT/ICS networks.</p>
-      <p data-i18n="aegis.p2">The part I care about most is OT. One module reads plant traffic from a capture and flags write commands sent to PLCs, with the matching MITRE ATT&amp;CK for ICS technique. The response stops on purpose: the 13 playbooks start in dry-run, the OT ones are advisories only, and sending Modbus commands is on the list of actions the code prohibits.</p>
-      <p class="callout" data-i18n="aegis.p3">The bundled intrusion classifier is a prototype trained on 122 rows of NSL-KDD: too few for its accuracy to mean anything, so I do not quote it here.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="aegis.a">Coordinates widely used open-source defence tools from one console: Wazuh, Suricata, CrowdSec, MISP and Sigma rules. A Go API correlates events and proposes the response; a separate module reads factory traffic and flags write commands to PLCs, with the matching MITRE ATT&CK for ICS technique.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="aegis.b">19 tests in Go and 73 in Python. The Modbus decoder below uses the same rules as the original module: you can change its bytes.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="aegis.c">On machines it stops on purpose: the 13 playbooks start in simulation, the industrial ones are alerts only, and sending Modbus commands is forbidden in the code. The intrusion classifier is a prototype on 122 rows of data, too few to quote its accuracy.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="case__figs case__figs--one">
@@ -574,7 +592,7 @@
 <section id="systems" class="section wrap">
   <header class="section__head">
     <h2 data-i18n="sys.title">Systems I built</h2>
-    <p data-i18n="sys.intro">Private code, demo on request. The tests of Macelleria Pro, MeCAI-Forge and the motor modules were rerun on 21 December 2026 in a clean environment.</p>
+    <p data-i18n="sys.intro">Nine systems, from the circuit to the phone app. The code is private: I will show them live in a demo. I reran the tests of Macelleria Pro, MeCAI-Forge and the motor modules on 21 December 2026, in a clean environment.</p>
   </header>
 
   <article id="nexus" class="case case--lab">
@@ -584,10 +602,13 @@
     </div>
     <div class="case__body">
       <p class="lead" data-i18n="nexus.lead">Draw a converter, simulate it and measure it with the oscilloscope, all on a laptop with no cloud. Below, a three-phase bridge computed by its solver.</p>
-      <p class="callout" data-i18n="nx.note">It is an advanced prototype, not a finished product. In DC, the cases with resistors and inductors match an independent calculation. In transient I have verified the thyristor bridge below: the voltage follows theory, but at commutation the source current still shows non-physical spikes that need fixing. Tests cover 26% of the cockpit code.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="nx.p1">A power-electronics workbench that runs entirely on a laptop: circuit editor, simulator, oscilloscope, motor lab and a local LLM agent that knows the datasheets. The solver uses modified nodal analysis with Newton-Raphson and models for diodes (Shockley), BJTs (Ebers-Moll), MOSFETs and JFETs (Shichman-Hodges), IGBTs and thyristors. A Rust core, a Go streaming service and a Julia kernel sit next to Python.</p>
-      <p data-i18n="nx.p2">Moving from dense Gaussian elimination in pure Python to sparse factorisation took a 500-node network from 378 seconds to 5 milliseconds, with the same solution to within 4 · 10⁻¹² V. On small circuits it flips: at 50 nodes, for AC and transient runs, the dense method is still faster.</p>
+      <p class="callout" data-i18n="nx.note">It is an advanced prototype: the bridge voltage follows theory, the source current still has spikes to fix.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="nexus.a">A power-electronics bench that fits in a laptop: circuit editor, simulator, oscilloscope, motor lab and a local LLM agent that knows the datasheets. The solver uses modified nodal analysis with Newton-Raphson and models for diodes, BJTs, MOSFETs, JFETs, IGBTs and thyristors. Python is the base, with a Rust core, streaming in Go and a Julia kernel.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="nexus.b">In DC, the cases with resistors and inductors match an independent calculation. Moving to sparse factorisation took a 500-node network from 378 seconds to 5 milliseconds, with the same solution within 4 · 10⁻¹² V.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="nexus.c">It is an advanced prototype. At the bridge’s commutations the source current still shows non-physical spikes that need fixing. On small circuits, at 50 nodes, the old dense method is still faster. Tests cover 26% of the cockpit.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="case__figs">
@@ -635,6 +656,7 @@
     <div class="s3d" data-s3d="brain">
       <canvas tabindex="0" role="img" aria-label="A network of 485 spheres joined by thin threads: the second brain’s files and their links. Three white dots travel along it." data-i18n-attr="aria-label:s3.a_brain"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.brain">Three agents, in white, travel along the real links between files.</span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
@@ -642,10 +664,12 @@
       <p class="tags" data-i18n="br.tags">Markdown · Python · LanceDB · Ollama · Z3 · private archive</p>
     </div>
       <p class="lead" data-i18n="br.lead">Notes, decisions and projects in one archive. My agents read it before they work and update it afterwards.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="br.p1">About 1,500 linked notes. Search combines vectors and exact words, all of it local; a second tool follows the links between notes and gives more weight to the most cited ones. The same search method is measured in the public repository <a href="#rag">hybrid-rag-mcp</a>.</p>
-      <p data-i18n="br.p2">Before acting, an agent can have the conditions of its task checked by Z3, an automated theorem prover. I tested it on 2,000 random contracts against the full list of cases: 2,000 correct verdicts, 741 contradictions found. This holds for conditions joined by “and”; it still misreads those with “or”.</p>
-      <p data-i18n="br.p3">The archive also holds an audit of itself: it separates the tools that work from those that were only for show.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="brain.a">Holds together about 1,500 linked notes that agents search by meaning and by exact words, all locally. A second tool follows the links and gives more weight to the most cited notes. Before acting, an agent can have the conditions of its task checked by Z3, an automated theorem prover.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="brain.b">On 2,000 random contracts, compared with the full list of cases, Z3 gave 2,000 correct verdicts and found 741 contradictions. The search method is the one measured in <a href="#rag">hybrid-rag-mcp</a>.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="brain.c">The check only handles conditions joined by “and”: it still misreads those with “or”. The archive also holds an audit of itself, which separates working tools from those that were only for show.</dd></div>
+      </dl>
       </details>
     </div>
     <figure class="chart bench">
@@ -658,6 +682,7 @@
     <div class="s3d" data-s3d="motorlab">
       <canvas tabindex="0" role="img" aria-label="3D model of the selected motor, cut open, on a turntable." data-i18n-attr="aria-label:s3.a_motorlab"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.motorlab">This is the CAD the software generates from the nameplate. Pick a machine.</span></p>
       <div class="s3d__pick"><button type="button" data-cad="traction" aria-pressed="true" data-i18n="s3.c_traction">Traction 50 kW</button><button type="button" data-cad="drone" aria-pressed="false" data-i18n="s3.c_drone">Drone</button><button type="button" data-cad="srm" aria-pressed="false" data-i18n="s3.c_srm">Reluctance 8/6</button><button type="button" data-cad="yasa" aria-pressed="false" data-i18n="s3.c_yasa">Axial flux 300 kW</button><button type="button" data-cad="dfig" aria-pressed="false" data-i18n="s3.c_dfig">Wind 2 MW</button><button type="button" data-cad="stepper" aria-pressed="false" data-i18n="s3.c_stepper">Stepper NEMA 17</button></div>
     </div>
     <div class="case__text">
@@ -665,10 +690,13 @@
       <h3 data-i18n="ml.h">Motor suite and digital twin</h3>
       <p class="tags" data-i18n="ml.tags">Python · PyTorch · Streamlit · PLECS RT Box · private code</p>
     </div>
-      <p class="lead" data-i18n="motorlab.lead">From the motor nameplate to its 3D model, curves and tuning. Pick one: this is the CAD the software generated.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="ml.p1">From the motor nameplate to the drive design: 36 machines of 12 types, from a 400 W servo to a 5 MW generator. For each one it computes the torque-speed envelope, efficiency maps, FOC loop tuning, harmonics, bearing fault frequencies and L10 life, and generates parametric CAD on IEC and NEMA frames. The motor at the top of this page uses its data.</p>
-      <p data-i18n="ml.p2">All 195 tests of the three calculation modules (maps, engineering, frames) pass. The bundled PINN networks are trained on the equations alone and have not been compared with a real motor.</p>
+      <p class="lead" data-i18n="motorlab.lead">From the motor nameplate to its 3D model, curves and tuning.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="motorlab.a">Starts from the nameplate and ends with the drive design: torque-speed envelope, efficiency maps, FOC loop tuning, harmonics, bearing fault frequencies, L10 life and parametric CAD on IEC and NEMA sizes. It covers 36 machines of 12 types, from a 400 W servo to a 5 MW generator.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="motorlab.b">All 195 tests of the three calculation modules (maps, engineering, sizes) pass. The motor at the top of the page uses its data.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="motorlab.c">Losses come from a simplified model. The included PINNs are trained on the equations only and have not yet been compared with a real motor.</dd></div>
+      </dl>
       </details>
     </div>
       <figure class="chart bench" id="effmap">
@@ -693,16 +721,20 @@
     <div class="s3d" data-s3d="mecai">
       <canvas tabindex="0" role="img" aria-label="A circuit board with a microcontroller; four layers, HAL, RTOS, FOC and AI, come down and stack on the chip." data-i18n-attr="aria-label:s3.a_mecai"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.mecai">The firmware layers settle one by one on the chosen microcontroller.</span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
       <h3>MeCAI-Forge</h3>
-      <p class="tags" data-i18n="mc.tags">Python · Jinja2 · C · FreeRTOS · 70 tests</p>
+      <p class="tags" data-i18n="mc.tags">Python · Jinja2 · C · FreeRTOS · 70 tests · private code</p>
     </div>
       <p class="lead" data-i18n="mecai.lead">Describe the motor in a text file and get the microcontroller, a timing estimate and a firmware skeleton.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="mc.p1">A YAML file describes motor, load and requirements; the tool picks the microcontroller among 10 candidates, estimates FOC cycle time and inference latency, simulates the drive and generates the C firmware skeleton with pins, RTOS and protections. It adds a draft IEC 61508 safety case and an FMEA from a catalogue of 33 failure modes.</p>
-      <p data-i18n="mc.p2">The 70-test suite passes, with 78% coverage. The generated code is a starting point to complete for the real board, not certified firmware.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="mecai.a">Reads a YAML file with motor, load and requirements. It picks the microcontroller among 10 candidates, estimates FOC and inference cycle time, simulates the drive and generates the C firmware skeleton, with pins, RTOS and protections. It adds a draft IEC 61508 safety case and an FMEA from 33 failure modes.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="mecai.b">70 tests passed, with 78% of the code covered.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="mecai.c">The generated code is a starting point to complete on the real board, not certified firmware.</dd></div>
+      </dl>
       </details>
     </div>
       <figure class="chart bench">
@@ -736,15 +768,20 @@
     <div class="s3d" data-s3d="vision">
       <canvas tabindex="0" role="img" aria-label="A belt carries biscuits under a camera; the ring turns green or orange and an arm pushes rejects into a bin." data-i18n-attr="aria-label:s3.a_vision"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.vision">The camera decides while the belt runs; defective ones leave from the side.</span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
       <h3 data-i18n="vi.h">Biscuit quality inspection on an edge device</h3>
-      <p class="tags" data-i18n="vi.tags">TensorFlow · MobileNetV3 · TFLite INT8</p>
+      <p class="tags" data-i18n="vi.tags">TensorFlow · MobileNetV3 · TFLite INT8 · private code</p>
     </div>
       <p class="lead" data-i18n="vision.lead">A camera looks at every biscuit and rejects the broken, burnt or contaminated ones. The model weighs 3.5 MB.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="vi.p1">It sorts each biscuit into four cases: intact, wrong shape, wrong colour, foreign object. A pretrained MobileNetV3-Large with a single new 3,844-parameter head, 4,900 images from the IndustryBiscuit dataset, 20 epochs. The 8-bit quantised model weighs 3.5 MB against 12.4 for the original, and reads frames from a camera.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="vision.a">Recognises four cases: intact, wrong shape, wrong colour, foreign body. It starts from a pre-trained MobileNetV3-Large and adds a single new head of 3,844 parameters, trained on 4,900 images. The 8-bit version weighs 3.5 MB instead of 12.4 and reads frames from a camera.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="vision.b">98.4% correct answers on 980 images kept out of training.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="vision.c">The figure is for the model before the 8-bit reduction, on the IndustryBiscuit dataset: on a real line it should be repeated with that line’s lighting and biscuits.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="case__figs">
@@ -760,16 +797,20 @@
     <div class="s3d" data-s3d="macelleria">
       <canvas tabindex="0" role="img" aria-label="A shelf with crates coloured by expiry; at each turn the one closest to expiry leaves and a new one enters." data-i18n-attr="aria-label:s3.a_macelleria"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.macelleria">The numbers are the days left. The oldest batch always leaves first.</span> <span class="s3d__key"><i class="dot dot--3"></i><span data-i18n="cp.macelleria0">fresh</span></span> <span class="s3d__key"><i class="dot dot--2"></i><span data-i18n="cp.macelleria1">about to expire</span></span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
       <h3>Macelleria Pro</h3>
-      <p class="tags" data-i18n="ma.tags">React · TypeScript · FastAPI · SQLite · PWA · 70 tests</p>
+      <p class="tags" data-i18n="ma.tags">React · TypeScript · FastAPI · SQLite · PWA · 70 tests · private code</p>
     </div>
       <p class="lead" data-i18n="macelleria.lead">It keeps selling without a network and always ships first what expires first.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="ma.p1">A complete management app for butcher shops that keeps selling without a network: operations go into a local queue and sync when the connection returns. Till with barcode reader, tracked lots, HACCP log, loyalty scheme, four roles and five languages, Arabic and Chinese included.</p>
-      <p data-i18n="ma.p2">At every sale the server draws first from the lot that expires first (FEFO) and rejects the sale if stock is short. Authentication, lot depletion, HACCP and customers are covered by 70 tests, all passing.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="macelleria.a">Runs the whole shop: till with barcode reader, tracked batches, HACCP log, customers and loyalty, four roles and five languages, Arabic and Chinese included. If the network drops, sales go into a queue on the device and sync when it returns. Every sale ships the batch that expires first (FEFO).</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="macelleria.b">70 tests, all passed, on login, batch depletion, HACCP and customers. If there is not enough stock, the server refuses the sale.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="macelleria.c">The tests cover these four areas: the rest of the app does not have the same coverage yet.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="case__figs case__figs--app">
@@ -784,15 +825,20 @@
     <div class="s3d" data-s3d="fashion">
       <canvas tabindex="0" role="img" aria-label="A grid of 3D bars rising and falling like hills." data-i18n-attr="aria-label:s3.a_fashion"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.fashion">Each column is a topic: the more people talk about it, the taller it grows.</span> <span class="s3d__key"><i class="dot dot--2"></i><span data-i18n="cp.fashion0">rising</span></span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
       <h3>Fashion Social AI</h3>
-      <p class="tags" data-i18n="fa.tags">FastAPI · MCP · Redis · PostgreSQL · 52 tests</p>
+      <p class="tags" data-i18n="fa.tags">FastAPI · MCP · Redis · PostgreSQL · 52 tests · private code</p>
     </div>
-      <p class="lead" data-i18n="fashion.lead">Conversations about fashion become a landscape: rising trends grow tall, the others flatten out.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="fa.p1">It reads social conversations about fashion and extracts trends, sentiment, buying intent and brand comparisons, in a dashboard and as MCP tools for agents. It is a pilot platform: the forecast is labelled as a social interest index, not a sales estimate, until it is calibrated on store data.</p>
+      <p class="lead" data-i18n="fashion.lead">Reads what people say about fashion on social media and shows which trends are growing.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="fashion.a">Reads conversations about fashion and extracts trends, mood, purchase intent and brand comparisons. Results reach a dashboard and, as MCP tools, AI agents.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="fashion.b">52 automated tests in the project.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="fashion.c">It is a pilot platform. The forecast is an index of social interest: it becomes a sales estimate only after calibration on shop data.</dd></div>
+      </dl>
       </details>
     </div>
   </article>
@@ -800,16 +846,20 @@
     <div class="s3d" data-s3d="dataforge">
       <canvas tabindex="0" role="img" aria-label="Small cubes scattered in the air sort themselves into seven columns; a few orange ones, the outliers, stay aside on the floor." data-i18n-attr="aria-label:s3.a_df"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.dataforge">Scattered rows sort themselves into columns. The ones that do not add up stay aside.</span> <span class="s3d__key"><i class="dot dot--1"></i><span data-i18n="cp.dataforge0">clean data</span></span> <span class="s3d__key"><i class="dot dot--2"></i><span data-i18n="cp.dataforge1">outliers</span></span></p>
     </div>
     <div class="case__text">
     <div class="case__meta">
       <h3>DataForge</h3>
-      <p class="tags" data-i18n="df.tags">JavaScript · Chart.js · a single HTML file</p>
+      <p class="tags" data-i18n="df.tags">JavaScript · Chart.js · a single HTML file · private code</p>
     </div>
       <p class="lead" data-i18n="df.lead">Drop a CSV into the browser and see what is wrong with the data before you use it.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="df.p1">It recognises each column’s type, flags missing values and outliers, suggests fixes and draws the charts. Then it tries hand-written models: regression, nearest neighbours, Bayes, clustering, anomalies, correlation.</p>
-      <p data-i18n="df.p2">On 20 random datasets, statistics, linear regression, nearest neighbours, Bayes, anomalies and correlations match an independent NumPy calculation. Limit: regression uses a single variable, even when you pick more or ask for a polynomial.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="dataforge.a">Recognises each column’s type, flags missing values and outliers, suggests fixes and draws the charts. Then it tries hand-written models: regression, nearest neighbours, Bayes, clustering, anomalies, correlation.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="dataforge.b">On 20 random datasets, statistics, linear regression, nearest neighbours, Bayes, anomalies and correlations match an independent NumPy calculation.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="dataforge.c">Regression uses a single variable, even when you pick more or ask for a polynomial.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="case__figs case__figs--app">
@@ -825,6 +875,7 @@
       <div class="s3d" data-s3d="spazio">
         <canvas tabindex="0" role="img" aria-label="A miniature living room: first the dimensions, then furniture arriving piece by piece, a sofa that bumps the coffee table and goes back, and finally different colours for floor, walls and sofa." data-i18n-attr="aria-label:s3.a_spazio"></canvas>
         <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.spazio">The app’s four stages, one after the other. Tap one to see it again.</span></p>
       </div>
       <div class="s3d__pick" role="group" aria-label="SPAZIO"><button type="button" data-sz="0" aria-pressed="false" data-i18n="sz.b0">Measure</button><button type="button" data-sz="1" aria-pressed="false" data-i18n="sz.b1">Furnish</button><button type="button" data-sz="2" aria-pressed="false" data-i18n="sz.b2">Try</button><button type="button" data-sz="3" aria-pressed="false" data-i18n="sz.b3">Change style</button></div>
     </div>
@@ -841,9 +892,12 @@
         <li data-i18n="sz.d4">Walk inside the room in 3D, move the sun and see where the shadows fall.</li>
         <li data-i18n="sz.d5">Deliver scaled PDFs, DXF for CAD, a bill of materials and a quote.</li>
       </ul>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="spz.p1">Native Android app in Kotlin and Compose, with my own 3D engine and catalogue. The graphics measure what each frame costs and lighten themselves if the phone is slow or hot. Version 1.2 passed 249 automated tests. Camera measurements are estimates: check with a tape measure before ordering.</p>
-      <p data-i18n="spz.p2">It does not request the Internet permission: projects and photos stay on the phone. No account, ads or tracking. The <a href="https://elmoutaouakiltarik-web.github.io/spazio-privacy/" rel="noopener">privacy page ↗</a> says the same.</p>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="spazio.a">Native Android app in Kotlin and Compose, with my own 3D engine and catalogue. The graphics measure what each frame costs and lighten themselves if the phone is slow or hot. Projects and photos stay on the phone: the app does not even ask for Internet access, as the <a href="https://elmoutaouakiltarik-web.github.io/spazio-privacy/" rel="noopener">privacy page ↗</a> explains.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="spazio.b">Version 1.2 passed 249 automated tests.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="spazio.c">Camera measurements are estimates: check with a tape measure before ordering.</dd></div>
+      </dl>
       </details>
     </div>
     <div class="phones">
@@ -899,7 +953,7 @@
 <section id="lab" class="section wrap">
   <header class="section__head">
     <h2 data-i18n="lab.title">Lab</h2>
-    <p class="section__lead" data-i18n="lab.intro">Five demos and an inventory you can touch. Each demo recomputes the maths of one of my projects live: the same algorithm, in miniature, in your browser. The 3D scenes here follow the calculations.</p>
+    <p class="section__lead" data-i18n="lab.intro">Five experiments and an inventory you can touch. Each one recomputes the maths of one of my projects live in your browser, and the 3D scene follows the numbers.</p>
   </header>
 
   <article class="case case--lab">
@@ -1029,11 +1083,11 @@
       <p class="tags" data-i18n="lab.aud_tags">31 solver modules · 31/31 with a real kernel · private code</p>
     </div>
     <div class="case__body">
-      <p data-i18n="lab.aud_p1">I had the 31 physical solver modules of CFDML’s cfd/ package read and classified one by one. At first reading 24 had a real numerical kernel and 7 were partial; I rewrote or corrected them one at a time (level set, battery, cavitation, population balance, 3D VOF, lattice Boltzmann, FSI) and re-ran them: all 31 now have a real, verifiable kernel and none is a stub. Below is each module’s capability in one line and, where there is one, its residual limit.</p>
+      <p data-i18n="lab.aud_p1">I had the 31 solver modules of the cfd/ package read and classified one by one. On the first reading 24 had a real numerical core and 7 were incomplete. I rewrote or fixed them one at a time and ran them again: now all 31 really solve the equations they declare. Below you will find what each one does and, where there is one, the limit that remains.</p>
       <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <p data-i18n="lab.aud_p2">“Real” means the file really implements the numerical scheme it declares, not that its accuracy is validated: the 72 solver tests pass, but they are smoke tests. The targeted checks on the seven reworked modules are tighter (cavity against the Ghia data, Poiseuille, a cantilever against the exact solution), but on the cylinder accuracy is still far from industrial level: at Re 100 with 20% blockage the Strouhal number comes out at 0.237 against about 0.165 in free stream. The classification comes from an agent-assisted reading, spot-checked; the code is private, so it cannot be reproduced from outside. Read it as an honest inventory, not a certification.</p>
+      <p data-i18n="lab.aud_p2">“Real” means the file solves the numerical scheme it declares, not that its accuracy is certified. The 72 solver tests pass, but they mostly check that the code runs. On the seven reworked modules the checks are tighter: cavity against Ghia’s data, Poiseuille, cantilever beam against the exact solution. The classification comes from an agent-assisted reading, spot-checked; the code is private, so it cannot be repeated from outside.</p>
       </details>
-      <p class="callout" data-i18n="lab.aud_p3">The most relevant residual limits: the lattice Boltzmann at 20% blockage overestimates drag and shedding frequency; the FSI is a linear beam on an immersed plate (valid up to about 20% of its length, and the oscillating_plate preset exceeds it); the 3D VOF is first order with the interface smeared over 2-3 cells. They are declared in the module and in the list below.</p>
+      <p class="callout" data-i18n="lab.aud_p3">The limits that weigh most: with 20% blockage, lattice Boltzmann overestimates drag and wake frequency (Strouhal 0.237 against about 0.165 in free field); fluid-structure interaction is a linear beam, valid up to about 20% of its length; the 3D VOF is first order and blurs the interface over 2–3 cells.</p>
     </div>
     <div class="case__figs case__figs--one">
       <figure class="chart">
@@ -1063,7 +1117,7 @@
       <p class="tags" data-i18n="lab.how_tags">verification-first</p>
     </div>
     <div class="case__body">
-      <p data-i18n="lab.how_p1">Every number on this page comes from a test I ran, a file you can open or a formula you can change above. When a result is weak I write it down: a declared defect is worth more than an “everything works” nobody can check.</p>
+      <p data-i18n="lab.how_p1">Each result on this page comes from a test that was run, a file you can open or a formula you can change above. When it is weak I say so: a declared defect is worth more than an “everything works” nobody can check.</p>
       <details class="more"><summary data-i18n="s3.more">How it works</summary>
       <p data-i18n="lab.how_p2">Before stating anything I reproduce it, and when an automated check contradicts the code, the code wins: in the audit above a defect flagged by an assistant turned out not to exist when I read the code, and I discarded it.</p>
       </details>
@@ -1084,13 +1138,15 @@
       <div class="s3d s3d--wide" data-s3d="hil">
       <canvas tabindex="0" role="img" aria-label="Control board wired to an RT Box: PWM pulses travel one way, measurements come back, and the screen shows three phase-shifted currents." data-i18n-attr="aria-label:s3.a_hil"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.hil">The board sends the pulses, the simulated motor answers with its measurements.</span> <span class="s3d__key"><i class="dot dot--1"></i><span data-i18n="cp.hil0">PWM commands</span></span> <span class="s3d__key"><i class="dot dot--2"></i><span data-i18n="cp.hil1">returning measurements</span></span></p>
     </div>
       <p class="lead" data-i18n="raw.lead">The board is real, the motor is not: the RT Box simulates it in real time and answers as if it were wired in. That is how you test the control without risking the machine.</p>
-      <details class="more" data-draw="__charts"><summary data-i18n="s3.more">How it works</summary>
-      <ul>
-        <li data-i18n="exp.rp_1">PLECS model and hardware-in-the-loop bench on RT Box 3 for the traction of an electric tractor, 30 kW continuous and 50 kW peak: IPMSM motor, 96 V bus, 100 kHz PWM. Analytical tuning of the current and speed PI loops.</li>
-        <li data-i18n="exp.rp_2">C firmware for STM32G474, about 1,600 lines: field-oriented control (FOC) on HRTIM, CORDIC, SVPWM, MTPA, field weakening and protections. Eight HIL test cases and a Python toolchain that goes from simulation to code to deployment.</li>
-      </ul>
+      <details class="more" data-draw="__charts"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="raw.a">PLECS model and HIL bench on RT Box 3 for an electric tractor’s traction drive: 30 kW continuous and 50 peak, IPMSM motor, 96 V bus, 100 kHz PWM. The C firmware for STM32G474, about 1,600 lines, includes field-oriented control (FOC), SVPWM, MTPA, field weakening and protections. A Python toolchain goes from simulation to code on the board.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="raw.b">Current and speed PI loops tuned analytically and eight test cases prepared for the bench.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="raw.c">The motor is simulated: behaviour on the real machine is still to be verified.</dd></div>
+      </dl>
       <figure class="chart chart--diagram">
         <figcaption><b data-i18n="exp.hil_t">HIL bench: the real firmware controls a drive simulated in real time</b></figcaption>
         <div class="plot" id="chart-hil" role="img" aria-label="Diagram: the Python toolchain builds and flashes the firmware onto the STM32G474; the microcontroller sends 100 kHz PWM to the RT Box 3, which simulates the inverter and the 30 kW IPMSM motor and returns the measurements." data-i18n-attr="aria-label:exp.hil_aria"></div>
@@ -1118,14 +1174,15 @@
       <div class="s3d s3d--wide" data-s3d="devforge">
       <canvas tabindex="0" role="img" aria-label="A lead agent in the centre hands cubes to seven agents; the cubes pass a gate: green ones are delivered, orange ones go back." data-i18n-attr="aria-label:s3.a_devforge"></canvas>
       <button type="button" class="s3d__btn" aria-pressed="false" aria-label="Pausa"><i></i></button>
+      <p class="s3d__cap"><span data-i18n="cp.devforge">The team lead hands out tasks; only work that passes the check gets through the gate.</span> <span class="s3d__key"><i class="dot dot--3"></i><span data-i18n="cp.devforge0">delivered</span></span> <span class="s3d__key"><i class="dot dot--2"></i><span data-i18n="cp.devforge1">to redo</span></span></p>
     </div>
       <p class="lead" data-i18n="devforge.lead">A team of AI agents that splits the work. Nothing is delivered unless it passes the quality gate.</p>
-      <details class="more"><summary data-i18n="s3.more">How it works</summary>
-      <ul>
-        <li data-i18n="exp.df_1">LLM orchestration across cloud APIs and local models (Ollama): health checks on 25 providers, transparent fallback and per-call latency measurement. Multi-agent swarm with a team lead, quality gate, complexity-based routing and a meta-learner that learns from feedback.</li>
-        <li data-i18n="exp.df_2">Retrieval: bilingual BM25 and gated auto-RAG, hit@3 from 0.11 to 0.83 on a golden set. Security: sensitive paths blocked in tools, child processes without keys, human approval for risky actions. 126 test suites.</li>
-        <li data-i18n="exp.df_3">The catalogue of agents, skills and commands comes from the open-source project <a href="https://github.com/affaan-m/ECC" rel="noopener">ECC</a> (MIT licence); agent engine, backend, voice and interface are developed separately.</li>
-      </ul>
+      <details class="more"><summary data-i18n="s3.facts">What it does, the proof, the limit</summary>
+      <dl class="facts">
+        <div><dt data-i18n="fx.a">What it does</dt><dd data-i18n="devforge.a">Orchestrates cloud and local models (Ollama): it checks the health of 25 providers, moves to the next when one fails and measures the latency of every call. A team lead splits the work among agents by difficulty and a quality gate decides what can go out. Risky actions wait for a person’s approval.</dd></div>
+        <div><dt data-i18n="fx.b">The proof</dt><dd data-i18n="devforge.b">Internal search, bilingual BM25 with filtered RAG, finds the right answer in the top three in 83% of cases; before the rework it stopped at 11%.</dd></div>
+        <div><dt data-i18n="fx.c">The limit</dt><dd data-i18n="devforge.c">The question set is internal, not a public benchmark. The catalogue of agents, skills and commands comes from the open-source ECC project (MIT licence); the agent engine, backend, voice and interface are developed separately.</dd></div>
+      </dl>
       </details>
     </div>
   </article>
@@ -1356,7 +1413,7 @@ H1  := C1.Q;</pre>
 <section id="contact" class="section wrap contact">
   <header class="section__head">
     <h2 data-i18n="contact.title">Contact</h2>
-    <p data-i18n="contact.intro">I am looking for roles as an Agentic AI Engineer, Forward Deployed Engineer or AI Solutions Engineer, and in simulation and physical AI, remote or with relocation.</p>
+    <p data-i18n="contact.intro">I am looking for a role as an Agentic AI Engineer, Forward Deployed Engineer or AI Solutions Engineer, or in simulation and physical AI, remote or with relocation. Pick your case: you will find the three pieces of work to look at first.</p>
   </header>
   <div class="roles" id="roles">
     <h3 data-i18n="ro.t">Who are you looking for?</h3>

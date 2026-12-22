@@ -96,7 +96,7 @@
   };
 
   var VS = ['#version 300 es', 'precision highp float;layout(location=0) in vec4 a;layout(location=1) in vec4 b;',
-    'uniform float uT,uMix,uAsp,uSize,uMotion;uniform vec2 uK,uPtr;uniform vec4 uPA,uPB;uniform vec2 uRA,uRB;uniform vec3 uC[4];uniform float uSc;out vec4 vC;',
+    'uniform float uT,uMix,uAsp,uSize,uMotion;uniform vec2 uK,uPtr;uniform vec4 uPA,uPB;uniform vec2 uRA,uRB;uniform vec3 uC[4];uniform float uSc,uQ;out vec4 vC;',
     'float h1(float n){return fract(sin(n*127.1)*43758.5453);}',
     'mat2 r2(float g){float c=cos(g),s=sin(g);return mat2(c,s,-s,c);}',
     'vec3 mv(float k,vec4 q){vec3 p=q.xyz;float c=floor(q.w);',
@@ -116,7 +116,7 @@
     ' vec4 q=w<.5?a:b;float ph=fract(q.w),c=floor(q.w);',
     ' float u=fract(ph-uT*.11+h1(c+floor(h*7.))*.0);float g=uMotion*exp(-u*13.);',                                  // impulso che corre lungo ogni linea
     ' vec3 col=c<.5?uC[0]:c<1.5?uC[1]:uC[2];col=mix(col,uC[3],g*.75);',
-    ' float dep=clamp((4.7-z)/2.2,.22,1.);vC=vec4(col,(.5+.5*g+.25*mid)*dep);gl_PointSize=uSize*(.8+1.5*g+.5*mid)*(2.6/z);}'].join('\n');
+    ' float dep=clamp((4.7-z)/2.2,.22,1.);float quiet=mix(1.,.22+.78*smoothstep(.62,.95,abs(s.x*uSc)),uQ);vC=vec4(col,(.5+.5*g+.25*mid)*dep*quiet);gl_PointSize=uSize*(.8+1.5*g+.5*mid)*(2.6/z);}'].join('\n');
   var FS = '#version 300 es\nprecision mediump float;in vec4 vC;uniform float uA;out vec4 o;void main(){vec2 d=gl_PointCoord*2.-1.;float r=dot(d,d);if(r>1.)discard;float a=vC.a*uA*(1.-r*r);o=vec4(vC.rgb*a,a);}';
 
   /* ---- disegno: riceve messaggi, tiene il proprio ciclo --------------------------------------------- */
@@ -126,16 +126,18 @@
     var soft = !gl; if (soft) gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) throw new Error('webgl2');
     if (soft) Q = 0.5;
     pr = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (s) { var x = gl.createShader(s[0]); gl.shaderSource(x, s[1]); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(pr, x); });
-    gl.linkProgram(pr); ['uT', 'uMix', 'uAsp', 'uSize', 'uMotion', 'uK', 'uPtr', 'uPA', 'uPB', 'uRA', 'uRB', 'uC', 'uSc', 'uA'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    gl.linkProgram(pr); ['uT', 'uMix', 'uAsp', 'uSize', 'uMotion', 'uK', 'uPtr', 'uPA', 'uPB', 'uRA', 'uRB', 'uC', 'uSc', 'uA', 'uQ'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
     N = small ? 16000 : soft ? 14000 : 44000; vao = gl.createVertexArray(); gl.bindVertexArray(vao); bA = gl.createBuffer(); bB = gl.createBuffer();
     [bA, bB].forEach(function (b, i) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, N * 16, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 0, 0); });
     load(bA, 'main'); load(bB, 'main'); cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); on = false; lost(); });
     function load(b, s) { var f = SEC[s][0]; if (!buf[f]) { seed = 7; buf[f] = pack(FORM[f](), N); } gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf[f]); }
     function size() { dpr = Math.min(dr, 1.5) * Q; W = Math.round(iw * dpr); H = Math.round(ih * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } }
+    function quiet(s) { return s === 'main' ? 0.35 : 1; }
     function place(s) { var c = SEC[s], a = W / H, wide = a > 1.05; return [wide ? c[2][0] * Math.min(1, a / 1.6) : 0, wide ? c[2][1] : c[2][1] + 0.1, c[3] * (wide ? Math.max(0.82, Math.min(1.25, a / 1.6)) : 0.72), 0]; }
     function draw() {
       if (!W || !col.length) return; gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.useProgram(pr); gl.bindVertexArray(vao); gl.uniform1f(U.uT, T); gl.uniform1f(U.uMix, k); gl.uniform1f(U.uAsp, W / H); gl.uniform1f(U.uSize, dpr * (iw < 760 ? 2.1 : 2.7)); gl.uniform1f(U.uMotion, 1); gl.uniform1f(U.uSc, 1.72); gl.uniform1f(U.uA, dark ? 0.92 : 0.78);
+      gl.useProgram(pr); gl.bindVertexArray(vao); gl.uniform1f(U.uT, T); gl.uniform1f(U.uQ, W / H < 1.05 ? 0.5 : quiet(from) * (1 - k) + quiet(to) * k);  /* dietro al testo i punti si attenuano, ai lati restano pieni */
+      gl.uniform1f(U.uMix, k); gl.uniform1f(U.uAsp, W / H); gl.uniform1f(U.uSize, dpr * (iw < 760 ? 2.1 : 2.7)); gl.uniform1f(U.uMotion, 1); gl.uniform1f(U.uSc, 1.72); gl.uniform1f(U.uA, dark ? 0.92 : 0.78);
       gl.uniform2f(U.uK, SEC[from][1], SEC[to][1]); gl.uniform2f(U.uPtr, sx, sy); gl.uniform4fv(U.uPA, place(from)); gl.uniform4fv(U.uPB, place(to)); gl.uniform2fv(U.uRA, SEC[from][4]); gl.uniform2fv(U.uRB, SEC[to][4]); gl.uniform3fv(U.uC, col); gl.drawArrays(gl.POINTS, 0, N);
     }
     function go(s) { want = s; if (!on || k < 1 || s === to) return; from = to; to = s; var b = bA; bA = bB; bB = b; gl.bindVertexArray(vao); [bA, bB].forEach(function (q, i) { gl.bindBuffer(gl.ARRAY_BUFFER, q); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 0, 0); }); load(bB, s); k = 0; if (still || paused) { k = 1; draw(); } }
@@ -167,7 +169,7 @@
   var badge = doc.querySelector('.bgflow-badge'), btns = [].slice.call(doc.querySelectorAll('.bgflow-badge__btn, .look__pause')), txt = badge && badge.querySelector('.bgflow-badge__name'), t = function (k) { return self.I18N ? self.I18N.t(k) : k; };
   function css(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
-  var mode = 'field', on = false, paused = false, send = null, sec = 'main', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20270101a';
+  var mode = 'field', on = false, paused = false, send = null, sec = 'main', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20270102a';
   function dead() { on = false; send = null; cv.hidden = true; root.classList.add('no-bgflow'); if (badge) badge.hidden = true; }
   function local() { try { var n = cv.cloneNode(false); cv.replaceWith(n); cv = n; send = Core(cv, innerWidth < 760, function (f) { return doc.hidden ? 0 : requestAnimationFrame(f); }, dead); all(); } catch (e) { dead(); } }
   function init() {

@@ -1185,3 +1185,20 @@ button.btn { font-family: inherit; }
 .s3d canvas { opacity: 0; transition: opacity .35s ease; }
 .s3d.is-drawn canvas { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .s3d canvas { transition: none; } }
+
+/* schede: stessa struttura ovunque (che cosa fa, la prova, il limite) */
+.facts { margin: 6px 0 0; display: grid; gap: 14px; max-width: 72ch; }
+.facts > div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 2px 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.facts dt { font-size: 15px; font-weight: 600; color: var(--ink); }
+.facts dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.case--3d .facts > div { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { .facts > div { grid-template-columns: minmax(0, 1fr); } }
+/* i titoli dei progetti hanno la stessa misura, con o senza scena accanto */
+#work .case__meta h3, #systems .case__meta h3 { font-size: 25px; letter-spacing: -0.02em; line-height: 1.15; word-break: normal; overflow-wrap: anywhere; }
+.job .s3d__cap { margin-bottom: 22px; }
+/* didascalia di ogni scena: che cosa si vede e che cosa vogliono dire i colori */
+.s3d__cap { margin: 4px auto 0; max-width: 58ch; font-size: 14.5px; line-height: 1.5; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; text-align: center; }
+.s3d__cap > span:first-child { flex: 0 0 100%; text-wrap: balance; }
+.s3d__key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--ink-2); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--s1); } .dot--2 { background: var(--s2); } .dot--3 { background: var(--s3); }
+@media (max-width: 860px) { .s3d__cap { padding: 0 12px; } }
