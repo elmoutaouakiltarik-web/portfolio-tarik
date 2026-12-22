@@ -28,6 +28,8 @@ assets/js/scenes3d.js        scene 3D delle schede: un solo contesto WebGL2 per 
 assets/data/cad-*.bin        CAD dei motori generati dalla suite, compattati
 assets/js/wing.js            galleria del vento di CFDML: solutore a pannelli e rete surrogata
 assets/js/bench.js           mappe di rendimento, MeCAI-Forge (verdetto e gemello digitale), programma del robot, ruoli
+assets/js/brain.js           mappa 3D del second brain (dati in assets/data/brain-graph.json)
+assets/js/plc.js             programma Ladder d’esempio e impianto simulato
 assets/js/proof.js           attestati a schermo intero, competenze e prove
 assets/js/systems.js         ponte MNA, grafici della sezione Sistemi, mappa delle capacità
 assets/cv/                   CV in PDF (inglese, francese)
@@ -39,6 +41,7 @@ tools/check-pinn.js          gradiente e convergenza della PINN
 tools/check-motor.js         confronta il solutore del motore con la mappa prodotta dal codice Python
 tools/check-wing.js          galleria del vento: stessi numeri in JavaScript e in Python
 tools/train-wing.py          dati e addestramento della rete della galleria del vento
+tools/check-plc.js           programma PLC: tutti gli stati e 2.000 prove con l’impianto simulato
 tools/check-html.js          id duplicati, ancore e file mancanti, alt, rel=noopener
 ```
 
@@ -53,6 +56,7 @@ node tools/check-pinn.js
 node tools/check-theme.js
 node tools/check-wing.js
 node tools/check-twin.js
+node tools/check-plc.js
 ```
 
 ## Modificare i contenuti
@@ -76,6 +80,10 @@ node tools/check-twin.js
 - `assets/data/motor-maps.json`: uscita di `efficiency_map.py` della suite motori per quattro macchine della libreria, fino al doppio della velocità nominale. Modello di perdite semplificato.
 - `MCU` in `bench.js`: uscite di `mecai analyze` e `mecai select --top 5` sui tre esempi di MeCAI-Forge.
 - `twin()` in `bench.js`: porting di `mecai_forge/twin.py`; `tools/check-twin.js` lo confronta con quattro simulazioni dell’originale.
+
+## Second brain
+
+`assets/data/brain-graph.json` viene dal grafo dell’archivio (22/10/2026: 1.328 file, 2.164 collegamenti fra file). Contiene solo i 485 file uniti in un’unica rete: posizione, area, numero di collegamenti. Nessun nome di file o testo.
 
 ## Formazione e competenze
 

@@ -3,6 +3,14 @@
    quando servono. Dopo ogni modifica: node tools/check-i18n.js */
 var DICT = window.__DICT = {
  "it": {
+  "js.br_all": "485 file uniti da 2.133 collegamenti. Gli altri 843 file dell’archivio non sono ancora in questa rete.",
+  "js.br_sel": "{n} file, {a} collegamenti al loro interno e {b} verso le altre aree.",
+  "js.pl_off": "Impianto fermo. Premi Marcia.",
+  "js.pl_run": "Il nastro porta il pezzo verso il sensore.",
+  "js.pl_wait": "Pezzo al sensore: nastro fermo, il ritardo conta.",
+  "js.pl_push": "Lo spintore scarica il pezzo.",
+  "js.pl_full": "Lotto completo: cinque pezzi. Azzera il conteggio, poi premi Marcia.",
+  "js.pl_term": "Termico scattato: tutto fermo. Ripristinalo, poi premi Marcia.",
  "js.mt_housing": "carcassa",
  "js.mt_stator": "statore, 48 cave",
  "js.mt_coils": "avvolgimento",
@@ -356,7 +364,7 @@ var DICT = window.__DICT = {
   function load(lang) {
     if (lang === 'it' || DICT[lang]) { apply(lang); return; }
     var s = document.createElement('script');
-    s.src = (window.ROOT || '') + 'assets/js/lang/' + lang + '.js?v=20261229a';
+    s.src = (window.ROOT || '') + 'assets/js/lang/' + lang + '.js?v=20261230a';
     s.onload = function () { apply(DICT[lang] ? lang : 'it'); };
     s.onerror = function () { apply('it'); };
     document.head.appendChild(s);

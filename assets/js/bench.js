@@ -36,7 +36,7 @@
       nums(num, [[t('js.m_eta'), isNaN(e) ? '–' : f(e, 1) + '%'], [t('js.m_pow'), f(P / 1000, 1) + ' kW'], [t('js.m_loss'), isNaN(e) ? '–' : f(P * (100 / e - 1), 0) + ' W'], [t('js.m_best'), f(m.peak[0], 1) + '%']]); pub('effmap', { m: m, x: x, y: y, e: isNaN(e) ? 60 : e, id: sel });
     }
     bt.forEach(function (b) { b.addEventListener('click', function () { sel = b.getAttribute('data-map'); press(bt, b); draw(); }); }); inp.forEach(function (i) { i.addEventListener('input', draw); }); doc.addEventListener('langchange', draw);
-    later(ui, function () { fetch((window.ROOT || '') + 'assets/data/motor-maps.json?v=20261229a').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { for (var k in d) { d[k].g = grid(d[k]); d[k].top = d[k].env.filter(function (v) { return v > 0.05 * d[k].t1; }).length - 1; } D = d; draw(); }).catch(function () { ui.closest('figure').hidden = true; }); });
+    later(ui, function () { fetch((window.ROOT || '') + 'assets/data/motor-maps.json?v=20261230a').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { for (var k in d) { d[k].g = grid(d[k]); d[k].top = d[k].env.filter(function (v) { return v > 0.05 * d[k].t1; }).length - 1; } D = d; draw(); }).catch(function () { ui.closest('figure').hidden = true; }); });
   }
 
   /* uscite di `mecai analyze` e `mecai select --top 5` sui tre esempi del progetto (22/12/2026) */

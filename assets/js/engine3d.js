@@ -9,7 +9,7 @@
    // in un altro file, spostarli in un modulo condiviso. */
 (function () {
   'use strict';
-  var BASE = (window.ROOT || '') + 'assets/data/', V = '?v=20261229a';
+  var BASE = (window.ROOT || '') + 'assets/data/', V = '?v=20261230a';
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* page theme (head script in index.html): same shape as a MediaQueryList, follows the manual toggle too */
   var darkMQ = {
