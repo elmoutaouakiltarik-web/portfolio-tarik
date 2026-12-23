@@ -90,13 +90,13 @@
   function clampf(v) { return Math.max(-1, Math.min(1, v)); }
   /* sezione → forma, tipo di moto, posizione, scala, inclinazione [beccheggio, imbardata] */
   var SEC = {
-    main: ['flux', 0, [0.95, 0.12], 0.95, [0.28, -0.5]], about: ['gears', 6, [0, 0], 1.18, [0.22, 0.45]], map: ['pcb', 1, [0.1, 0], 1.12, [-1.02, 0.2]], work: ['net', 1, [0, 0], 1.12, [0.12, 0.35]],
+    main: ['flux', 0, [0.95, 0.12], 0.95, [0.28, -0.5]], agent: ['flux', 0, [0.95, 0.12], 0.95, [0.28, -0.5]], about: ['gears', 6, [0, 0], 1.18, [0.22, 0.45]], map: ['pcb', 1, [0.1, 0], 1.12, [-1.02, 0.2]], work: ['net', 1, [0, 0], 1.12, [0.12, 0.35]],
     systems: ['torus', 2, [0, 0], 1.22, [0.6, 0]], engine: ['street', 3, [0, 0], 1.05, [-0.5, 0.18]], lab: ['heat', 4, [0, -0.15], 1.08, [0.5, 0.3]],
     experience: ['phase', 5, [0, 0], 1.12, [0.16, 0.4]], education: ['gears', 6, [0, 0], 1.18, [0.22, 0.45]], contact: ['globe', 2, [0.7, 0], 0.98, [0.24, 0]]
   };
 
   var VS = ['#version 300 es', 'precision highp float;layout(location=0) in vec4 a;layout(location=1) in vec4 b;',
-    'uniform float uT,uMix,uAsp,uSize,uMotion;uniform vec2 uK,uPtr;uniform vec4 uPA,uPB;uniform vec2 uRA,uRB;uniform vec3 uC[4];uniform float uSc,uQ;out vec4 vC;',
+    'uniform float uT,uMix,uAsp,uSize,uMotion;uniform vec2 uK,uPtr;uniform vec4 uPA,uPB;uniform vec2 uRA,uRB;uniform vec3 uC[4];uniform float uSc,uW,uL;uniform vec2 uQ;out vec4 vC;',
     'float h1(float n){return fract(sin(n*127.1)*43758.5453);}',
     'mat2 r2(float g){float c=cos(g),s=sin(g);return mat2(c,s,-s,c);}',
     'vec3 mv(float k,vec4 q){vec3 p=q.xyz;float c=floor(q.w);',
@@ -116,7 +116,7 @@
     ' vec4 q=w<.5?a:b;float ph=fract(q.w),c=floor(q.w);',
     ' float u=fract(ph-uT*.11+h1(c+floor(h*7.))*.0);float g=uMotion*exp(-u*13.);',                                  // impulso che corre lungo ogni linea
     ' vec3 col=c<.5?uC[0]:c<1.5?uC[1]:uC[2];col=mix(col,uC[3],g*.75);',
-    ' float dep=clamp((4.7-z)/2.2,.22,1.);float quiet=mix(1.,.22+.78*smoothstep(.62,.95,abs(s.x*uSc)),uQ);vC=vec4(col,(.5+.5*g+.25*mid)*dep*quiet);gl_PointSize=uSize*(.8+1.5*g+.5*mid)*(2.6/z);}'].join('\n');
+    ' float dep=clamp((4.7-z)/2.2,.22,1.);float X=s.x*uSc;float quiet=mix(1.,.1+.9*smoothstep(uW-.02,uW+.16,abs(X)),uQ.x)*mix(1.,.14+.86*smoothstep(uL-.12,uL+.22,X),uQ.y);vC=vec4(col,(.5+.5*g+.25*mid)*dep*quiet);gl_PointSize=uSize*(.8+1.5*g+.5*mid)*(2.6/z);}'].join('\n');
   var FS = '#version 300 es\nprecision mediump float;in vec4 vC;uniform float uA;out vec4 o;void main(){vec2 d=gl_PointCoord*2.-1.;float r=dot(d,d);if(r>1.)discard;float a=vC.a*uA*(1.-r*r);o=vec4(vC.rgb*a,a);}';
 
   /* ---- disegno: riceve messaggi, tiene il proprio ciclo --------------------------------------------- */
@@ -126,17 +126,17 @@
     var soft = !gl; if (soft) gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) throw new Error('webgl2');
     if (soft) Q = 0.5;
     pr = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (s) { var x = gl.createShader(s[0]); gl.shaderSource(x, s[1]); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(pr, x); });
-    gl.linkProgram(pr); ['uT', 'uMix', 'uAsp', 'uSize', 'uMotion', 'uK', 'uPtr', 'uPA', 'uPB', 'uRA', 'uRB', 'uC', 'uSc', 'uA', 'uQ'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    gl.linkProgram(pr); ['uT', 'uMix', 'uAsp', 'uSize', 'uMotion', 'uK', 'uPtr', 'uPA', 'uPB', 'uRA', 'uRB', 'uC', 'uSc', 'uA', 'uQ', 'uW', 'uL'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
     N = small ? 16000 : soft ? 14000 : 44000; vao = gl.createVertexArray(); gl.bindVertexArray(vao); bA = gl.createBuffer(); bB = gl.createBuffer();
     [bA, bB].forEach(function (b, i) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, N * 16, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 0, 0); });
     load(bA, 'main'); load(bB, 'main'); cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); on = false; lost(); });
     function load(b, s) { var f = SEC[s][0]; if (!buf[f]) { seed = 7; buf[f] = pack(FORM[f](), N); } gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf[f]); }
     function size() { dpr = Math.min(dr, 1.5) * Q; W = Math.round(iw * dpr); H = Math.round(ih * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } }
-    function quiet(s) { return s === 'main' ? 0.35 : 1; }
+    function quiet(s) { return s === 'main' ? [0, 1] : [1, 0]; }   /* apertura: si attenua solo a sinistra, dove c'è il testo */
     function place(s) { var c = SEC[s], a = W / H, wide = a > 1.05; return [wide ? c[2][0] * Math.min(1, a / 1.6) : 0, wide ? c[2][1] : c[2][1] + 0.1, c[3] * (wide ? Math.max(0.82, Math.min(1.25, a / 1.6)) : 0.72), 0]; }
     function draw() {
       if (!W || !col.length) return; gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.useProgram(pr); gl.bindVertexArray(vao); gl.uniform1f(U.uT, T); gl.uniform1f(U.uQ, W / H < 1.05 ? 0.5 : quiet(from) * (1 - k) + quiet(to) * k);  /* dietro al testo i punti si attenuano, ai lati restano pieni */
+      gl.useProgram(pr); gl.bindVertexArray(vao); gl.uniform1f(U.uT, T); var q0 = quiet(from), q1 = quiet(to); gl.uniform2f(U.uQ, W / H < 1.05 ? 0.55 : q0[0] * (1 - k) + q1[0] * k, W / H < 1.05 ? 0 : q0[1] * (1 - k) + q1[1] * k); gl.uniform1f(U.uW, Math.min(0.86, 1080 / iw)); gl.uniform1f(U.uL, -0.02);  /* dietro al testo i punti si attenuano, ai lati restano pieni */
       gl.uniform1f(U.uMix, k); gl.uniform1f(U.uAsp, W / H); gl.uniform1f(U.uSize, dpr * (iw < 760 ? 2.1 : 2.7)); gl.uniform1f(U.uMotion, 1); gl.uniform1f(U.uSc, 1.72); gl.uniform1f(U.uA, dark ? 0.92 : 0.78);
       gl.uniform2f(U.uK, SEC[from][1], SEC[to][1]); gl.uniform2f(U.uPtr, sx, sy); gl.uniform4fv(U.uPA, place(from)); gl.uniform4fv(U.uPB, place(to)); gl.uniform2fv(U.uRA, SEC[from][4]); gl.uniform2fv(U.uRB, SEC[to][4]); gl.uniform3fv(U.uC, col); gl.drawArrays(gl.POINTS, 0, N);
     }
@@ -169,7 +169,7 @@
   var badge = doc.querySelector('.bgflow-badge'), btns = [].slice.call(doc.querySelectorAll('.bgflow-badge__btn, .look__pause')), txt = badge && badge.querySelector('.bgflow-badge__name'), t = function (k) { return self.I18N ? self.I18N.t(k) : k; };
   function css(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
-  var mode = 'field', on = false, paused = false, send = null, sec = 'main', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20270103a';
+  var mode = 'field', on = false, paused = false, send = null, sec = 'main', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20270104a';
   function dead() { on = false; send = null; cv.hidden = true; root.classList.add('no-bgflow'); if (badge) badge.hidden = true; }
   function local() { try { var n = cv.cloneNode(false); cv.replaceWith(n); cv = n; send = Core(cv, innerWidth < 760, function (f) { return doc.hidden ? 0 : requestAnimationFrame(f); }, dead); all(); } catch (e) { dead(); } }
   function init() {
@@ -212,7 +212,7 @@
     function later() { if (!q) q = requestAnimationFrame(flush); }
     self.addEventListener('pointermove', function (e) { e0 = e; later(); }, { passive: true }); self.addEventListener('scroll', function () { dy += Math.abs(scrollY - y0); y0 = scrollY; later(); }, { passive: true });
     if ('IntersectionObserver' in self) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { sec = e.target.getAttribute('data-f'); if (send) send({ t: 'go', s: sec }); } }); }, { rootMargin: '-48% 0px -50% 0px' });
-      Object.keys(SEC).forEach(function (k) { var el = k === 'main' ? doc.querySelector('.hero') : doc.getElementById(k); if (el) { el.setAttribute('data-f', k); io.observe(el); } }); var be = doc.querySelector('.bench'); if (be) { be.setAttribute('data-f', 'main'); io.observe(be); } }
+      Object.keys(SEC).forEach(function (k) { var el = k === 'main' ? doc.querySelector('.hero') : doc.getElementById(k); if (el) { el.setAttribute('data-f', k); io.observe(el); } }); var be = doc.querySelector('.bench'); if (be) { be.setAttribute('data-f', 'agent'); io.observe(be); } }
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })(typeof window !== 'undefined' ? window : self);

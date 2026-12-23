@@ -138,7 +138,7 @@
       var ids = !node ? [] : node.hasAttribute('data-cap') ? node.getAttribute('data-to').split(' ') : [node.getAttribute('data-proj')];
       projs.forEach(function (q) { if (ids.indexOf(q.getAttribute('data-proj')) >= 0) q.classList.add('on'); });
       if (node && node.hasAttribute('data-proj')) caps.forEach(function (q) { if (q.getAttribute('data-to').split(' ').indexOf(ids[0]) >= 0) q.classList.add('on'); });
-      document.dispatchEvent(new CustomEvent('caps', { detail: ids }));
+      window.__caps = ids; document.dispatchEvent(new CustomEvent('caps', { detail: ids }));
       caps.forEach(function (c) { c.setAttribute('aria-pressed', String(c === pin)); });
     }
     caps.concat(projs).forEach(function (n) {

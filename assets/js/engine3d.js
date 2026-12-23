@@ -9,7 +9,7 @@
    // in un altro file, spostarli in un modulo condiviso. */
 (function () {
   'use strict';
-  var BASE = (window.ROOT || '') + 'assets/data/', V = '?v=20270103a';
+  var BASE = (window.ROOT || '') + 'assets/data/', V = '?v=20270104a';
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* page theme (head script in index.html): same shape as a MediaQueryList, follows the manual toggle too */
   var darkMQ = {
@@ -348,7 +348,7 @@
       /* primo piano: etichette e scala dei colori */
       var c = front.getContext('2d');
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, cssW, cssH);
-      c.font = '500 ' + (narrow ? 10.5 : 12) + 'px "IBM Plex Mono", ui-monospace, monospace';
+      c.font = '500 ' + (narrow ? 11.5 : 13) + 'px "Hanken Grotesk", sans-serif';
       c.fillStyle = col.muted; c.textBaseline = 'middle';
       if (sc.key === 'wake') {
         text(c, [-hx, y0, hz], t('js.e_flow') + ' →', 'left', 0, 14);
@@ -366,7 +366,7 @@
         c.beginPath(); c.moveTo(a1[0], a1[1]);
         c.lineTo(a1[0] - vx * 11 - vy * 5, a1[1] - vy * 11 + vx * 5);
         c.lineTo(a1[0] - vx * 11 + vy * 5, a1[1] - vy * 11 - vx * 5); c.closePath(); c.fill();
-        c.font = '600 ' + (narrow ? 11 : 12.5) + 'px "IBM Plex Mono", ui-monospace, monospace';
+        c.font = '600 ' + (narrow ? 12 : 13.5) + 'px "Hanken Grotesk", sans-serif';
         c.textBaseline = 'middle'; var edge = a1[0] > cssW - 70; c.textAlign = edge ? 'right' : 'left'; c.fillText(t('js.e_load'), a1[0] + (edge ? 0 : 8), a1[1] + (edge ? 18 : 0));
       }
       if (sc.key === 'cav') tracers(c, sc);

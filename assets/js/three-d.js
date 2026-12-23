@@ -250,7 +250,7 @@
       b.strokeStyle = col.ink2; b.lineWidth = 1.5; b.setLineDash([4, 3]);
       path(b, shadow); b.stroke(); b.setLineDash([]);
 
-      c.font = '500 ' + (narrow ? 10.5 : 12) + 'px "IBM Plex Mono", ui-monospace, monospace';
+      c.font = '500 ' + (narrow ? 11.5 : 13) + 'px "Hanken Grotesk", sans-serif';
       c.fillStyle = col.muted; c.textBaseline = 'middle';
       var off = narrow ? 0.2 : 0.16;
       label(c, [X(0), y0, Z(-farX) - farX * off], 't = 0');
@@ -261,7 +261,7 @@
       label(c, [sx, y0, Z(-1)], 'x = −1', side ? 'left' : 'right');
       var ax = X(corner) + (corner ? 0.1 : -0.1), al = corner ? 'left' : 'right';
       label(c, [ax, H, Z(farX)], 'u = 1', al);
-      c.fillStyle = col.ink; c.font = '600 ' + (narrow ? 11 : 12.5) + 'px "IBM Plex Mono", ui-monospace, monospace';
+      c.fillStyle = col.ink; c.font = '600 ' + (narrow ? 12 : 13.5) + 'px "Hanken Grotesk", sans-serif';
       label(c, [X(tv), H * 1.55, Z(0)], 't = ' + f(tv, 2));
       c.strokeStyle = col.ink; c.lineWidth = 1;
       path(c, [[X(tv), H * 1.38, Z(0)], [X(tv), U[ti * NX + (NX >> 1)] * H + 0.02, Z(0)]]); c.stroke();
@@ -311,7 +311,7 @@
     window.__u.soon(stage, function () {
     window.__u.gl(glc, { antialias: true, alpha: true, premultipliedAlpha: true }, function (g) {
     gl = g; if (!gl) { root.classList.add('no-3d'); stage.hidden = true; map.hidden = false; return; } glc = gl.canvas;
-    fetch((window.ROOT || '') + 'assets/data/burgers-u.bin?v=20270103a').then(function (r) {
+    fetch((window.ROOT || '') + 'assets/data/burgers-u.bin?v=20270104a').then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.arrayBuffer();
     }).then(function (buf) {

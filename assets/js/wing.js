@@ -107,7 +107,7 @@
     function ask() { if (!W) return; if (busy) { again = true; return; } busy = true; var q = { m: inp[0].value / 100, th: inp[1].value / 100, a: +inp[2].value }; if (wk) wk.postMessage(q); else setTimeout(function () { got(work(q)); }, 0); }
     root.__u.worker('wing', function (w) { if (!w) return; wk = w; wk.onmessage = function (e) { got(e.data); }; });
     inp.forEach(function (i) { i.addEventListener('input', ask); }); doc.addEventListener('langchange', draw);
-    function go() { if (seen) return; seen = true; fetch((window.ROOT || '') + 'assets/data/wing-net.bin?v=20270103a').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { load(b); ask(); }).catch(function () { host.closest('figure').hidden = true; }); }
+    function go() { if (seen) return; seen = true; fetch((window.ROOT || '') + 'assets/data/wing-net.bin?v=20270104a').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { load(b); ask(); }).catch(function () { host.closest('figure').hidden = true; }); }
     if ('IntersectionObserver' in root) new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '900px' }).observe(host); else go();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
