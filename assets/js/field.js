@@ -136,7 +136,7 @@
     function place(s) { var c = SEC[s], a = W / H, wide = a > 1.05; return [wide ? c[2][0] * Math.min(1, a / 1.6) : 0, wide ? c[2][1] : c[2][1] + 0.1, c[3] * (wide ? Math.max(0.82, Math.min(1.25, a / 1.6)) : 0.72), 0]; }
     function draw() {
       if (!W || !col.length) return; gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.useProgram(pr); gl.bindVertexArray(vao); gl.uniform1f(U.uT, T); var q0 = quiet(from), q1 = quiet(to); gl.uniform2f(U.uQ, W / H < 1.05 ? 0.55 : q0[0] * (1 - k) + q1[0] * k, W / H < 1.05 ? 0 : q0[1] * (1 - k) + q1[1] * k); gl.uniform1f(U.uW, Math.min(0.86, 1080 / iw)); gl.uniform1f(U.uL, -0.02);  /* dietro al testo i punti si attenuano, ai lati restano pieni */
+      gl.useProgram(pr); gl.bindVertexArray(vao); gl.uniform1f(U.uT, T); var q0 = quiet(from), q1 = quiet(to); gl.uniform2f(U.uQ, W / H < 1.05 ? 0.55 : Math.max(q0[0] * Math.min(1, (1 - k) * 4), q1[0] * Math.min(1, k * 4)), W / H < 1.05 ? 0 : q0[1] * (1 - k) + q1[1] * k); gl.uniform1f(U.uW, Math.min(0.86, 1080 / iw)); gl.uniform1f(U.uL, -0.02);  /* dietro al testo i punti si attenuano, ai lati restano pieni */
       gl.uniform1f(U.uMix, k); gl.uniform1f(U.uAsp, W / H); gl.uniform1f(U.uSize, dpr * (iw < 760 ? 2.1 : 2.7)); gl.uniform1f(U.uMotion, 1); gl.uniform1f(U.uSc, 1.72); gl.uniform1f(U.uA, dark ? 0.92 : 0.78);
       gl.uniform2f(U.uK, SEC[from][1], SEC[to][1]); gl.uniform2f(U.uPtr, sx, sy); gl.uniform4fv(U.uPA, place(from)); gl.uniform4fv(U.uPB, place(to)); gl.uniform2fv(U.uRA, SEC[from][4]); gl.uniform2fv(U.uRB, SEC[to][4]); gl.uniform3fv(U.uC, col); gl.drawArrays(gl.POINTS, 0, N);
     }
@@ -169,7 +169,7 @@
   var badge = doc.querySelector('.bgflow-badge'), btns = [].slice.call(doc.querySelectorAll('.bgflow-badge__btn, .look__pause')), txt = badge && badge.querySelector('.bgflow-badge__name'), t = function (k) { return self.I18N ? self.I18N.t(k) : k; };
   function css(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function rgb(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
-  var mode = 'field', on = false, paused = false, send = null, sec = 'main', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20270104a';
+  var mode = 'field', on = false, paused = false, send = null, sec = 'main', FLOW = (self.ROOT || '') + 'assets/js/bg-flow.js?v=20270105a';
   function dead() { on = false; send = null; cv.hidden = true; root.classList.add('no-bgflow'); if (badge) badge.hidden = true; }
   function local() { try { var n = cv.cloneNode(false); cv.replaceWith(n); cv = n; send = Core(cv, innerWidth < 760, function (f) { return doc.hidden ? 0 : requestAnimationFrame(f); }, dead); all(); } catch (e) { dead(); } }
   function init() {

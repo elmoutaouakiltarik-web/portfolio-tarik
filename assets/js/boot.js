@@ -2,7 +2,7 @@
    si avvia un file alla volta, nei momenti in cui il browser è libero: così il primo scorrimento non trova code. */
 (function () {
   'use strict';
-  var V = '?v=20270104a', D = (window.ROOT || '') + 'assets/js/', doc = document, moved = false, quiet = [], still = 0;
+  var V = '?v=20270105a', D = (window.ROOT || '') + 'assets/js/', doc = document, moved = false, quiet = [], still = 0;
   var LIST = ['systems', 'scenes3d', 'bench', 'agent', 'charts', 'proof', 'nexus', 'brain', 'three-d', 'engine3d', 'lab', 'pinn', 'wing', 'purdue', 'plc'];
   var idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 120 }); } : function (f) { setTimeout(f, 16); };
   /* attrezzi comuni: lavoro a fette, avvio in vicinanza dello schermo, shader compilati senza aspettarli */
